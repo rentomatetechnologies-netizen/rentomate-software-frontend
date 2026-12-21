@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 import { API_URL, downloadFile } from "@/lib/api";
+import { formatINR, usePlans } from "@/lib/plans";
 import TermsContent from "./TermsContent";
 
 export default function CustomerFormPage() {
@@ -10,6 +11,8 @@ export default function CustomerFormPage() {
   const [openContactCard, setOpenContactCard] = useState<"call" | "email" | null>(null);
   const [step, setStep] = useState(1);
   const [planDuration, setPlanDuration] = useState("12");
+  const { plans, failed: plansFailed, reload: reloadPlans } = usePlans();
+  const selectedPlan = plans.find((p) => String(p.planDuration) === planDuration);
   const [houseType, setHouseType] = useState("rent");
   const [residenceDocType, setResidenceDocType] = useState(rentDocOptions[0]);
   const [fullName, setFullName] = useState("");
@@ -356,6 +359,10 @@ export default function CustomerFormPage() {
 
   const handleDetailsContinue = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!selectedPlan) {
+      alert("Plan prices could not be loaded. Please try again.");
+      return;
+    }
     if (!otpVerified) {
       alert("Please verify OTP first");
       return;
@@ -441,11 +448,7 @@ export default function CustomerFormPage() {
   };
 
   const getPrice = () => {
-    return planDuration === "12" ? "2,999" : "3,999";
-  };
-
-  const getMonthlyPrice = (duration: string) => {
-    return duration === "12" ? "699" : "449";
+    return selectedPlan ? formatINR(selectedPlan.securityDeposit) : "—";
   };
 
   const allDocumentsUploaded = !!aadharFrontFile && !!aadharBackFile && !!panFrontFile && !!residenceFile;
@@ -594,26 +597,36 @@ export default function CustomerFormPage() {
               </div>
 
               <div className="flex gap-4 mb-2 sm:ml-11">
-                <label className={`flex-1 flex items-baseline justify-center gap-1 cursor-pointer group rounded-xl border-2 py-5 transition-colors ${planDuration === '24' ? 'border-[#f26522] bg-[#f26522]/5' : 'border-gray-300 hover:border-gray-500'}`}>
-                  <input type="radio" name="plan_duration" value="24" checked={planDuration === "24"} onChange={() => setPlanDuration("24")} className="hidden" />
-                  <span className={`text-3xl font-extrabold ${planDuration === '24' ? 'text-[#f26522]' : 'text-gray-900'}`}>₹{getMonthlyPrice("24")}</span>
-                  <span className="text-sm text-gray-500">/ month</span>
-                </label>
-                <label className={`flex-1 flex items-baseline justify-center gap-1 cursor-pointer group rounded-xl border-2 py-5 transition-colors ${planDuration === '12' ? 'border-[#f26522] bg-[#f26522]/5' : 'border-gray-300 hover:border-gray-500'}`}>
-                  <input type="radio" name="plan_duration" value="12" checked={planDuration === "12"} onChange={() => setPlanDuration("12")} className="hidden" />
-                  <span className={`text-3xl font-extrabold ${planDuration === '12' ? 'text-[#f26522]' : 'text-gray-900'}`}>₹{getMonthlyPrice("12")}</span>
-                  <span className="text-sm text-gray-500">/ month</span>
-                </label>
+                {plansFailed ? (
+                  <p className="text-sm text-red-600">
+                    Could not load the plans.{" "}
+                    <button type="button" onClick={reloadPlans} className="underline">Try again</button>
+                  </p>
+                ) : plans.length === 0 ? (
+                  <p className="text-sm text-gray-500">Loading plans...</p>
+                ) : (
+                  [...plans].reverse().map((plan) => {
+                    const value = String(plan.planDuration);
+                    const active = planDuration === value;
+                    return (
+                      <label key={value} className={`flex-1 flex flex-wrap items-baseline justify-center gap-1 cursor-pointer group rounded-xl border-2 py-5 transition-colors ${active ? 'border-[#f26522] bg-[#f26522]/5' : 'border-gray-300 hover:border-gray-500'}`}>
+                        <input type="radio" name="plan_duration" value={value} checked={active} onChange={() => setPlanDuration(value)} className="hidden" />
+                        <span className={`text-3xl font-extrabold ${active ? 'text-[#f26522]' : 'text-gray-900'}`}>{formatINR(plan.monthlyRent)}</span>
+                        <span className="text-sm text-gray-500">/ month</span>
+                      </label>
+                    );
+                  })
+                )}
               </div>
 
-              {planDuration && (
+              {selectedPlan && (
                 <div className="sm:ml-11 mt-4 rounded-xl bg-gray-50 border border-gray-200 px-4 py-3 flex items-center justify-between">
                   <span className="flex flex-col">
                     <span className="text-sm text-gray-900 font-medium">{planDuration} Months Subscription</span>
-                    <span className="text-xs text-[#f26522] font-semibold mt-0.5">{planDuration === '24' ? 'Smart Saver' : 'Easy Flexi'}</span>
+                    <span className="text-xs text-[#f26522] font-semibold mt-0.5">{selectedPlan.name}</span>
                   </span>
                   <span className="flex flex-col items-end">
-                    <span className="text-sm font-semibold text-gray-900">₹{getPrice()}</span>
+                    <span className="text-sm font-semibold text-gray-900">{getPrice()}</span>
                     <span className="text-xs text-gray-500 mt-0.5">Refundable Security Deposit</span>
                   </span>
                 </div>
@@ -713,7 +726,7 @@ export default function CustomerFormPage() {
                         </div>
                         {termsExpanded && (
                           <div className="max-h-96 overflow-y-auto border-t border-gray-300 px-4 py-4 bg-white">
-                            <TermsContent />
+                            <TermsContent plans={plans} />
                           </div>
                         )}
                       </div>
@@ -732,7 +745,7 @@ export default function CustomerFormPage() {
                         <button
                           type="button"
                           onClick={handleVerifyOtp}
-                          disabled={isVerifyingOtp || otpCode.length !== 6 || !termsAccepted}
+                          disabled={isVerifyingOtp || otpCode.length !== 6 || !termsAccepted || !selectedPlan}
                           className="w-full sm:w-auto px-6 py-3 bg-[#f26522] hover:bg-[#e05a1e] text-white font-medium rounded-xl shadow-lg shadow-[#f26522]/20 transition-all disabled:opacity-50"
                         >
                           {isVerifyingOtp ? "Verifying..." : "Verify OTP"}
@@ -1042,14 +1055,14 @@ export default function CustomerFormPage() {
               </div>
               <div className="text-right">
                 <p className="text-sm text-gray-600 line-through">₹{planDuration === "12" ? "4,999" : "7,999"}</p>
-                <p className="text-3xl font-bold text-[#f26522]">₹{getPrice()}</p>
+                <p className="text-3xl font-bold text-[#f26522]">{getPrice()}</p>
               </div>
             </div>
 
             <div className="space-y-4">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-gray-700">Refundable Security Deposit</span>
-                <span className="text-gray-900 font-medium">₹{getPrice()}</span>
+                <span className="text-gray-900 font-medium">{getPrice()}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-gray-700">GST on Deposit</span>
@@ -1057,7 +1070,7 @@ export default function CustomerFormPage() {
               </div>
               <div className="flex items-center justify-between text-lg font-bold pt-4 border-t border-gray-200">
                 <span className="text-gray-900">Total Payable Now</span>
-                <span className="text-[#f26522]">₹{getPrice()}</span>
+                <span className="text-[#f26522]">{getPrice()}</span>
               </div>
             </div>
 

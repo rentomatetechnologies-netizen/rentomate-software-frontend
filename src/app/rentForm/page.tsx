@@ -111,7 +111,8 @@ export default function RentalFormPage() {
   };
 
   const getPrice = () => {
-    return rentalPlanDuration === "12" ? 699 : 449;
+    // The rent this customer signed up at, not the current plan price.
+    return customer?.rentalAmount ?? "—";
   };
 
   const handleDownloadReceipt = async () => {
@@ -146,7 +147,7 @@ export default function RentalFormPage() {
       const res = await fetch(`${API_URL}/create-order`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ rentalPlanDuration: parseInt(rentalPlanDuration) }),
+        body: JSON.stringify({ customerId: customer.id, rentalPlanDuration: parseInt(rentalPlanDuration) }),
       });
 
       const data = await res.json();

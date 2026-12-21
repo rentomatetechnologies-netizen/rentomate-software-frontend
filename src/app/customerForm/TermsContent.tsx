@@ -1,7 +1,11 @@
 // Full text of the AKVINZ Subscription Agreement, shown inline on the
 // customer registration form so the subscriber can review it before
 // accepting the checkbox that gates OTP verification.
-export default function TermsContent() {
+import { formatINR, type Plan } from "@/lib/plans";
+
+const SLAB_LABELS: Record<number, string> = { 12: "Plan A (1 Year)", 24: "Plan B (2 Years)" };
+
+export default function TermsContent({ plans }: { plans: Plan[] }) {
   return (
     <div className="text-sm text-gray-700 space-y-6 leading-relaxed">
       <div>
@@ -102,8 +106,14 @@ export default function TermsContent() {
               </tr>
             </thead>
             <tbody>
-              <tr><td className="border border-gray-300 px-3 py-2">Plan A (1 Year)</td><td className="border border-gray-300 px-3 py-2">₹2,999</td><td className="border border-gray-300 px-3 py-2">₹699</td><td className="border border-gray-300 px-3 py-2">12</td></tr>
-              <tr><td className="border border-gray-300 px-3 py-2">Plan B (2 Years)</td><td className="border border-gray-300 px-3 py-2">₹3,999</td><td className="border border-gray-300 px-3 py-2">₹449</td><td className="border border-gray-300 px-3 py-2">24</td></tr>
+              {plans.map((plan) => (
+                <tr key={plan.planDuration}>
+                  <td className="border border-gray-300 px-3 py-2">{SLAB_LABELS[plan.planDuration]}</td>
+                  <td className="border border-gray-300 px-3 py-2">{formatINR(plan.securityDeposit)}</td>
+                  <td className="border border-gray-300 px-3 py-2">{formatINR(plan.monthlyRent)}</td>
+                  <td className="border border-gray-300 px-3 py-2">{plan.planDuration}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

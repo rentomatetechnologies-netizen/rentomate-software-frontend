@@ -2,6 +2,9 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { adminFetch, clearAdminToken, getAdminToken, API_BASE } from "@/lib/adminApi";
+import { usePlans } from "@/lib/plans";
+import PlanEditor from "./PlanEditor";
+import PaymentAlerts, { type PaymentAlert } from "./PaymentAlerts";
 
 interface Customer {
   id: string;
@@ -24,6 +27,7 @@ interface Customer {
   paymentStatus: string;
   rentalPlanDuration: number | null;
   rentalAmount: number | null;
+  securityDepositAmount: number | null; // deposit currently held
   subscriptionStatus: string;
   // Fixed for the whole 12/24-month committed term.
   planStartDate: string | null;
@@ -145,8 +149,6 @@ const SUBSCRIPTION_STATUS_FILTERS: { value: string; label: string }[] = [
   { value: "CANCELLED", label: "Cancelled" },
 ];
 
-const SECURITY_DEPOSIT_AMOUNTS: Record<number, number> = { 12: 2999, 24: 3999 };
-const RENTAL_AMOUNTS: Record<number, number> = { 12: 699, 24: 449 };
 
 const DOCUMENT_FIELDS: { key: keyof Customer; label: string; uploadField: string }[] = [
   { key: "aadharFrontImageUrl", label: "Aadhar (Front)", uploadField: "aadharFrontFile" },
@@ -377,13 +379,14 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-type AdminView = "dashboard" | "customers" | "drafts" | "location-changes" | "settings";
+type AdminView = "dashboard" | "customers" | "drafts" | "location-changes" | "alerts" | "settings";
 
 const NAV_ICONS: Record<string, string> = {
   dashboard: "M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z",
   customers: "M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z",
   drafts: "M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z",
   "location-changes": "M15 10.5a3 3 0 11-6 0 3 3 0 016 0z M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z",
+  alerts: "M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z",
   settings: "M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z M15 12a3 3 0 11-6 0 3 3 0 016 0z",
   logout: "M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9",
   menu: "M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5",
@@ -409,6 +412,7 @@ const NAV_ITEMS: { key: AdminView; label: string; description: string }[] = [
   { key: "customers", label: "Customers", description: "Search, filter and manage customer details" },
   { key: "drafts", label: "Drafts", description: "Registrations that were started but not completed" },
   { key: "location-changes", label: "Location Changes", description: "Review service address change requests" },
+  { key: "alerts", label: "Payment Alerts", description: "Failed payments, refunds and disputes that need your attention" },
   { key: "settings", label: "Settings", description: "Account, plans and system information" },
 ];
 
@@ -439,6 +443,11 @@ export default function AdminDashboardPage() {
   const router = useRouter();
 
   const [stats, setStats] = useState<Stats | null>(null);
+  const { plans, failed: plansFailed, reload: reloadPlans } = usePlans();
+  const [alerts, setAlerts] = useState<PaymentAlert[] | null>(null);
+  const [alertsFailed, setAlertsFailed] = useState(false);
+  const [openAlertCount, setOpenAlertCount] = useState(0);
+  const planFor = (months: number) => plans.find((p) => p.planDuration === months);
   const [statsFrom, setStatsFrom] = useState("");
   const [statsTo, setStatsTo] = useState("");
   const [customers, setCustomers] = useState<Customer[]>([]);
@@ -522,7 +531,8 @@ export default function AdminDashboardPage() {
   const [moneyTransactionsError, setMoneyTransactionsError] = useState("");
   const [payoutInitiatedStep, setPayoutInitiatedStep] = useState(false);
   const [newPlanDuration, setNewPlanDuration] = useState("");
-  const [planChangeAmount, setPlanChangeAmount] = useState("");
+  // null until the admin types a figure; the computed deposit difference is used meanwhile.
+  const [planChangeAmount, setPlanChangeAmount] = useState<string | null>(null);
   const [planChangeTopUpUrl, setPlanChangeTopUpUrl] = useState("");
   const [generatingTopUpLink, setGeneratingTopUpLink] = useState(false);
   const [copiedTopUpLink, setCopiedTopUpLink] = useState(false);
@@ -593,6 +603,20 @@ export default function AdminDashboardPage() {
     const data = await res.json();
     if (data.success) setStats(data.stats);
   }, [statsFrom, statsTo]);
+
+  const loadAlerts = useCallback(
+    () =>
+      adminFetch("/api/admin/alerts")
+        .then((res) => res.json())
+        .then((data) => {
+          if (!data.success) throw new Error(data.message);
+          setAlerts(data.alerts);
+          setOpenAlertCount(data.openCount);
+          setAlertsFailed(false);
+        })
+        .catch(() => setAlertsFailed(true)),
+    []
+  );
 
   const fetchAllCustomers = useCallback(async (statusOverride?: string, returnRequestedOverride?: string) => {
     const all: Customer[] = [];
@@ -694,7 +718,7 @@ export default function AdminDashboardPage() {
         c.autopayStatus || "NOT_SET",
         c.modelName,
         c.machineSerialNumber,
-        SECURITY_DEPOSIT_AMOUNTS[c.planDuration] ?? "",
+        c.securityDepositAmount ?? "",
         c.rentalAmount,
         c.nextRentDueDate ? formatDateDMY(c.nextRentDueDate) : "",
         c.lastPaymentDate ? formatDateDMY(c.lastPaymentDate) : "",
@@ -787,6 +811,11 @@ export default function AdminDashboardPage() {
   useEffect(() => {
     loadStats();
   }, [loadStats]);
+
+  // Once on load for the sidebar badge, and again whenever the page changes.
+  useEffect(() => {
+    loadAlerts();
+  }, [activeTab, loadAlerts]);
 
   useEffect(() => {
     loadCustomers();
@@ -1034,7 +1063,7 @@ export default function AdminDashboardPage() {
     // next monthly charge fires. Saving here writes the fallback in for
     // good, matching the backend's own "already on file" fallback.
     rentalPlanDuration: String(customer.rentalPlanDuration || customer.planDuration),
-    rentalAmount: String(customer.rentalAmount || RENTAL_AMOUNTS[customer.planDuration] || ""),
+    rentalAmount: String(customer.rentalAmount || ""),
     // The fixed whole-term contract dates — set once at first activation,
     // only changed by an explicit plan upgrade/downgrade.
     planStartDate: customer.planStartDate ? customer.planStartDate.slice(0, 10) : "",
@@ -1073,7 +1102,7 @@ export default function AdminDashboardPage() {
     setCopiedPaymentLinkId("");
     const defaultPlan = customer.planDuration === 12 ? 24 : 12;
     setNewPlanDuration(String(defaultPlan));
-    setPlanChangeAmount(String(Math.abs(SECURITY_DEPOSIT_AMOUNTS[defaultPlan] - SECURITY_DEPOSIT_AMOUNTS[customer.planDuration])));
+    setPlanChangeAmount(null);
     setPlanChangeTopUpUrl("");
     setCopiedTopUpLink(false);
     setPlanChangeRefundInitiated(false);
@@ -1101,7 +1130,7 @@ export default function AdminDashboardPage() {
         setEditForm(buildEditForm(data.customer));
         const updatedDefaultPlan = data.customer.planDuration === 12 ? 24 : 12;
         setNewPlanDuration(String(updatedDefaultPlan));
-        setPlanChangeAmount(String(Math.abs(SECURITY_DEPOSIT_AMOUNTS[updatedDefaultPlan] - SECURITY_DEPOSIT_AMOUNTS[data.customer.planDuration])));
+        setPlanChangeAmount(null);
       })
       .catch(() => {});
   };
@@ -1295,7 +1324,7 @@ export default function AdminDashboardPage() {
           setEditForm(buildEditForm(data.customer));
           const nextPlan = data.customer.planDuration === 12 ? 24 : 12;
           setNewPlanDuration(String(nextPlan));
-          setPlanChangeAmount(String(Math.abs(SECURITY_DEPOSIT_AMOUNTS[nextPlan] - SECURITY_DEPOSIT_AMOUNTS[data.customer.planDuration])));
+          setPlanChangeAmount(null);
           setPlanChangeTopUpUrl("");
           setPlanChangeSuccessMessage(`Payment recorded! Plan updated to ${data.customer.planDuration} months.`);
           setTimeout(() => setPlanChangeSuccessMessage(""), 5000);
@@ -1327,7 +1356,7 @@ export default function AdminDashboardPage() {
         if (prevPlan && prevPlan !== currentPlan) {
           const nextPlan = currentPlan === 12 ? 24 : 12;
           setNewPlanDuration(String(nextPlan));
-          setPlanChangeAmount(String(Math.abs(SECURITY_DEPOSIT_AMOUNTS[nextPlan] - SECURITY_DEPOSIT_AMOUNTS[currentPlan])));
+          setPlanChangeAmount(null);
           setPlanChangeTopUpUrl("");
           setPlanChangeSuccessMessage(`Payment detected! Plan updated to ${currentPlan} months.`);
           setTimeout(() => setPlanChangeSuccessMessage(""), 5000);
@@ -1631,7 +1660,9 @@ export default function AdminDashboardPage() {
 
   const planChangeDifference = (): number => {
     if (!selected || !newPlanDuration) return 0;
-    return SECURITY_DEPOSIT_AMOUNTS[Number(newPlanDuration)] - SECURITY_DEPOSIT_AMOUNTS[selected.planDuration];
+    const target = planFor(Number(newPlanDuration));
+    const held = selected.securityDepositAmount ?? planFor(selected.planDuration)?.securityDeposit;
+    return target && held !== undefined ? target.securityDeposit - held : 0;
   };
 
   const generateTopUpLink = async () => {
@@ -1673,8 +1704,8 @@ export default function AdminDashboardPage() {
     if (!selected || !newPlanDuration) return;
     const target = Number(newPlanDuration);
     const difference = planChangeDifference();
-    const amountHandled = Number(planChangeAmount);
-    if (isNaN(amountHandled) || amountHandled < 0) {
+    const amountHandled = planChangeAmount === null ? Math.abs(difference) : Number(planChangeAmount);
+    if (planChangeAmount?.trim() === "" || isNaN(amountHandled) || amountHandled < 0) {
       setError("Enter a valid amount paid/refunded");
       return;
     }
@@ -1682,6 +1713,8 @@ export default function AdminDashboardPage() {
       const confirmMsg =
         difference > 0
           ? `Apply the ${target}-month plan? This records a ₹${amountHandled} deposit top-up receipt.`
+          : difference === 0
+          ? `Apply the ${target}-month plan? The deposit stays the same.`
           : `Apply the ${target}-month plan? This records a ₹${amountHandled} deposit refund — make sure the refund has actually been sent to the customer.`;
       if (!confirm(confirmMsg)) return;
     }
@@ -1703,7 +1736,7 @@ export default function AdminDashboardPage() {
         setPlanChangeTopUpUrl("");
         const nextPlan = data.customer.planDuration === 12 ? 24 : 12;
         setNewPlanDuration(String(nextPlan));
-        setPlanChangeAmount(String(Math.abs(SECURITY_DEPOSIT_AMOUNTS[nextPlan] - SECURITY_DEPOSIT_AMOUNTS[data.customer.planDuration])));
+        setPlanChangeAmount(null);
         loadCustomers();
         loadStats();
         loadInvoices(selected.id);
@@ -1889,6 +1922,9 @@ export default function AdminDashboardPage() {
               >
                 <NavIcon name={item.key} />
                 <span className="flex-1 text-left">{item.label}</span>
+                {item.key === "alerts" && openAlertCount > 0 && (
+                  <span className="text-xs font-semibold rounded-md px-1.5 py-0.5 bg-red-100 text-red-700">{openAlertCount}</span>
+                )}
                 {item.key === "customers" && stats && (
                   <span className={`text-xs rounded-md px-1.5 py-0.5 ${active ? "bg-[#f26522]/15" : "bg-gray-100 text-gray-500"}`}>{stats.totalCustomers}</span>
                 )}
@@ -2074,24 +2110,7 @@ export default function AdminDashboardPage() {
         {activeTab === "settings" && (
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2 space-y-6">
-              <section className="bg-white border border-gray-200 rounded-2xl shadow-soft">
-                <div className="px-6 py-4 border-b border-gray-100">
-                  <h2 className="font-semibold text-gray-900">Plans &amp; Pricing</h2>
-                  <p className="text-xs text-gray-500 mt-0.5">Current subscription plans offered to customers.</p>
-                </div>
-                <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {[24, 12].map((months) => (
-                    <div key={months} className="rounded-xl border border-gray-200 p-5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-sm font-semibold text-gray-900">{months} Months</span>
-                        <span className="text-xs font-medium text-[#f26522] bg-[#f26522]/10 rounded-md px-2 py-0.5">{months === 24 ? "Smart Saver" : "Easy Flexi"}</span>
-                      </div>
-                      <p className="mt-3 text-3xl font-bold text-gray-900">₹{RENTAL_AMOUNTS[months]}<span className="text-sm font-normal text-gray-500"> / month</span></p>
-                      <p className="mt-1 text-sm text-gray-500">Refundable deposit ₹{SECURITY_DEPOSIT_AMOUNTS[months]}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
+              <PlanEditor plans={plans} failed={plansFailed} onChanged={reloadPlans} />
 
               <section className="bg-white border border-gray-200 rounded-2xl shadow-soft">
                 <div className="px-6 py-4 border-b border-gray-100">
@@ -2428,6 +2447,8 @@ export default function AdminDashboardPage() {
             </div>
           </div>
         )}
+
+        {activeTab === "alerts" && <PaymentAlerts alerts={alerts} failed={alertsFailed} onChanged={loadAlerts} />}
 
         {activeTab === "location-changes" && (
           <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-6 shadow-soft">
@@ -3283,7 +3304,7 @@ export default function AdminDashboardPage() {
                         <label className="block text-xs text-gray-500 mb-1">Rental Plan</label>
                         <div className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700">
                           {editForm.rentalPlanDuration
-                            ? `${editForm.rentalPlanDuration} months · ₹${RENTAL_AMOUNTS[Number(editForm.rentalPlanDuration)]}/month`
+                            ? `${editForm.rentalPlanDuration} months · ₹${editForm.rentalAmount || "-"}/month`
                             : "Not set"}
                         </div>
                       </div>
@@ -3378,32 +3399,37 @@ export default function AdminDashboardPage() {
                         </div>
                       )}
                       <div className="text-xs text-gray-500 mb-2">
-                        Current: {selected.planDuration} months · ₹{SECURITY_DEPOSIT_AMOUNTS[selected.planDuration]} deposit · ₹{RENTAL_AMOUNTS[selected.planDuration]}/month
+                        Current: {selected.planDuration} months · ₹{selected.securityDepositAmount ?? "-"} deposit · ₹{selected.rentalAmount ?? "-"}/month
                       </div>
                       <select
                         value={newPlanDuration}
                         onChange={(e) => {
-                          const target = Number(e.target.value);
                           setNewPlanDuration(e.target.value);
-                          setPlanChangeAmount(String(Math.abs(SECURITY_DEPOSIT_AMOUNTS[target] - SECURITY_DEPOSIT_AMOUNTS[selected.planDuration])));
+                          setPlanChangeAmount(null);
                           setPlanChangeTopUpUrl("");
                           setCopiedTopUpLink(false);
                           setPlanChangeRefundInitiated(false);
                         }}
                         className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                       >
-                        {[12, 24].filter((d) => d !== selected.planDuration).map((d) => (
-                          <option key={d} value={d}>
-                            {d} months · ₹{SECURITY_DEPOSIT_AMOUNTS[d]} deposit · ₹{RENTAL_AMOUNTS[d]}/month
+                        {plans.filter((p) => p.planDuration !== selected.planDuration).map((p) => (
+                          <option key={p.planDuration} value={p.planDuration}>
+                            {p.planDuration} months · ₹{p.securityDeposit} deposit · ₹{p.monthlyRent}/month
                           </option>
                         ))}
                       </select>
 
-                      {newPlanDuration && (
+                      {plansFailed && <p className="text-xs text-red-600 mt-2">Could not load plan prices. Reload the page to change this plan.</p>}
+
+                      {planFor(Number(newPlanDuration)) && (
                         <>
                           {planChangeDifference() > 0 ? (
                             <p className="text-xs text-amber-600 mt-2">
                               Customer must pay an additional ₹{planChangeDifference()} deposit top-up.
+                            </p>
+                          ) : planChangeDifference() === 0 ? (
+                            <p className="text-xs text-gray-500 mt-2">
+                              Both deposits are the same, so there is nothing to collect or refund.
                             </p>
                           ) : (
                             <p className="text-xs text-amber-600 mt-2">
@@ -3411,19 +3437,19 @@ export default function AdminDashboardPage() {
                             </p>
                           )}
 
-                          <div className="mt-2">
+                          {planChangeDifference() !== 0 && <div className="mt-2">
                             <label className="block text-xs text-gray-500 mb-1">
                               Amount {planChangeDifference() > 0 ? "Paid" : "Refunded"} (₹) &mdash; edit if it differs from the amount above
                             </label>
                             <input
                               type="number"
                               min="0"
-                              value={planChangeAmount}
+                              value={planChangeAmount ?? String(Math.abs(planChangeDifference()))}
                               onChange={(e) => setPlanChangeAmount(e.target.value)}
                               placeholder="e.g. 1000"
                               className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                             />
-                          </div>
+                          </div>}
 
                           {planChangeDifference() > 0 && (() => {
                             const activeTopUpLink = paymentLinkHistory.find(
@@ -3626,8 +3652,8 @@ export default function AdminDashboardPage() {
                             </div>
                           )}
 
-                          {planChangeDifference() < 0 && (() => {
-                            const blocked = !selected.planChangeRefundProofUrl && selected.planChangeRefundStatus !== "REFUND_SUCCESS" && !selected.planChangeRazorpayRefundId;
+                          {planChangeDifference() <= 0 && (() => {
+                            const blocked = planChangeDifference() < 0 && !selected.planChangeRefundProofUrl && selected.planChangeRefundStatus !== "REFUND_SUCCESS" && !selected.planChangeRazorpayRefundId;
                             return (
                               <>
                                 <button
@@ -3662,7 +3688,8 @@ export default function AdminDashboardPage() {
                             <div className="space-y-2 max-h-48 overflow-y-auto">
                               {planChangeInvoices.map((inv) => {
                                 const isRefund = inv.type === "REFUND";
-                                const planDirection = isRefund ? "24 months → 12 months" : "12 months → 24 months";
+                                const [, from, to] = inv.reason?.match(/from (\d+) to (\d+)/) ?? [];
+                                const planDirection = from ? `${from} months → ${to} months` : "-";
                                 const sourceMethod = inv.paymentMethod === "Razorpay" 
                                   ? (isRefund ? "Razorpay Refund" : "Razorpay Top-up")
                                   : (isRefund ? "Manual Refund" : "Manual Top-up");
