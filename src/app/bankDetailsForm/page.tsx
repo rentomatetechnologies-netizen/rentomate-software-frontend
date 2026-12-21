@@ -185,11 +185,11 @@ export default function BankDetailsFormPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#131724] text-white flex flex-col font-sans">
-      <header className="bg-[#1a1f30] flex items-center justify-between px-4 py-3 shadow-md sticky top-0 z-10 border-b border-gray-800">
+    <div className="min-h-screen bg-[#f7f8fa] text-gray-900 flex flex-col font-sans">
+      <header className="bg-white/90 backdrop-blur flex items-center justify-between px-4 py-3 shadow-[0_1px_0_rgba(16,24,40,0.02)] sticky top-0 z-10 border-b border-gray-200">
         <div className="w-8"></div>
         <div className="flex justify-center items-center">
-          <img src="/logo-footer.svg" alt="AKVINZ Logo" className="h-8 object-contain" />
+          <img src="/rentomate-logo.png" alt="Rentomate - Own Less, Live Smart" className="h-9 sm:h-10 w-auto object-contain" />
         </div>
         <div className="w-8"></div>
       </header>
@@ -200,10 +200,10 @@ export default function BankDetailsFormPage() {
       <main className="flex-grow max-w-3xl mx-auto w-full px-4 py-10 relative">
         {step < 3 && (
           <div className="text-center mb-10">
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
               {step === 1 ? "Customer Verification" : "Bank Account Details"}
             </h1>
-            <p className="text-gray-400 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+            <p className="text-gray-500 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
               {step === 1
                 ? "Enter your registered mobile number to proceed."
                 : "Provide the bank account you'd like us to use for any future payments to you."}
@@ -212,10 +212,10 @@ export default function BankDetailsFormPage() {
         )}
 
         {step === 1 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto">
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto">
             <div className="space-y-6">
               <div>
-                <label className="block text-sm text-gray-300 mb-2">Registered Mobile Number</label>
+                <label className="block text-sm text-gray-700 mb-2">Registered Mobile Number</label>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative flex-grow">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -226,7 +226,7 @@ export default function BankDetailsFormPage() {
                       value={mobileNumber}
                       onChange={(e) => setMobileNumber(e.target.value)}
                       disabled={otpVerified}
-                      className="block w-full pl-14 pr-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                      className="block w-full pl-14 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                       placeholder="Enter 10 digit number"
                     />
                   </div>
@@ -249,7 +249,7 @@ export default function BankDetailsFormPage() {
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value)}
                       placeholder="Enter 6-digit OTP"
-                      className="block w-full sm:w-1/2 px-4 py-3 bg-[#131724] border border-gray-700 rounded-xl text-center tracking-[0.5em] focus:ring-1 focus:ring-[#f26522] text-white"
+                      className="block w-full sm:w-1/2 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-center tracking-[0.5em] focus:ring-1 focus:ring-[#f26522] text-gray-900"
                       maxLength={6}
                     />
                     <button
@@ -263,9 +263,9 @@ export default function BankDetailsFormPage() {
                   </div>
                 )}
 
-                {otpError && <p className="mt-2 text-sm text-red-400">{otpError}</p>}
+                {otpError && <p className="mt-2 text-sm text-red-600">{otpError}</p>}
                 {otpVerified && (
-                  <p className="mt-2 text-sm text-green-400 flex items-center gap-2">
+                  <p className="mt-2 text-sm text-green-600 flex items-center gap-2">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                     </svg>
@@ -289,56 +289,56 @@ export default function BankDetailsFormPage() {
         )}
 
         {step === 2 && customer && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-8 max-w-xl mx-auto">
-            <div className="bg-[#131724] p-5 rounded-xl border border-gray-700">
-              <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Customer Details</h3>
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-8 max-w-xl mx-auto">
+            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Customer Details</h3>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <span className="block text-gray-500 mb-1">Name</span>
-                  <span className="font-medium text-white">{customer.fullName}</span>
+                  <span className="font-medium text-gray-900">{customer.fullName}</span>
                 </div>
                 <div>
                   <span className="block text-gray-500 mb-1">Mobile</span>
-                  <span className="font-medium text-white">{customer.mobileNumber}</span>
+                  <span className="font-medium text-gray-900">{customer.mobileNumber}</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-[#131724] p-5 rounded-xl border border-gray-700">
-              <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-1">Bank Account Details</h3>
+            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-1">Bank Account Details</h3>
               <p className="text-xs text-gray-500 mb-4">
                 This account will be used for any future payments we need to send you.
               </p>
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm text-gray-300 mb-2">Account Holder Name</label>
+                  <label className="block text-sm text-gray-700 mb-2">Account Holder Name</label>
                   <input
                     type="text"
                     value={bankAccountHolderName}
                     onChange={(e) => setBankAccountHolderName(e.target.value)}
-                    className="block w-full px-4 py-3 bg-[#1a1f30] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white placeholder-gray-600 transition-colors"
+                    className="block w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 placeholder-gray-400 transition-colors"
                     placeholder="As per bank records"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-300 mb-2">IFSC Code</label>
+                  <label className="block text-sm text-gray-700 mb-2">IFSC Code</label>
                   <input
                     type="text"
                     value={bankIfscCode}
                     onChange={(e) => setBankIfscCode(e.target.value.toUpperCase())}
-                    className={`block w-full px-4 py-3 bg-[#1a1f30] border rounded-xl focus:ring-1 text-white placeholder-gray-600 transition-colors uppercase ${
+                    className={`block w-full px-4 py-3 bg-white border rounded-xl focus:ring-1 text-gray-900 placeholder-gray-400 transition-colors uppercase ${
                       ifscStatus === "invalid"
                         ? "border-red-500 focus:ring-red-500 focus:border-red-500"
                         : ifscStatus === "valid"
                         ? "border-green-600 focus:ring-green-600 focus:border-green-600"
-                        : "border-gray-700 focus:ring-[#f26522] focus:border-[#f26522]"
+                        : "border-gray-200 focus:ring-[#f26522] focus:border-[#f26522]"
                     }`}
                     placeholder="e.g. SBIN0001234"
                     maxLength={11}
                   />
                   {ifscStatus === "checking" && <p className="mt-2 text-xs text-gray-500">Checking IFSC code...</p>}
                   {ifscStatus === "valid" && (
-                    <p className="mt-2 text-xs text-green-400 flex items-center gap-1">
+                    <p className="mt-2 text-xs text-green-600 flex items-center gap-1">
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                       </svg>
@@ -346,48 +346,48 @@ export default function BankDetailsFormPage() {
                     </p>
                   )}
                   {ifscStatus === "invalid" && (
-                    <p className="mt-2 text-xs text-red-400">This IFSC code doesn&apos;t exist. Please check and re-enter.</p>
+                    <p className="mt-2 text-xs text-red-600">This IFSC code doesn&apos;t exist. Please check and re-enter.</p>
                   )}
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-300 mb-2">Bank Name</label>
+                  <label className="block text-sm text-gray-700 mb-2">Bank Name</label>
                   <input
                     type="text"
                     value={bankName}
                     onChange={(e) => setBankName(e.target.value)}
-                    className="block w-full px-4 py-3 bg-[#1a1f30] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white placeholder-gray-600 transition-colors"
+                    className="block w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 placeholder-gray-400 transition-colors"
                     placeholder="e.g. State Bank of India"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-300 mb-2">Account Number</label>
+                  <label className="block text-sm text-gray-700 mb-2">Account Number</label>
                   <input
                     type="text"
                     inputMode="numeric"
                     value={bankAccountNumber}
                     onChange={(e) => setBankAccountNumber(e.target.value.replace(/\D/g, ""))}
-                    className="block w-full px-4 py-3 bg-[#1a1f30] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white placeholder-gray-600 transition-colors"
+                    className="block w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 placeholder-gray-400 transition-colors"
                     placeholder="Enter account number"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-300 mb-2">Re-enter Account Number</label>
+                  <label className="block text-sm text-gray-700 mb-2">Re-enter Account Number</label>
                   <input
                     type="text"
                     inputMode="numeric"
                     value={bankAccountNumberConfirm}
                     onChange={(e) => setBankAccountNumberConfirm(e.target.value.replace(/\D/g, ""))}
-                    className="block w-full px-4 py-3 bg-[#1a1f30] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white placeholder-gray-600 transition-colors"
+                    className="block w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 placeholder-gray-400 transition-colors"
                     placeholder="Re-enter to confirm"
                   />
                   {bankAccountNumber && bankAccountNumberConfirm && !accountNumbersMatch && (
-                    <p className="mt-2 text-sm text-red-400">Account numbers do not match.</p>
+                    <p className="mt-2 text-sm text-red-600">Account numbers do not match.</p>
                   )}
                 </div>
               </div>
             </div>
 
-            {submitError && <p className="text-sm text-red-400">{submitError}</p>}
+            {submitError && <p className="text-sm text-red-600">{submitError}</p>}
 
             <div className="pt-2">
               <button
@@ -402,7 +402,7 @@ export default function BankDetailsFormPage() {
                 type="button"
                 onClick={() => setStep(1)}
                 disabled={isSubmitting}
-                className="w-full mt-4 text-gray-400 hover:text-white text-sm font-medium transition-colors disabled:opacity-50"
+                className="w-full mt-4 text-gray-500 hover:text-gray-900 text-sm font-medium transition-colors disabled:opacity-50"
               >
                 ← Back
               </button>
@@ -411,20 +411,20 @@ export default function BankDetailsFormPage() {
         )}
 
         {step === 3 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-8 sm:p-12 backdrop-blur-sm text-center max-w-xl mx-auto">
-            <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
-              <svg className="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-8 sm:p-12 backdrop-blur-sm text-center max-w-xl mx-auto">
+            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg className="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
               </svg>
             </div>
-            <h2 className="text-3xl font-bold text-white mb-4">Bank Details Saved</h2>
-            <p className="text-gray-400 mb-8 leading-relaxed">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Bank Details Saved</h2>
+            <p className="text-gray-500 mb-8 leading-relaxed">
               Your bank account details have been saved successfully.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-8 py-3 bg-gray-800 hover:bg-gray-700 text-white font-medium rounded-xl border border-gray-700 transition-colors"
+              className="px-8 py-3 bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium rounded-xl border border-gray-200 transition-colors"
             >
               Back to Home
             </button>

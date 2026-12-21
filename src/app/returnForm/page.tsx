@@ -195,11 +195,11 @@ export default function ReturnFormPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#131724] text-white flex flex-col font-sans">
-      <header className="bg-[#1a1f30] flex items-center justify-between px-4 py-3 shadow-md sticky top-0 z-10 border-b border-gray-800">
+    <div className="min-h-screen bg-[#f7f8fa] text-gray-900 flex flex-col font-sans">
+      <header className="bg-white/90 backdrop-blur flex items-center justify-between px-4 py-3 shadow-[0_1px_0_rgba(16,24,40,0.02)] sticky top-0 z-10 border-b border-gray-200">
         <div className="w-8"></div>
         <div className="flex justify-center items-center">
-          <img src="/logo-footer.svg" alt="AKVINZ Logo" className="h-8 object-contain" />
+          <img src="/rentomate-logo.png" alt="Rentomate - Own Less, Live Smart" className="h-9 sm:h-10 w-auto object-contain" />
         </div>
         <div className="w-8"></div>
       </header>
@@ -210,10 +210,10 @@ export default function ReturnFormPage() {
       <main className="flex-grow max-w-3xl mx-auto w-full px-4 py-10 relative">
         {step < 3 && (
           <div className="text-center mb-10">
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
               {step === 1 ? "Customer Verification" : "Discontinue Subscription"}
             </h1>
-            <p className="text-gray-400 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+            <p className="text-gray-500 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
               {step === 1
                 ? "Enter your registered mobile number to proceed with your return request."
                 : "Review your subscription and confirm that you want to discontinue and return your product."}
@@ -222,10 +222,10 @@ export default function ReturnFormPage() {
         )}
 
         {step === 1 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto">
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto">
             <div className="space-y-6">
               <div>
-                <label className="block text-sm text-gray-300 mb-2">Registered Mobile Number</label>
+                <label className="block text-sm text-gray-700 mb-2">Registered Mobile Number</label>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative flex-grow">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -236,7 +236,7 @@ export default function ReturnFormPage() {
                       value={mobileNumber}
                       onChange={(e) => setMobileNumber(e.target.value)}
                       disabled={otpVerified}
-                      className="block w-full pl-14 pr-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                      className="block w-full pl-14 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                       placeholder="Enter 10 digit number"
                     />
                   </div>
@@ -259,7 +259,7 @@ export default function ReturnFormPage() {
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value)}
                       placeholder="Enter 6-digit OTP"
-                      className="block w-full sm:w-1/2 px-4 py-3 bg-[#131724] border border-gray-700 rounded-xl text-center tracking-[0.5em] focus:ring-1 focus:ring-[#f26522] text-white"
+                      className="block w-full sm:w-1/2 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-center tracking-[0.5em] focus:ring-1 focus:ring-[#f26522] text-gray-900"
                       maxLength={6}
                     />
                     <button
@@ -273,9 +273,9 @@ export default function ReturnFormPage() {
                   </div>
                 )}
 
-                {otpError && <p className="mt-2 text-sm text-red-400">{otpError}</p>}
+                {otpError && <p className="mt-2 text-sm text-red-600">{otpError}</p>}
                 {otpVerified && (
-                  <p className="mt-2 text-sm text-green-400 flex items-center gap-2">
+                  <p className="mt-2 text-sm text-green-600 flex items-center gap-2">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                     </svg>
@@ -295,7 +295,7 @@ export default function ReturnFormPage() {
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                   </button>
                 ) : (
-                  <p className="text-sm text-yellow-400 bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-4">
+                  <p className="text-sm text-amber-600 bg-amber-50 border border-amber-200 rounded-xl p-4">
                     You don&apos;t have an active subscription to discontinue.
                   </p>
                 )
@@ -305,37 +305,37 @@ export default function ReturnFormPage() {
         )}
 
         {step === 2 && customer && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-8 max-w-xl mx-auto">
-            <div className="bg-[#131724] p-5 rounded-xl border border-gray-700">
-              <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Customer Details</h3>
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-8 max-w-xl mx-auto">
+            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Customer Details</h3>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <span className="block text-gray-500 mb-1">Name</span>
-                  <span className="font-medium text-white">{customer.fullName}</span>
+                  <span className="font-medium text-gray-900">{customer.fullName}</span>
                 </div>
                 <div>
                   <span className="block text-gray-500 mb-1">Mobile</span>
-                  <span className="font-medium text-white">{customer.mobileNumber}</span>
+                  <span className="font-medium text-gray-900">{customer.mobileNumber}</span>
                 </div>
                 <div>
                   <span className="block text-gray-500 mb-1">Rental Plan</span>
-                  <span className="font-medium text-white">{customer.rentalPlanDuration ? `${customer.rentalPlanDuration} Months` : "-"}</span>
+                  <span className="font-medium text-gray-900">{customer.rentalPlanDuration ? `${customer.rentalPlanDuration} Months` : "-"}</span>
                 </div>
                 <div>
                   <span className="block text-gray-500 mb-1">Monthly Rent</span>
-                  <span className="font-medium text-white">{customer.rentalAmount ? `₹${customer.rentalAmount}` : "-"}</span>
+                  <span className="font-medium text-gray-900">{customer.rentalAmount ? `₹${customer.rentalAmount}` : "-"}</span>
                 </div>
                 <div className="col-span-2">
                   <span className="block text-gray-500 mb-1">Installation Address</span>
-                  <span className="font-medium text-white block">{customer.addressLine1}</span>
-                  {customer.addressLine2 && <span className="font-medium text-white block">{customer.addressLine2}</span>}
-                  <span className="font-medium text-white block">{customer.city}, {customer.state} - {customer.pincode}</span>
+                  <span className="font-medium text-gray-900 block">{customer.addressLine1}</span>
+                  {customer.addressLine2 && <span className="font-medium text-gray-900 block">{customer.addressLine2}</span>}
+                  <span className="font-medium text-gray-900 block">{customer.city}, {customer.state} - {customer.pincode}</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-[#131724] p-5 rounded-xl border border-gray-700">
-              <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-1">Refund Bank Details</h3>
+            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-1">Refund Bank Details</h3>
               <p className="text-xs text-gray-500 mb-4">
                 Your refundable security deposit will be sent to this account once the returned product is inspected.
               </p>
@@ -346,34 +346,34 @@ export default function ReturnFormPage() {
               )}
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm text-gray-300 mb-2">Account Holder Name</label>
+                  <label className="block text-sm text-gray-700 mb-2">Account Holder Name</label>
                   <input
                     type="text"
                     value={bankAccountHolderName}
                     onChange={(e) => setBankAccountHolderName(e.target.value)}
-                    className="block w-full px-4 py-3 bg-[#1a1f30] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white placeholder-gray-600 transition-colors"
+                    className="block w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 placeholder-gray-400 transition-colors"
                     placeholder="As per bank records"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-300 mb-2">IFSC Code</label>
+                  <label className="block text-sm text-gray-700 mb-2">IFSC Code</label>
                   <input
                     type="text"
                     value={bankIfscCode}
                     onChange={(e) => setBankIfscCode(e.target.value.toUpperCase())}
-                    className={`block w-full px-4 py-3 bg-[#1a1f30] border rounded-xl focus:ring-1 text-white placeholder-gray-600 transition-colors uppercase ${
+                    className={`block w-full px-4 py-3 bg-white border rounded-xl focus:ring-1 text-gray-900 placeholder-gray-400 transition-colors uppercase ${
                       ifscStatus === "invalid"
                         ? "border-red-500 focus:ring-red-500 focus:border-red-500"
                         : ifscStatus === "valid"
                         ? "border-green-600 focus:ring-green-600 focus:border-green-600"
-                        : "border-gray-700 focus:ring-[#f26522] focus:border-[#f26522]"
+                        : "border-gray-200 focus:ring-[#f26522] focus:border-[#f26522]"
                     }`}
                     placeholder="e.g. SBIN0001234"
                     maxLength={11}
                   />
                   {ifscStatus === "checking" && <p className="mt-2 text-xs text-gray-500">Checking IFSC code...</p>}
                   {ifscStatus === "valid" && (
-                    <p className="mt-2 text-xs text-green-400 flex items-center gap-1">
+                    <p className="mt-2 text-xs text-green-600 flex items-center gap-1">
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                       </svg>
@@ -381,63 +381,63 @@ export default function ReturnFormPage() {
                     </p>
                   )}
                   {ifscStatus === "invalid" && (
-                    <p className="mt-2 text-xs text-red-400">This IFSC code doesn&apos;t exist. Please check and re-enter.</p>
+                    <p className="mt-2 text-xs text-red-600">This IFSC code doesn&apos;t exist. Please check and re-enter.</p>
                   )}
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-300 mb-2">Bank Name</label>
+                  <label className="block text-sm text-gray-700 mb-2">Bank Name</label>
                   <input
                     type="text"
                     value={bankName}
                     onChange={(e) => setBankName(e.target.value)}
-                    className="block w-full px-4 py-3 bg-[#1a1f30] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white placeholder-gray-600 transition-colors"
+                    className="block w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 placeholder-gray-400 transition-colors"
                     placeholder="e.g. State Bank of India"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-300 mb-2">Account Number</label>
+                  <label className="block text-sm text-gray-700 mb-2">Account Number</label>
                   <input
                     type="text"
                     inputMode="numeric"
                     value={bankAccountNumber}
                     onChange={(e) => setBankAccountNumber(e.target.value.replace(/\D/g, ""))}
-                    className="block w-full px-4 py-3 bg-[#1a1f30] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white placeholder-gray-600 transition-colors"
+                    className="block w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 placeholder-gray-400 transition-colors"
                     placeholder="Enter account number"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-300 mb-2">Re-enter Account Number</label>
+                  <label className="block text-sm text-gray-700 mb-2">Re-enter Account Number</label>
                   <input
                     type="text"
                     inputMode="numeric"
                     value={bankAccountNumberConfirm}
                     onChange={(e) => setBankAccountNumberConfirm(e.target.value.replace(/\D/g, ""))}
-                    className="block w-full px-4 py-3 bg-[#1a1f30] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white placeholder-gray-600 transition-colors"
+                    className="block w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 placeholder-gray-400 transition-colors"
                     placeholder="Re-enter to confirm"
                   />
                   {bankAccountNumber && bankAccountNumberConfirm && !accountNumbersMatch && (
-                    <p className="mt-2 text-sm text-red-400">Account numbers do not match.</p>
+                    <p className="mt-2 text-sm text-red-600">Account numbers do not match.</p>
                   )}
                 </div>
               </div>
             </div>
 
-            <div className="border border-gray-700 rounded-xl bg-[#131724] overflow-hidden">
+            <div className="border border-gray-200 rounded-xl bg-gray-50 overflow-hidden">
               <div className="flex items-center gap-3 px-4 py-3">
                 <input
                   type="checkbox"
                   checked={legalDeclarationsAccepted}
                   onChange={(e) => setLegalDeclarationsAccepted(e.target.checked)}
-                  className="w-5 h-5 rounded border-gray-600 bg-[#1a1f30] text-[#f26522] focus:ring-1 focus:ring-[#f26522] accent-[#f26522] shrink-0"
+                  className="w-5 h-5 rounded border-gray-300 bg-white text-[#f26522] focus:ring-1 focus:ring-[#f26522] accent-[#f26522] shrink-0"
                 />
-                <span className="text-sm text-gray-300 flex-grow">
+                <span className="text-sm text-gray-700 flex-grow">
                   I have read and accept the Legal Declarations &amp; Liquidation Release
                 </span>
                 <button
                   type="button"
                   onClick={() => setLegalDeclarationsExpanded((v) => !v)}
                   aria-label={legalDeclarationsExpanded ? "Collapse terms" : "Expand terms"}
-                  className="p-1 text-gray-400 hover:text-white transition-colors shrink-0"
+                  className="p-1 text-gray-500 hover:text-gray-900 transition-colors shrink-0"
                 >
                   <svg
                     className={`w-5 h-5 transition-transform ${legalDeclarationsExpanded ? "rotate-180" : ""}`}
@@ -450,10 +450,10 @@ export default function ReturnFormPage() {
                 </button>
               </div>
               {legalDeclarationsExpanded && (
-                <div className="max-h-72 overflow-y-auto border-t border-gray-700 px-4 py-4 bg-[#1a1f30] space-y-4 text-sm text-gray-300 leading-relaxed">
-                  <h3 className="text-white font-bold text-base">Legal Declarations &amp; Liquidation Release</h3>
+                <div className="max-h-72 overflow-y-auto border-t border-gray-200 px-4 py-4 bg-white space-y-4 text-sm text-gray-700 leading-relaxed">
+                  <h3 className="text-gray-900 font-bold text-base">Legal Declarations &amp; Liquidation Release</h3>
                   <div>
-                    <h4 className="text-white font-semibold mb-1">4.1 Surrender of Possession</h4>
+                    <h4 className="text-gray-900 font-semibold mb-1">4.1 Surrender of Possession</h4>
                     <p>
                       The Subscriber hereby confirms that they have voluntarily surrendered possession of the Akvinz
                       Ultron ROM Water Purifier unit along with all original ancillary power and plumbing connectors
@@ -462,7 +462,7 @@ export default function ReturnFormPage() {
                     </p>
                   </div>
                   <div>
-                    <h4 className="text-white font-semibold mb-1">4.2 Full and Final Settlement</h4>
+                    <h4 className="text-gray-900 font-semibold mb-1">4.2 Full and Final Settlement</h4>
                     <p>
                       Both parties agree that the financial assessment detailed in Section 3 is final, binding, and
                       calculated in strict compliance with the liquidation guidelines of the Principal Agreement.
@@ -472,7 +472,7 @@ export default function ReturnFormPage() {
                     </p>
                   </div>
                   <div>
-                    <h4 className="text-white font-semibold mb-1">4.3 Dispute, Refusal to Sign, &amp; Recovery of Deficit</h4>
+                    <h4 className="text-gray-900 font-semibold mb-1">4.3 Dispute, Refusal to Sign, &amp; Recovery of Deficit</h4>
                     <p>
                       If the Subscriber disputes the assessment recorded in Section 3 above, or declines to sign
                       this Report, the Field Engineer shall record such refusal along with the date and time, and
@@ -488,7 +488,7 @@ export default function ReturnFormPage() {
                     </p>
                   </div>
                   <div>
-                    <h4 className="text-white font-semibold mb-1">5. Execution &amp; Sign-Off</h4>
+                    <h4 className="text-gray-900 font-semibold mb-1">5. Execution &amp; Sign-Off</h4>
                     <p className="italic">
                       &quot;I certify that I have witnessed the de-installation of the asset and agree with the
                       technician&apos;s assessment of the machine&apos;s physical condition and the final deposit
@@ -499,9 +499,9 @@ export default function ReturnFormPage() {
               )}
             </div>
 
-            <div className="bg-red-500/5 border border-red-500/20 rounded-xl p-5">
-              <h3 className="text-base font-semibold text-white mb-2">Before you continue</h3>
-              <p className="text-sm text-gray-400 leading-relaxed mb-4">
+            <div className="bg-red-50 border border-red-200 rounded-xl p-5">
+              <h3 className="text-base font-semibold text-gray-900 mb-2">Before you continue</h3>
+              <p className="text-sm text-gray-500 leading-relaxed mb-4">
                 Discontinuing your subscription will stop future billing and requires you to return the installed
                 product to Akvinz in good working condition. Our team will contact you to schedule a pickup.
               </p>
@@ -511,15 +511,15 @@ export default function ReturnFormPage() {
                   type="checkbox"
                   checked={agreed}
                   onChange={(e) => setAgreed(e.target.checked)}
-                  className="mt-0.5 w-5 h-5 rounded border-gray-600 bg-[#131724] text-[#f26522] focus:ring-1 focus:ring-[#f26522] accent-[#f26522] shrink-0"
+                  className="mt-0.5 w-5 h-5 rounded border-gray-300 bg-gray-50 text-[#f26522] focus:ring-1 focus:ring-[#f26522] accent-[#f26522] shrink-0"
                 />
-                <span className="text-sm text-gray-200 group-hover:text-white transition-colors">
+                <span className="text-sm text-gray-800 group-hover:text-gray-900 transition-colors">
                   I accept, I discontinue the subscription and return my product.
                 </span>
               </label>
             </div>
 
-            {submitError && <p className="text-sm text-red-400">{submitError}</p>}
+            {submitError && <p className="text-sm text-red-600">{submitError}</p>}
 
             <div className="pt-2">
               <button
@@ -534,7 +534,7 @@ export default function ReturnFormPage() {
                 type="button"
                 onClick={() => setStep(1)}
                 disabled={isSubmitting}
-                className="w-full mt-4 text-gray-400 hover:text-white text-sm font-medium transition-colors disabled:opacity-50"
+                className="w-full mt-4 text-gray-500 hover:text-gray-900 text-sm font-medium transition-colors disabled:opacity-50"
               >
                 ← Back
               </button>
@@ -543,21 +543,21 @@ export default function ReturnFormPage() {
         )}
 
         {step === 3 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-8 sm:p-12 backdrop-blur-sm text-center max-w-xl mx-auto">
-            <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
-              <svg className="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-8 sm:p-12 backdrop-blur-sm text-center max-w-xl mx-auto">
+            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg className="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
               </svg>
             </div>
-            <h2 className="text-3xl font-bold text-white mb-4">Return Request Submitted</h2>
-            <p className="text-gray-400 mb-8 leading-relaxed">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Return Request Submitted</h2>
+            <p className="text-gray-500 mb-8 leading-relaxed">
               Your subscription has been discontinued. Our team will reach out shortly to schedule the pickup of
               your product.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-8 py-3 bg-gray-800 hover:bg-gray-700 text-white font-medium rounded-xl border border-gray-700 transition-colors"
+              className="px-8 py-3 bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium rounded-xl border border-gray-200 transition-colors"
             >
               Back to Home
             </button>

@@ -207,7 +207,7 @@ export default function CustomerFormPage() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: data.order.amount,
         currency: data.order.currency,
-        name: "Akvinz",
+        name: "Rentomate",
         description: `Subscription - ${planDuration} Months`,
         order_id: data.order.id,
         handler: async function (response: any) {
@@ -453,16 +453,16 @@ export default function CustomerFormPage() {
   const canContinue = step === 1 ? personalDetailsComplete : otpVerified && allDocumentsUploaded && !emailAlreadyRegistered;
 
   return (
-    <div className="min-h-screen bg-gray-50 text-gray-900 flex flex-col font-sans">
+    <div className="min-h-screen bg-[#f7f8fa] text-gray-900 flex flex-col font-sans">
       {/* Top Header Navigation */}
-      <header className="bg-[#1a1f30] flex items-center justify-between px-4 py-3 shadow-sm sticky top-0 z-10 border-b border-gray-800">
-        <a href="https://akvinz.com/" target="_blank" rel="noopener noreferrer" className="p-2 text-gray-400 hover:text-white rounded-md transition-colors">
+      <header className="bg-white/90 backdrop-blur flex items-center justify-between px-4 py-3 shadow-[0_1px_0_rgba(16,24,40,0.02)] sticky top-0 z-10 border-b border-gray-200">
+        <a href="https://akvinz.com/" target="_blank" rel="noopener noreferrer" className="p-2 text-gray-400 hover:text-gray-900 rounded-md transition-colors">
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"></path>
           </svg>
         </a>
         <div className="flex justify-center items-center">
-          <img src="/logo-footer.svg" alt="AKVINZ Logo" className="h-8 object-contain" />
+          <img src="/rentomate-logo.png" alt="Rentomate - Own Less, Live Smart" className="h-9 sm:h-10 w-auto object-contain" />
         </div>
         <div className="flex space-x-2">
           {openContactCard && (
@@ -535,13 +535,6 @@ export default function CustomerFormPage() {
           </div>
         </div>
       </header>
-      <div className="mx-auto mt-4 h-20 w-[min(88vw,360px)] overflow-hidden rounded-xl bg-white" aria-label="Rent O Mate">
-        <img
-          src="/rent-o-mate-logo.png"
-          alt="Rent O Mate - Own Less, Live Smart"
-          className="h-auto w-full -translate-y-[40%]"
-        />
-      </div>
       <p className="mt-2 text-center text-xs text-gray-500 font-bold px-4">
         RENT O MATE is a registered service of AKVINZ.
       </p>
@@ -562,7 +555,7 @@ export default function CustomerFormPage() {
             </h1>
             <p className="text-gray-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
               {step === 1
-                ? "Welcome to Akvinz! Please provide your plan and personal details to continue."
+                ? "Welcome to Rentomate! Please provide your plan and personal details to continue."
                 : step === 2
                   ? "Upload the required identity and residence documents to continue."
                   : "Review your selected plan and complete the secure payment to finish your registration."}
@@ -583,7 +576,7 @@ export default function CustomerFormPage() {
               </div>
             )}
             {step === 1 && resumedDraft && !isResumingDraft && (
-              <div className="flex items-center gap-2 text-sm text-green-400 bg-green-500/10 border border-green-500/20 rounded-xl px-4 py-3">
+              <div className="flex items-center gap-2 text-sm text-green-600 bg-green-50 border border-green-200 rounded-xl px-4 py-3">
                 <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                 </svg>
@@ -592,7 +585,7 @@ export default function CustomerFormPage() {
             )}
 
             {/* Subscription Plan Card */}
-            <div className={step === 1 ? "bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm" : "hidden"}>
+            <div className={step === 1 ? "bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-soft" : "hidden"}>
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-8 h-8 rounded bg-[#f26522]/10 flex items-center justify-center text-[#f26522]">
                   <span className="font-bold text-sm">01</span>
@@ -628,7 +621,7 @@ export default function CustomerFormPage() {
             </div>
 
             {/* Personal Information Card */}
-            <div className={step === 1 ? "bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm" : "hidden"}>
+            <div className={step === 1 ? "bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-soft" : "hidden"}>
               <div className="flex items-center gap-3 mb-6">
                 <div className="w-8 h-8 rounded bg-[#f26522]/10 flex items-center justify-center text-[#f26522]">
                   <span className="font-bold text-sm">02</span>
@@ -666,7 +659,7 @@ export default function CustomerFormPage() {
                           value={mobileNumber}
                           onChange={(e) => setMobileNumber(e.target.value)}
                           disabled={otpVerified}
-                          className={`block w-full pl-12 pr-4 py-3 bg-gray-50 border rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 placeholder-gray-400 transition-colors ${otpVerified ? 'border-green-500/50 opacity-70' : 'border-gray-300'}`}
+                          className={`block w-full pl-12 pr-4 py-3 bg-gray-50 border rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 placeholder-gray-400 transition-colors ${otpVerified ? 'border-green-300 opacity-70' : 'border-gray-300'}`}
                           placeholder="Enter 10 digit number"
                         />
                       </div>
@@ -683,7 +676,7 @@ export default function CustomerFormPage() {
                       )}
 
                       {otpVerified && (
-                        <div className="flex items-center justify-center px-4 py-3 bg-green-500/10 text-green-400 font-medium rounded-xl border border-green-500/20">
+                        <div className="flex items-center justify-center px-4 py-3 bg-green-50 text-green-600 font-medium rounded-xl border border-green-200">
                           <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
                           Verified
                         </div>
@@ -747,17 +740,17 @@ export default function CustomerFormPage() {
                       </div>
                     )}
                     {otpSent && !otpVerified && !termsAccepted && (
-                      <p className="mt-2 text-xs text-yellow-400">
+                      <p className="mt-2 text-xs text-amber-600">
                         Please accept the Subscription Agreement above before verifying your OTP.
                       </p>
                     )}
 
                     {otpError && (
-                      <p className="mt-2 text-sm text-red-400">{otpError}</p>
+                      <p className="mt-2 text-sm text-red-600">{otpError}</p>
                     )}
 
                     {mobileAlreadyRegistered && !otpVerified && (
-                      <p className="mt-2 text-sm text-red-400">
+                      <p className="mt-2 text-sm text-red-600">
                         This mobile number is already registered. Please use the rent or manage-subscription link instead.
                       </p>
                     )}
@@ -792,11 +785,11 @@ export default function CustomerFormPage() {
                         Checking email availability...
                       </p>
                     ) : emailAlreadyRegistered ? (
-                      <p className="mt-2 text-sm text-red-400">
+                      <p className="mt-2 text-sm text-red-600">
                         This email is already registered. Please use a different email.
                       </p>
                     ) : isValidEmailFormat ? (
-                      <p className="mt-2 text-sm text-green-400 flex items-center gap-1.5">
+                      <p className="mt-2 text-sm text-green-600 flex items-center gap-1.5">
                         <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                         </svg>
@@ -848,7 +841,7 @@ export default function CustomerFormPage() {
             </div>
 
             {/* Identity Documents Card */}
-            <div className={step === 2 ? "bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm" : "hidden"}>
+            <div className={step === 2 ? "bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-soft" : "hidden"}>
               <div className="flex items-stretch gap-3 mb-6">
                 <div className="w-8 rounded bg-[#f26522]/10 flex items-center justify-center text-[#f26522] shrink-0">
                   <span className="font-bold text-sm">03</span>
@@ -920,7 +913,7 @@ export default function CustomerFormPage() {
             </div>
 
             {/* Residence Status Card */}
-            <div className={step === 2 ? "bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm" : "hidden"}>
+            <div className={step === 2 ? "bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-soft" : "hidden"}>
               <div className="flex items-center gap-3 mb-2">
                 <div className="w-8 h-8 rounded bg-[#f26522]/10 flex items-center justify-center text-[#f26522]">
                   <span className="font-bold text-sm">04</span>
@@ -1019,7 +1012,7 @@ export default function CustomerFormPage() {
                 </button>
               )}
               {step === 2 && otpVerified && !allDocumentsUploaded && (
-                <p className="text-center text-xs text-red-400 mt-3">
+                <p className="text-center text-xs text-red-600 mt-3">
                   Please upload all 4 required documents to continue.
                 </p>
               )}
@@ -1038,9 +1031,9 @@ export default function CustomerFormPage() {
           <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-8 max-w-xl mx-auto mt-4 shadow-2xl shadow-black/20">
             <div className="flex items-center justify-between border-b border-gray-200 pb-6">
               <div>
-                <h3 className="text-xl font-bold text-gray-900">Rent O Mate By Akvinz</h3>
+                <h3 className="text-xl font-bold text-gray-900">Rentomate</h3>
                 <p className="text-gray-600 mt-1">{planDuration} Months Subscription</p>
-                <span className="inline-flex items-center gap-1.5 mt-3 px-2.5 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-400 text-xs font-medium">
+                <span className="inline-flex items-center gap-1.5 mt-3 px-2.5 py-1 rounded-full bg-green-50 border border-green-200 text-green-600 text-xs font-medium">
                   <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                   </svg>
@@ -1060,7 +1053,7 @@ export default function CustomerFormPage() {
               </div>
               <div className="flex items-center justify-between text-sm">
                 <span className="text-gray-700">GST on Deposit</span>
-                <span className="text-gray-900 font-medium text-green-400">Not Applicable</span>
+                <span className="text-gray-900 font-medium text-green-600">Not Applicable</span>
               </div>
               <div className="flex items-center justify-between text-lg font-bold pt-4 border-t border-gray-200">
                 <span className="text-gray-900">Total Payable Now</span>
@@ -1091,7 +1084,7 @@ export default function CustomerFormPage() {
                   </svg>
                 )}
               </button>
-              <div className="mt-5 flex items-center justify-center gap-2 text-green-500">
+              <div className="mt-5 flex items-center justify-center gap-2 text-green-600">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
                 </svg>
@@ -1111,16 +1104,16 @@ export default function CustomerFormPage() {
 
         {step === 4 && (
           <div className="bg-white border border-gray-200 rounded-2xl p-8 sm:p-12 backdrop-blur-sm text-center max-w-xl mx-auto mt-4">
-            <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
-              <svg className="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg className="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
               </svg>
             </div>
             <h2 className="text-3xl font-bold text-gray-900 mb-4">Registration Successful!</h2>
             <p className="text-gray-600 mb-8">
-              Thank you for choosing Akvinz. Your payment has been successfully received and your registration is complete.
+              Thank you for choosing Rentomate. Your payment has been successfully received and your registration is complete.
             </p>
-            {receiptError && <p className="text-red-400 text-sm mb-4">{receiptError}</p>}
+            {receiptError && <p className="text-red-600 text-sm mb-4">{receiptError}</p>}
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               {invoiceId && (
                 <button

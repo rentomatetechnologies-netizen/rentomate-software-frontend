@@ -158,11 +158,11 @@ export default function LocationChangeFormPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#131724] text-white flex flex-col font-sans">
-      <header className="bg-[#1a1f30] flex items-center justify-between px-4 py-3 shadow-md sticky top-0 z-10 border-b border-gray-800">
+    <div className="min-h-screen bg-[#f7f8fa] text-gray-900 flex flex-col font-sans">
+      <header className="bg-white/90 backdrop-blur flex items-center justify-between px-4 py-3 shadow-[0_1px_0_rgba(16,24,40,0.02)] sticky top-0 z-10 border-b border-gray-200">
         <div className="w-8"></div>
         <div className="flex justify-center items-center">
-          <img src="/logo-footer.svg" alt="AKVINZ Logo" className="h-8 object-contain" />
+          <img src="/rentomate-logo.png" alt="Rentomate - Own Less, Live Smart" className="h-9 sm:h-10 w-auto object-contain" />
         </div>
         <div className="w-8"></div>
       </header>
@@ -173,10 +173,10 @@ export default function LocationChangeFormPage() {
       <main className="flex-grow max-w-3xl mx-auto w-full px-4 py-10 relative">
         {step < 5 && (
           <div className="text-center mb-10">
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
               {step === 1 ? "Customer Verification" : "Location Change Request"}
             </h1>
-            <p className="text-gray-400 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+            <p className="text-gray-500 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
               {step === 1
                 ? "Enter your registered mobile number to proceed."
                 : `Submit location change request for customer: ${customer?.fullName}`}
@@ -186,10 +186,10 @@ export default function LocationChangeFormPage() {
 
         {/* STEP 1: Verification */}
         {step === 1 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto">
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto">
             <div className="space-y-6">
               <div>
-                <label className="block text-sm text-gray-300 mb-2">Registered Mobile Number</label>
+                <label className="block text-sm text-gray-700 mb-2">Registered Mobile Number</label>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative flex-grow">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -200,7 +200,7 @@ export default function LocationChangeFormPage() {
                       value={mobileNumber}
                       onChange={(e) => setMobileNumber(e.target.value)}
                       disabled={otpVerified}
-                      className="block w-full pl-14 pr-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                      className="block w-full pl-14 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                       placeholder="Enter 10 digit number"
                     />
                   </div>
@@ -222,7 +222,7 @@ export default function LocationChangeFormPage() {
                       type="text"
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value)}
-                      className="block w-full px-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                      className="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                       placeholder="Enter 6-digit OTP"
                       maxLength={6}
                     />
@@ -247,76 +247,76 @@ export default function LocationChangeFormPage() {
 
         {/* STEP 2: Location Details */}
         {step === 2 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto space-y-6">
-            <h2 className="text-xl font-semibold border-b border-gray-800 pb-3">New Location Details</h2>
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto space-y-6">
+            <h2 className="text-xl font-semibold border-b border-gray-200 pb-3">New Location Details</h2>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-300 mb-1">Full Address *</label>
+                <label className="block text-sm text-gray-700 mb-1">Full Address *</label>
                 <textarea
                   rows={3}
                   value={newFullAddress}
                   onChange={(e) => setNewFullAddress(e.target.value)}
-                  className="block w-full px-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                  className="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                   placeholder="Street name, landmark, building etc."
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm text-gray-300 mb-1">City / Town *</label>
+                  <label className="block text-sm text-gray-700 mb-1">City / Town *</label>
                   <input
                     type="text"
                     value={newCity}
                     onChange={(e) => setNewCity(e.target.value)}
-                    className="block w-full px-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                    className="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-300 mb-1">District *</label>
+                  <label className="block text-sm text-gray-700 mb-1">District *</label>
                   <input
                     type="text"
                     value={newDistrict}
                     onChange={(e) => setNewDistrict(e.target.value)}
-                    className="block w-full px-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                    className="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm text-gray-300 mb-1">State *</label>
+                  <label className="block text-sm text-gray-700 mb-1">State *</label>
                   <input
                     type="text"
                     value={newState}
                     onChange={(e) => setNewState(e.target.value)}
-                    className="block w-full px-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                    className="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm text-gray-300 mb-1">PIN Code *</label>
+                  <label className="block text-sm text-gray-700 mb-1">PIN Code *</label>
                   <input
                     type="text"
                     value={newPincode}
                     onChange={(e) => setNewPincode(e.target.value)}
-                    className="block w-full px-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                    className="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm text-gray-300 mb-2">Residence Status *</label>
+                <label className="block text-sm text-gray-700 mb-2">Residence Status *</label>
                 <div className="flex gap-4">
                   <button
                     type="button"
                     onClick={() => setNewResidenceStatus("permanent")}
-                    className={`flex-1 py-3 px-4 rounded-xl border font-medium transition-colors ${newResidenceStatus === "permanent" ? "bg-[#f26522]/10 border-[#f26522] text-[#f26522]" : "border-gray-700 text-gray-400 hover:border-gray-500"}`}
+                    className={`flex-1 py-3 px-4 rounded-xl border font-medium transition-colors ${newResidenceStatus === "permanent" ? "bg-[#f26522]/10 border-[#f26522] text-[#f26522]" : "border-gray-200 text-gray-500 hover:border-gray-400"}`}
                   >
                     Permanent House
                   </button>
                   <button
                     type="button"
                     onClick={() => setNewResidenceStatus("rent")}
-                    className={`flex-1 py-3 px-4 rounded-xl border font-medium transition-colors ${newResidenceStatus === "rent" ? "bg-[#f26522]/10 border-[#f26522] text-[#f26522]" : "border-gray-700 text-gray-400 hover:border-gray-500"}`}
+                    className={`flex-1 py-3 px-4 rounded-xl border font-medium transition-colors ${newResidenceStatus === "rent" ? "bg-[#f26522]/10 border-[#f26522] text-[#f26522]" : "border-gray-200 text-gray-500 hover:border-gray-400"}`}
                   >
                     Rent House
                   </button>
@@ -339,19 +339,19 @@ export default function LocationChangeFormPage() {
 
         {/* STEP 3: Address Proof */}
         {step === 3 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto space-y-6">
-            <h2 className="text-xl font-semibold border-b border-gray-800 pb-3">New Address Proof</h2>
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto space-y-6">
+            <h2 className="text-xl font-semibold border-b border-gray-200 pb-3">New Address Proof</h2>
 
             <div className="space-y-4">
               <div>
-                <span className="block text-sm text-gray-300 mb-2">Select Proof Type *</span>
+                <span className="block text-sm text-gray-700 mb-2">Select Proof Type *</span>
                 <div className="flex flex-wrap gap-2">
                   {(newResidenceStatus === "permanent" ? permanentDocOptions : rentDocOptions).map((doc) => (
                     <button
                       key={doc}
                       type="button"
                       onClick={() => setProofType(doc)}
-                      className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${proofType === doc ? 'bg-[#f26522]/10 border-[#f26522] text-[#f26522]' : 'border-gray-700 text-gray-400 hover:border-gray-500'}`}
+                      className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${proofType === doc ? 'bg-[#f26522]/10 border-[#f26522] text-[#f26522]' : 'border-gray-200 text-gray-500 hover:border-gray-400'}`}
                     >
                       {doc}
                     </button>
@@ -360,8 +360,8 @@ export default function LocationChangeFormPage() {
               </div>
 
               <div>
-                <label className="block text-sm text-gray-300 mb-2">Proof Document *</label>
-                <div className="border-2 border-dashed border-gray-700 rounded-xl p-6 text-center hover:border-gray-500 transition-colors relative cursor-pointer">
+                <label className="block text-sm text-gray-700 mb-2">Proof Document *</label>
+                <div className="border-2 border-dashed border-gray-200 rounded-xl p-6 text-center hover:border-gray-400 transition-colors relative cursor-pointer">
                   <input
                     type="file"
                     accept="image/*,application/pdf"
@@ -369,10 +369,10 @@ export default function LocationChangeFormPage() {
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                   />
                   <div className="space-y-2">
-                    <svg className="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                    <svg className="mx-auto h-12 w-12 text-gray-500" stroke="currentColor" fill="none" viewBox="0 0 48 48">
                       <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
-                    <p className="text-sm text-gray-300">
+                    <p className="text-sm text-gray-700">
                       {proofFile ? `Selected: ${proofFile.name}` : "Click or drag file to upload proof document"}
                     </p>
                     <p className="text-xs text-gray-500">PNG, JPG, PDF up to 10MB</p>
@@ -385,7 +385,7 @@ export default function LocationChangeFormPage() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="flex-1 py-3 bg-[#131724] border border-gray-700 text-gray-400 hover:text-white rounded-xl transition-colors"
+                className="flex-1 py-3 bg-gray-50 border border-gray-200 text-gray-500 hover:text-gray-900 rounded-xl transition-colors"
               >
                 Back
               </button>
@@ -403,17 +403,17 @@ export default function LocationChangeFormPage() {
 
         {/* STEP 4: Reason */}
         {step === 4 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto space-y-6">
-            <h2 className="text-xl font-semibold border-b border-gray-800 pb-3">Reason for Location Change</h2>
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto space-y-6">
+            <h2 className="text-xl font-semibold border-b border-gray-200 pb-3">Reason for Location Change</h2>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-sm text-gray-300 mb-1">Reason *</label>
+                <label className="block text-sm text-gray-700 mb-1">Reason *</label>
                 <textarea
                   rows={4}
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  className="block w-full px-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                  className="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                   placeholder="Explain why you are changing location..."
                 />
               </div>
@@ -427,7 +427,7 @@ export default function LocationChangeFormPage() {
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="flex-1 py-3 bg-[#131724] border border-gray-700 text-gray-400 hover:text-white rounded-xl transition-colors"
+                className="flex-1 py-3 bg-gray-50 border border-gray-200 text-gray-500 hover:text-gray-900 rounded-xl transition-colors"
               >
                 Back
               </button>
@@ -445,15 +445,15 @@ export default function LocationChangeFormPage() {
 
         {/* STEP 5: Success Screen */}
         {step === 5 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-8 backdrop-blur-sm max-w-md mx-auto text-center space-y-6">
-            <div className="w-16 h-16 bg-green-500/10 text-green-500 rounded-full flex items-center justify-center mx-auto border border-green-500/20">
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-8 backdrop-blur-sm max-w-md mx-auto text-center space-y-6">
+            <div className="w-16 h-16 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto border border-green-200">
               <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
               </svg>
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-white mb-2">Request Submitted!</h2>
-              <p className="text-gray-400 text-sm leading-relaxed">
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">Request Submitted!</h2>
+              <p className="text-gray-500 text-sm leading-relaxed">
                 Your location change request has been submitted successfully. Our admin team will review the details and update you.
               </p>
             </div>

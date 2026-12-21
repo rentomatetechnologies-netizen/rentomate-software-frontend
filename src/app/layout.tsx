@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AKVINZ",
-  description: "AKVINZ RO water purifiers on rent — pure, safe drinking water for your home.",
+  title: "Rentomate",
+  description: "Rentomate — Own Less, Live Smart. RO water purifiers on rent — pure, safe drinking water for your home.",
 };
 
 export default function RootLayout({

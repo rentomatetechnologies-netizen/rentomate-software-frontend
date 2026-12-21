@@ -42,44 +42,44 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#131724] text-white flex flex-col font-sans">
-      <header className="bg-[#1a1f30] flex items-center justify-center px-4 py-3 shadow-md border-b border-gray-800">
-        <img src="/logo-footer.svg" alt="AKVINZ Logo" className="h-8 object-contain" />
+    <div className="min-h-screen bg-[#f7f8fa] text-gray-900 flex flex-col font-sans">
+      <header className="bg-white/90 backdrop-blur flex items-center justify-center px-4 py-3 shadow-[0_1px_0_rgba(16,24,40,0.02)] border-b border-gray-200">
+        <img src="/rentomate-logo.png" alt="Rentomate - Own Less, Live Smart" className="h-9 sm:h-10 w-auto object-contain" />
       </header>
 
       <main className="flex-grow flex items-center justify-center px-4 py-10">
-        <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm w-full max-w-md">
-          <h1 className="text-2xl font-bold text-white mb-1 text-center">Admin Login</h1>
-          <p className="text-gray-400 text-sm text-center mb-6">Sign in to manage customers</p>
+        <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm w-full max-w-md">
+          <h1 className="text-2xl font-bold text-gray-900 mb-1 text-center">Admin Login</h1>
+          <p className="text-gray-500 text-sm text-center mb-6">Sign in to manage customers</p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm text-gray-300 mb-2">Email</label>
+              <label className="block text-sm text-gray-700 mb-2">Email</label>
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="block w-full px-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                className="block w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                 placeholder="admin@akvinz.com"
               />
             </div>
             <div>
-              <label className="block text-sm text-gray-300 mb-2">Password</label>
+              <label className="block text-sm text-gray-700 mb-2">Password</label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  className="block w-full px-4 py-3 pr-11 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                  className="block w-full px-4 py-3 pr-11 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                   placeholder="Enter password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-200 transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800 transition-colors"
                 >
                   {showPassword ? (
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -96,7 +96,7 @@ export default function AdminLoginPage() {
               </div>
             </div>
 
-            {error && <p className="text-sm text-red-400">{error}</p>}
+            {error && <p className="text-sm text-red-600">{error}</p>}
 
             <button
               type="submit"

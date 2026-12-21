@@ -161,7 +161,7 @@ export default function RentalFormPage() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: data.order.amount,
         currency: data.order.currency,
-        name: "Akvinz",
+        name: "Rentomate",
         description: `Monthly Rent - ${rentalPlanDuration} Months Subscription`,
         order_id: data.order.id,
         handler: async function (response: any) {
@@ -260,7 +260,7 @@ export default function RentalFormPage() {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         subscription_id: data.subscriptionId,
         recurring: 1,
-        name: "Akvinz",
+        name: "Rentomate",
         description: `Rental Autopay - ${rentalPlanDuration} Months Subscription`,
         handler: async function (response: any) {
           try {
@@ -329,11 +329,11 @@ export default function RentalFormPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#131724] text-white flex flex-col font-sans">
-      <header className="bg-[#1a1f30] flex items-center justify-between px-4 py-3 shadow-md sticky top-0 z-10 border-b border-gray-800">
+    <div className="min-h-screen bg-[#f7f8fa] text-gray-900 flex flex-col font-sans">
+      <header className="bg-white/90 backdrop-blur flex items-center justify-between px-4 py-3 shadow-[0_1px_0_rgba(16,24,40,0.02)] sticky top-0 z-10 border-b border-gray-200">
         <div className="w-8"></div> {/* Spacer */}
         <div className="flex justify-center items-center">
-          <img src="/logo-footer.svg" alt="AKVINZ Logo" className="h-8 object-contain" />
+          <img src="/rentomate-logo.png" alt="Rentomate - Own Less, Live Smart" className="h-9 sm:h-10 w-auto object-contain" />
         </div>
         <div className="w-8"></div> {/* Spacer */}
       </header>
@@ -344,20 +344,20 @@ export default function RentalFormPage() {
       <main className="flex-grow max-w-3xl mx-auto w-full px-4 py-10 relative">
         {step < 3 && (
           <div className="text-center mb-10">
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
               {step === 1 ? "Customer Verification" : "Start Your Subscription"}
             </h1>
-            <p className="text-gray-400 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+            <p className="text-gray-500 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
               {step === 1 ? "Enter your registered mobile number to proceed." : "Review your details and pay the first month's rent to activate your 30-day billing cycle."}
             </p>
           </div>
         )}
 
         {step === 1 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto">
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto">
             <div className="space-y-6">
               <div>
-                <label className="block text-sm text-gray-300 mb-2">Registered Mobile Number</label>
+                <label className="block text-sm text-gray-700 mb-2">Registered Mobile Number</label>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative flex-grow">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -368,7 +368,7 @@ export default function RentalFormPage() {
                       value={mobileNumber}
                       onChange={(e) => setMobileNumber(e.target.value)}
                       disabled={otpVerified}
-                      className="block w-full pl-14 pr-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                      className="block w-full pl-14 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                       placeholder="Enter 10 digit number"
                     />
                   </div>
@@ -391,7 +391,7 @@ export default function RentalFormPage() {
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value)}
                       placeholder="Enter 6-digit OTP"
-                      className="block w-full sm:w-1/2 px-4 py-3 bg-[#131724] border border-gray-700 rounded-xl text-center tracking-[0.5em] focus:ring-1 focus:ring-[#f26522] text-white"
+                      className="block w-full sm:w-1/2 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-center tracking-[0.5em] focus:ring-1 focus:ring-[#f26522] text-gray-900"
                       maxLength={6}
                     />
                     <button
@@ -405,8 +405,8 @@ export default function RentalFormPage() {
                   </div>
                 )}
 
-                {otpError && <p className="mt-2 text-sm text-red-400">{otpError}</p>}
-                {otpVerified && <p className="mt-2 text-sm text-green-400 flex items-center gap-2"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg> Mobile Verified successfully!</p>}
+                {otpError && <p className="mt-2 text-sm text-red-600">{otpError}</p>}
+                {otpVerified && <p className="mt-2 text-sm text-green-600 flex items-center gap-2"><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg> Mobile Verified successfully!</p>}
               </div>
 
               {otpVerified && customer && (
@@ -424,25 +424,25 @@ export default function RentalFormPage() {
         )}
 
         {step === 2 && customer && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-8 max-w-xl mx-auto">
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-8 max-w-xl mx-auto">
 
             {/* Customer Summary */}
-            <div className="bg-[#131724] p-5 rounded-xl border border-gray-700">
-              <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Customer Details</h3>
+            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Customer Details</h3>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <span className="block text-gray-500 mb-1">Name</span>
-                  <span className="font-medium text-white">{customer.fullName}</span>
+                  <span className="font-medium text-gray-900">{customer.fullName}</span>
                 </div>
                 <div>
                   <span className="block text-gray-500 mb-1">Mobile</span>
-                  <span className="font-medium text-white">{customer.mobileNumber}</span>
+                  <span className="font-medium text-gray-900">{customer.mobileNumber}</span>
                 </div>
                 <div className="col-span-2">
                   <span className="block text-gray-500 mb-1">Installation Address</span>
-                  <span className="font-medium text-white block">{customer.addressLine1}</span>
-                  {customer.addressLine2 && <span className="font-medium text-white block">{customer.addressLine2}</span>}
-                  <span className="font-medium text-white block">{customer.city}, {customer.state} - {customer.pincode}</span>
+                  <span className="font-medium text-gray-900 block">{customer.addressLine1}</span>
+                  {customer.addressLine2 && <span className="font-medium text-gray-900 block">{customer.addressLine2}</span>}
+                  <span className="font-medium text-gray-900 block">{customer.city}, {customer.state} - {customer.pincode}</span>
                 </div>
               </div>
             </div>
@@ -450,11 +450,11 @@ export default function RentalFormPage() {
             {/* Choose Plan */}
             {/* Chosen Plan */}
             <div>
-              <h3 className="text-lg font-semibold text-white mb-4">Your Rental Plan</h3>
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">Your Rental Plan</h3>
               <div className="bg-[#f26522]/10 border-2 border-[#f26522] rounded-xl p-4 flex items-center justify-between">
                 <div>
-                  <span className="block text-gray-400 mb-1 text-sm">{rentalPlanDuration} Months Subscription</span>
-                  <span className="block text-2xl font-bold text-white">₹{getPrice()}<span className="text-sm font-normal text-gray-500">/mo</span></span>
+                  <span className="block text-gray-500 mb-1 text-sm">{rentalPlanDuration} Months Subscription</span>
+                  <span className="block text-2xl font-bold text-gray-900">₹{getPrice()}<span className="text-sm font-normal text-gray-500">/mo</span></span>
                 </div>
                 <div className="text-[#f26522]">
                   <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" /></svg>
@@ -463,41 +463,41 @@ export default function RentalFormPage() {
             </div>
 
             {/* Billing Summary */}
-            <div className="bg-[#131724] p-5 rounded-xl border border-gray-700">
-              <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">First Month Billing</h3>
+            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">First Month Billing</h3>
               <div className="space-y-3 text-sm">
-                <div className="flex justify-between text-gray-300">
+                <div className="flex justify-between text-gray-700">
                   <span>Subscription Start</span>
-                  <span className="text-white font-medium">{getTodayDate()}</span>
+                  <span className="text-gray-900 font-medium">{getTodayDate()}</span>
                 </div>
-                <div className="flex justify-between text-gray-300 pb-3 border-b border-gray-800">
+                <div className="flex justify-between text-gray-700 pb-3 border-b border-gray-200">
                   <span>Next Billing Due</span>
-                  <span className="text-white font-medium">{getNextMonthDate()}</span>
+                  <span className="text-gray-900 font-medium">{getNextMonthDate()}</span>
                 </div>
                 <div className="flex justify-between items-center pt-2">
-                  <span className="text-white font-semibold text-lg">Total Amount</span>
+                  <span className="text-gray-900 font-semibold text-lg">Total Amount</span>
                   <span className="text-[#f26522] font-bold text-2xl">₹{getPrice()}</span>
                 </div>
               </div>
             </div>
 
             {customer.autopayStatus !== "ACTIVE" && (
-              <div className="border border-gray-700 rounded-xl bg-[#131724] overflow-hidden">
+              <div className="border border-gray-200 rounded-xl bg-gray-50 overflow-hidden">
                 <div className="flex items-center gap-3 px-4 py-3">
                   <input
                     type="checkbox"
                     checked={assetTermsAccepted}
                     onChange={(e) => setAssetTermsAccepted(e.target.checked)}
-                    className="w-5 h-5 rounded border-gray-600 bg-[#1a1f30] text-[#f26522] focus:ring-1 focus:ring-[#f26522] accent-[#f26522] shrink-0"
+                    className="w-5 h-5 rounded border-gray-300 bg-white text-[#f26522] focus:ring-1 focus:ring-[#f26522] accent-[#f26522] shrink-0"
                   />
-                  <span className="text-sm text-gray-300 flex-grow">
+                  <span className="text-sm text-gray-700 flex-grow">
                     I have read and accept the Asset Acceptance &amp; Terms
                   </span>
                   <button
                     type="button"
                     onClick={() => setAssetTermsExpanded((v) => !v)}
                     aria-label={assetTermsExpanded ? "Collapse terms" : "Expand terms"}
-                    className="p-1 text-gray-400 hover:text-white transition-colors shrink-0"
+                    className="p-1 text-gray-500 hover:text-gray-900 transition-colors shrink-0"
                   >
                     <svg
                       className={`w-5 h-5 transition-transform ${assetTermsExpanded ? "rotate-180" : ""}`}
@@ -510,9 +510,9 @@ export default function RentalFormPage() {
                   </button>
                 </div>
                 {assetTermsExpanded && (
-                  <div className="max-h-72 overflow-y-auto border-t border-gray-700 px-4 py-4 bg-[#1a1f30] space-y-4 text-sm text-gray-300 leading-relaxed">
+                  <div className="max-h-72 overflow-y-auto border-t border-gray-200 px-4 py-4 bg-white space-y-4 text-sm text-gray-700 leading-relaxed">
                     <div>
-                      <h4 className="text-white font-semibold mb-1">Acceptance of Asset</h4>
+                      <h4 className="text-gray-900 font-semibold mb-1">Acceptance of Asset</h4>
                       <p>
                         The Subscriber hereby declares that they have personally inspected the Product and find it
                         completely operational, fit for purpose, and satisfying all parameters of the execution
@@ -521,7 +521,7 @@ export default function RentalFormPage() {
                       </p>
                     </div>
                     <div>
-                      <h4 className="text-white font-semibold mb-1">Reaffirmation of Ownership</h4>
+                      <h4 className="text-gray-900 font-semibold mb-1">Reaffirmation of Ownership</h4>
                       <p>
                         The Subscriber explicitly reiterates that they possess absolutely no proprietary title,
                         stake, or ownership over the Product or its ancillary hardware. Ownership vests exclusively
@@ -529,7 +529,7 @@ export default function RentalFormPage() {
                       </p>
                     </div>
                     <div>
-                      <h4 className="text-white font-semibold mb-1">Care and Maintenance Boundaries</h4>
+                      <h4 className="text-gray-900 font-semibold mb-1">Care and Maintenance Boundaries</h4>
                       <p>
                         The Subscriber undertakes to operate the machine strictly as per provided guidelines,
                         ensuring stable power inputs and regular raw water inflow. Any internal alterations, housing
@@ -543,12 +543,12 @@ export default function RentalFormPage() {
             )}
 
             {customer.autopayStatus === "ACTIVE" ? (
-              <div className="pt-2 text-center bg-green-500/10 border border-green-500/20 rounded-xl p-5">
-                <p className="text-green-400 font-medium flex items-center justify-center gap-2">
+              <div className="pt-2 text-center bg-green-50 border border-green-200 rounded-xl p-5">
+                <p className="text-green-600 font-medium flex items-center justify-center gap-2">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
                   Autopay is active
                 </p>
-                <p className="text-gray-400 text-sm mt-1">Your rent is charged automatically each month — no action needed.</p>
+                <p className="text-gray-500 text-sm mt-1">Your rent is charged automatically each month — no action needed.</p>
               </div>
             ) : (
               <div className="pt-2 space-y-3">
@@ -562,7 +562,7 @@ export default function RentalFormPage() {
                   {!isSettingUpAutopay && <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>}
                 </button>
                 {!assetTermsAccepted && (
-                  <p className="text-center text-xs text-yellow-400">
+                  <p className="text-center text-xs text-amber-600">
                     Please accept the Asset Acceptance &amp; Terms above before continuing.
                   </p>
                 )}
@@ -573,11 +573,11 @@ export default function RentalFormPage() {
                   type="button"
                   onClick={handlePayment}
                   disabled={isProcessingPayment || isSettingUpAutopay || !assetTermsAccepted}
-                  className="w-full bg-transparent hover:bg-white/5 text-gray-300 font-medium py-3 px-4 rounded-xl border border-gray-700 flex justify-center items-center gap-2 transition-all disabled:opacity-50"
+                  className="w-full bg-transparent hover:bg-gray-50 text-gray-700 font-medium py-3 px-4 rounded-xl border border-gray-200 flex justify-center items-center gap-2 transition-all disabled:opacity-50"
                 >
                   {isProcessingPayment ? "Processing..." : `Pay ₹${getPrice()} this month only`}
                 </button>
-                <div className="mt-2 flex items-center justify-center gap-2 text-green-500">
+                <div className="mt-2 flex items-center justify-center gap-2 text-green-600">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                   <span className="text-xs font-medium uppercase tracking-wider">Secured by Razorpay</span>
                 </div>
@@ -587,18 +587,18 @@ export default function RentalFormPage() {
         )}
 
         {step === 3 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-8 sm:p-12 backdrop-blur-sm text-center max-w-xl mx-auto">
-            <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
-              <svg className="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-8 sm:p-12 backdrop-blur-sm text-center max-w-xl mx-auto">
+            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg className="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path></svg>
             </div>
-            <h2 className="text-3xl font-bold text-white mb-4">{autopayJustEnabled ? "Autopay Enabled!" : "Payment Successful!"}</h2>
-            <p className="text-gray-400 mb-8 leading-relaxed">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">{autopayJustEnabled ? "Autopay Enabled!" : "Payment Successful!"}</h2>
+            <p className="text-gray-500 mb-8 leading-relaxed">
               {autopayJustEnabled
-                ? <>Your rent is now on autopay, starting today ({getTodayDate()}). It will be charged automatically each month — your next charge will be around <strong className="text-white">{getNextMonthDate()}</strong>, no action needed from you.</>
-                : <>Your rent has been paid. Your 30-day billing cycle starts right now ({getTodayDate()}) and your next payment will be due on <strong className="text-white">{getNextMonthDate()}</strong>.</>
+                ? <>Your rent is now on autopay, starting today ({getTodayDate()}). It will be charged automatically each month — your next charge will be around <strong className="text-gray-900">{getNextMonthDate()}</strong>, no action needed from you.</>
+                : <>Your rent has been paid. Your 30-day billing cycle starts right now ({getTodayDate()}) and your next payment will be due on <strong className="text-gray-900">{getNextMonthDate()}</strong>.</>
               }
             </p>
-            {receiptError && <p className="text-red-400 text-sm mb-4">{receiptError}</p>}
+            {receiptError && <p className="text-red-600 text-sm mb-4">{receiptError}</p>}
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               {invoiceId && (
                 <button
@@ -613,7 +613,7 @@ export default function RentalFormPage() {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="px-8 py-3 bg-gray-800 hover:bg-gray-700 text-white font-medium rounded-xl border border-gray-700 transition-colors"
+                className="px-8 py-3 bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium rounded-xl border border-gray-200 transition-colors"
               >
                 Back to Home
               </button>

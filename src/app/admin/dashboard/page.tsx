@@ -245,9 +245,9 @@ function addMonths(dateStr: string, months: number): string {
 }
 
 function returnEventStatusColor(status: string): string {
-  if (status === "COMPLETED" || status === "NO") return "bg-green-500/20 text-green-400";
-  if (status === "YES") return "bg-red-500/20 text-red-400";
-  return "bg-gray-500/20 text-gray-400";
+  if (status === "COMPLETED" || status === "NO") return "bg-green-100 text-green-600";
+  if (status === "YES") return "bg-red-100 text-red-600";
+  return "bg-gray-100 text-gray-500";
 }
 
 async function isAssetReceived(customerId: string): Promise<boolean> {
@@ -285,7 +285,7 @@ function DueDateCell({ customer }: { customer: Customer }) {
 
   return (
     <div>
-      <div className={isOverdue ? "text-red-400 font-medium" : isDueSoon ? "text-yellow-400 font-medium" : "text-gray-300"}>
+      <div className={isOverdue ? "text-red-600 font-medium" : isDueSoon ? "text-amber-600 font-medium" : "text-gray-700"}>
         {daysLabel}
       </div>
       <div className="text-xs text-gray-500">{formatDateDMY(dueDay)}</div>
@@ -305,17 +305,17 @@ function DocumentChip({
 }) {
   return (
     <div
-      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs ${url ? "border-gray-700 bg-[#131724]" : "border-gray-800 bg-[#131724]/40"
+      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs ${url ? "border-gray-200 bg-gray-50" : "border-gray-200 bg-gray-50"
         }`}
     >
-      <span className={url ? "text-gray-300" : "text-gray-600"}>{label}</span>
+      <span className={url ? "text-gray-700" : "text-gray-400"}>{label}</span>
       <div className="flex items-center gap-3 shrink-0">
         {url && (
           <a href={url} target="_blank" rel="noreferrer" className="text-[#f26522] hover:underline font-medium">
             View
           </a>
         )}
-        <label className={`font-medium ${uploading ? "text-gray-600" : "text-gray-400 hover:text-white cursor-pointer"}`}>
+        <label className={`font-medium ${uploading ? "text-gray-400" : "text-gray-500 hover:text-gray-900 cursor-pointer"}`}>
           {uploading ? "Uploading..." : url ? "Replace" : "Upload"}
           <input
             type="file"
@@ -334,7 +334,7 @@ function DocumentChip({
             type="button"
             onClick={onDelete}
             disabled={deleting}
-            className="text-red-400 hover:underline font-medium disabled:opacity-50"
+            className="text-red-600 hover:underline font-medium disabled:opacity-50"
           >
             {deleting ? "Deleting..." : "Delete"}
           </button>
@@ -346,9 +346,9 @@ function DocumentChip({
 
 function StatCard({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="bg-[#1a1f30] border border-gray-700/50 rounded-xl p-3 flex flex-col">
-      <p className="text-gray-400 text-xs leading-tight">{label}</p>
-      <p className="text-xl font-bold text-white mt-1">{value}</p>
+    <div className="bg-white border border-gray-200 rounded-xl p-4 flex flex-col shadow-soft">
+      <p className="text-gray-500 text-xs leading-tight">{label}</p>
+      <p className="text-xl font-bold text-gray-900 mt-1">{value}</p>
     </div>
   );
 }
@@ -367,20 +367,20 @@ const CUSTOMER_MODAL_SECTIONS: { key: string; label: string }[] = [
 
 function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, string> = {
-    COMPLETED: "bg-green-500/20 text-green-400",
-    ACTIVE: "bg-green-500/20 text-green-400",
-    PENDING: "bg-yellow-500/20 text-yellow-400",
-    PENDING_DUE: "bg-yellow-500/20 text-yellow-400",
-    PAUSED: "bg-yellow-500/20 text-yellow-400",
-    INACTIVE: "bg-gray-500/20 text-gray-400",
-    FAILED: "bg-red-500/20 text-red-400",
-    CANCELLED: "bg-red-500/20 text-red-400",
-    REFUNDED: "bg-blue-500/20 text-blue-400",
-    PENDING_REFUND: "bg-orange-500/20 text-orange-400",
-    RETURNED: "bg-purple-500/20 text-purple-400",
+    COMPLETED: "bg-green-100 text-green-600",
+    ACTIVE: "bg-green-100 text-green-600",
+    PENDING: "bg-amber-100 text-amber-600",
+    PENDING_DUE: "bg-amber-100 text-amber-600",
+    PAUSED: "bg-amber-100 text-amber-600",
+    INACTIVE: "bg-gray-100 text-gray-500",
+    FAILED: "bg-red-100 text-red-600",
+    CANCELLED: "bg-red-100 text-red-600",
+    REFUNDED: "bg-blue-100 text-blue-600",
+    PENDING_REFUND: "bg-orange-100 text-orange-600",
+    RETURNED: "bg-purple-100 text-purple-600",
   };
   return (
-    <span className={`px-2 py-1 rounded-lg text-xs font-medium ${colors[status] || "bg-gray-500/20 text-gray-400"}`}>
+    <span className={`px-2 py-1 rounded-lg text-xs font-medium ${colors[status] || "bg-gray-100 text-gray-500"}`}>
       {status}
     </span>
   );
@@ -1813,12 +1813,12 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#131724] text-white font-sans">
-      <header className="bg-[#1a1f30] flex items-center justify-between px-4 sm:px-6 py-3 shadow-md border-b border-gray-800">
-        <img src="/logo-footer.svg" alt="AKVINZ Logo" className="h-8 object-contain" />
+    <div className="min-h-screen bg-[#f7f8fa] text-gray-900 font-sans">
+      <header className="bg-white/90 backdrop-blur flex items-center justify-between px-4 sm:px-6 py-3 shadow-[0_1px_0_rgba(16,24,40,0.02)] border-b border-gray-200">
+        <img src="/rentomate-logo.png" alt="Rentomate - Own Less, Live Smart" className="h-9 sm:h-10 w-auto object-contain" />
         <button
           onClick={handleLogout}
-          className="text-sm text-gray-300 hover:text-white border border-gray-700 rounded-lg px-3 py-1.5 transition-colors"
+          className="text-sm text-gray-700 hover:text-gray-900 border border-gray-200 rounded-lg px-3 py-1.5 transition-colors"
         >
           Logout
         </button>
@@ -1827,35 +1827,35 @@ export default function AdminDashboardPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
         <div>
           <h1 className="text-2xl font-bold">Admin Dashboard</h1>
-          <p className="text-gray-400 text-sm mt-1">Manage customers and subscriptions</p>
+          <p className="text-gray-500 text-sm mt-1">Manage customers and subscriptions</p>
         </div>
 
         <div className="flex flex-wrap items-end gap-3">
           <div>
-            <label className="block text-xs text-gray-400 mb-1">From</label>
+            <label className="block text-xs text-gray-500 mb-1">From</label>
             <div className="relative">
               <input
                 type="date"
                 value={statsFrom}
                 onChange={(e) => setStatsFrom(e.target.value)}
-                className="px-3 py-2 bg-[#1a1f30] border border-gray-700 rounded-xl text-sm text-transparent"
+                className="px-3 py-2 bg-white border border-gray-200 rounded-xl text-sm text-transparent"
               />
-              <span className="absolute inset-0 flex items-center px-3 text-sm text-white pointer-events-none">
-                {statsFrom ? formatDateDMY(statsFrom) : <span className="text-gray-600">dd/mm/yyyy</span>}
+              <span className="absolute inset-0 flex items-center px-3 text-sm text-gray-900 pointer-events-none">
+                {statsFrom ? formatDateDMY(statsFrom) : <span className="text-gray-400">dd/mm/yyyy</span>}
               </span>
             </div>
           </div>
           <div>
-            <label className="block text-xs text-gray-400 mb-1">To</label>
+            <label className="block text-xs text-gray-500 mb-1">To</label>
             <div className="relative">
               <input
                 type="date"
                 value={statsTo}
                 onChange={(e) => setStatsTo(e.target.value)}
-                className="px-3 py-2 bg-[#1a1f30] border border-gray-700 rounded-xl text-sm text-transparent"
+                className="px-3 py-2 bg-white border border-gray-200 rounded-xl text-sm text-transparent"
               />
-              <span className="absolute inset-0 flex items-center px-3 text-sm text-white pointer-events-none">
-                {statsTo ? formatDateDMY(statsTo) : <span className="text-gray-600">dd/mm/yyyy</span>}
+              <span className="absolute inset-0 flex items-center px-3 text-sm text-gray-900 pointer-events-none">
+                {statsTo ? formatDateDMY(statsTo) : <span className="text-gray-400">dd/mm/yyyy</span>}
               </span>
             </div>
           </div>
@@ -1889,38 +1889,38 @@ export default function AdminDashboardPage() {
         <div className="flex gap-2">
           <button
             onClick={() => setActiveTab("customers")}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${activeTab === "customers" ? "bg-[#f26522] text-white" : "bg-[#1a1f30] border border-gray-700/50 text-gray-400 hover:text-white"}`}
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${activeTab === "customers" ? "bg-[#f26522] text-white shadow-sm shadow-[#f26522]/20" : "bg-white border border-gray-200 text-gray-500 hover:text-gray-900"}`}
           >
             Customers
           </button>
           <button
             onClick={() => setActiveTab("drafts")}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${activeTab === "drafts" ? "bg-[#f26522] text-white" : "bg-[#1a1f30] border border-gray-700/50 text-gray-400 hover:text-white"}`}
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${activeTab === "drafts" ? "bg-[#f26522] text-white shadow-sm shadow-[#f26522]/20" : "bg-white border border-gray-200 text-gray-500 hover:text-gray-900"}`}
           >
             Drafts
           </button>
           <button
             onClick={() => setActiveTab("location-changes")}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${activeTab === "location-changes" ? "bg-[#f26522] text-white" : "bg-[#1a1f30] border border-gray-700/50 text-gray-400 hover:text-white"}`}
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${activeTab === "location-changes" ? "bg-[#f26522] text-white shadow-sm shadow-[#f26522]/20" : "bg-white border border-gray-200 text-gray-500 hover:text-gray-900"}`}
           >
             Location Changes
           </button>
         </div>
 
         {activeTab === "customers" && (
-          <div className="bg-[#1a1f30] border border-gray-700/50 rounded-2xl p-4 sm:p-6">
+          <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-6 shadow-soft">
             <div className="flex flex-col sm:flex-row gap-3 mb-4">
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search by name, email, or mobile..."
-                className="flex-grow px-4 py-2.5 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white text-sm transition-colors"
+                className="flex-grow px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 text-sm transition-colors"
               />
               <select
                 value={paymentStatus}
                 onChange={(e) => setPaymentStatus(e.target.value)}
-                className="px-4 py-2.5 bg-[#131724] border border-gray-700 rounded-xl text-white text-sm"
+                className="px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 text-sm"
               >
                 <option value="">Security Deposit Status</option>
                 {SECURITY_DEPOSIT_STATUSES.map((s) => (
@@ -1930,7 +1930,7 @@ export default function AdminDashboardPage() {
               <select
                 value={subscriptionStatus}
                 onChange={(e) => setSubscriptionStatus(e.target.value)}
-                className="px-4 py-2.5 bg-[#131724] border border-gray-700 rounded-xl text-white text-sm"
+                className="px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 text-sm"
               >
                 <option value="">Subscription Status</option>
                 {SUBSCRIPTION_STATUS_FILTERS.map((s) => (
@@ -1940,7 +1940,7 @@ export default function AdminDashboardPage() {
               <select
                 value={assetStatus}
                 onChange={(e) => setAssetStatus(e.target.value)}
-                className="px-4 py-2.5 bg-[#131724] border border-gray-700 rounded-xl text-white text-sm"
+                className="px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 text-sm"
               >
                 <option value="">Asset Status</option>
                 <option value="RECEIVED">Asset Received</option>
@@ -1950,7 +1950,7 @@ export default function AdminDashboardPage() {
                 type="button"
                 onClick={handleExportCustomers}
                 disabled={isExportingCustomers}
-                className="px-4 py-2.5 bg-[#131724] border border-gray-700 rounded-xl text-white text-sm hover:border-[#f26522] transition-colors disabled:opacity-50 flex items-center justify-center gap-2 shrink-0"
+                className="px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-gray-900 text-sm hover:border-[#f26522] transition-colors disabled:opacity-50 flex items-center justify-center gap-2 shrink-0"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
@@ -1969,12 +1969,12 @@ export default function AdminDashboardPage() {
               </button>
             </div>
 
-            {error && <p className="text-sm text-red-400 mb-4">{error}</p>}
+            {error && <p className="text-sm text-red-600 mb-4">{error}</p>}
 
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-gray-400 border-b border-gray-700/50">
+                  <tr className="text-left text-gray-500 border-b border-gray-200">
                     <th className="py-2 pr-4 font-medium">Name</th>
                     <th className="py-2 pr-4 font-medium">Contact</th>
                     <th className="py-2 pr-4 font-medium">Subscription</th>
@@ -1990,22 +1990,22 @@ export default function AdminDashboardPage() {
                 <tbody>
                   {isLoading ? (
                     <tr>
-                      <td colSpan={10} className="py-8 text-center text-gray-400">Loading...</td>
+                      <td colSpan={10} className="py-8 text-center text-gray-500">Loading...</td>
                     </tr>
                   ) : customers.length === 0 ? (
                     <tr>
-                      <td colSpan={10} className="py-8 text-center text-gray-400">No customers found</td>
+                      <td colSpan={10} className="py-8 text-center text-gray-500">No customers found</td>
                     </tr>
                   ) : (
                     customers.map((c) => (
-                      <tr key={c.id} className="border-b border-gray-800 hover:bg-white/5">
+                      <tr key={c.id} className="border-b border-gray-200 hover:bg-gray-50">
                         <td className="py-3 pr-4">{c.fullName}</td>
-                        <td className="py-3 pr-4 text-gray-300">
+                        <td className="py-3 pr-4 text-gray-700">
                           <div>{c.mobileNumber}</div>
                           <div className="text-xs text-gray-500">{c.email}</div>
                         </td>
                         <td className="py-3 pr-4"><StatusBadge status={c.subscriptionStatus} /></td>
-                        <td className="py-3 pr-4 text-gray-300">
+                        <td className="py-3 pr-4 text-gray-700">
                           {c.modelName || c.machineSerialNumber ? (
                             <>
                               <div>{c.modelName || "-"}</div>
@@ -2015,11 +2015,11 @@ export default function AdminDashboardPage() {
                             <span className="text-gray-500 text-xs">-</span>
                           )}
                         </td>
-                        <td className="py-3 pr-4 text-gray-300">{c.rentalAmount ? `₹${c.rentalAmount}` : "-"}</td>
+                        <td className="py-3 pr-4 text-gray-700">{c.rentalAmount ? `₹${c.rentalAmount}` : "-"}</td>
                         <td className="py-3 pr-4"><DueDateCell customer={c} /></td>
-                        <td className="py-3 pr-4 text-gray-300">{c.lastPaymentDate ? formatDateDMY(c.lastPaymentDate) : "-"}</td>
-                        <td className="py-3 pr-4 text-gray-400">{formatDateDMY(c.createdAt)}</td>
-                        <td className="py-3 pr-4 text-gray-300">
+                        <td className="py-3 pr-4 text-gray-700">{c.lastPaymentDate ? formatDateDMY(c.lastPaymentDate) : "-"}</td>
+                        <td className="py-3 pr-4 text-gray-500">{formatDateDMY(c.createdAt)}</td>
+                        <td className="py-3 pr-4 text-gray-700">
                           {c.returnRequested && c.returnRequestedAt ? (
                             formatDateDMY(c.returnRequestedAt)
                           ) : (
@@ -2031,7 +2031,7 @@ export default function AdminDashboardPage() {
                             onClick={() => openEdit(c)}
                             title="View full details"
                             aria-label="View full details"
-                            className="inline-flex align-middle text-gray-400 hover:text-white transition-colors"
+                            className="inline-flex align-middle text-gray-500 hover:text-gray-900 transition-colors"
                           >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -2046,20 +2046,20 @@ export default function AdminDashboardPage() {
               </table>
             </div>
 
-            <div className="flex items-center justify-between mt-4 text-sm text-gray-400">
+            <div className="flex items-center justify-between mt-4 text-sm text-gray-500">
               <span>Page {page} of {totalPages}</span>
               <div className="space-x-2">
                 <button
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={page <= 1}
-                  className="px-3 py-1.5 border border-gray-700 rounded-lg disabled:opacity-40"
+                  className="px-3 py-1.5 border border-gray-200 rounded-lg disabled:opacity-40"
                 >
                   Previous
                 </button>
                 <button
                   onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                   disabled={page >= totalPages}
-                  className="px-3 py-1.5 border border-gray-700 rounded-lg disabled:opacity-40"
+                  className="px-3 py-1.5 border border-gray-200 rounded-lg disabled:opacity-40"
                 >
                   Next
                 </button>
@@ -2069,14 +2069,14 @@ export default function AdminDashboardPage() {
         )}
 
         {activeTab === "drafts" && (
-          <div className="bg-[#1a1f30] border border-gray-700/50 rounded-2xl p-4 sm:p-6">
+          <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-6 shadow-soft">
             <div className="flex flex-col sm:flex-row gap-3 mb-4">
               <input
                 type="text"
                 value={draftsSearch}
                 onChange={(e) => setDraftsSearch(e.target.value)}
                 placeholder="Search by name, email, or mobile..."
-                className="flex-grow px-4 py-2.5 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white text-sm transition-colors"
+                className="flex-grow px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 text-sm transition-colors"
               />
             </div>
 
@@ -2084,12 +2084,12 @@ export default function AdminDashboardPage() {
               Registrations customers started but haven&apos;t completed and submitted yet. These are not counted as customers.
             </p>
 
-            {error && <p className="text-sm text-red-400 mb-4">{error}</p>}
+            {error && <p className="text-sm text-red-600 mb-4">{error}</p>}
 
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-gray-400 border-b border-gray-700/50">
+                  <tr className="text-left text-gray-500 border-b border-gray-200">
                     <th className="py-2 pr-4 font-medium">Name</th>
                     <th className="py-2 pr-4 font-medium">Contact</th>
                     <th className="py-2 pr-4 font-medium">City</th>
@@ -2103,39 +2103,39 @@ export default function AdminDashboardPage() {
                 <tbody>
                   {draftsLoading ? (
                     <tr>
-                      <td colSpan={8} className="py-8 text-center text-gray-400">Loading...</td>
+                      <td colSpan={8} className="py-8 text-center text-gray-500">Loading...</td>
                     </tr>
                   ) : drafts.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="py-8 text-center text-gray-400">No drafts found</td>
+                      <td colSpan={8} className="py-8 text-center text-gray-500">No drafts found</td>
                     </tr>
                   ) : (
                     drafts.map((d) => (
-                      <tr key={d.id} className="border-b border-gray-800 hover:bg-white/5">
+                      <tr key={d.id} className="border-b border-gray-200 hover:bg-gray-50">
                         <td className="py-3 pr-4">{d.fullName || <span className="text-gray-500">-</span>}</td>
-                        <td className="py-3 pr-4 text-gray-300">
+                        <td className="py-3 pr-4 text-gray-700">
                           <div>{d.mobileNumber || "-"}</div>
                           <div className="text-xs text-gray-500">{d.email || "-"}</div>
                         </td>
-                        <td className="py-3 pr-4 text-gray-300">{d.city || "-"}</td>
-                        <td className="py-3 pr-4 text-gray-300">{d.planDuration ? `${d.planDuration} months` : "-"}</td>
-                        <td className="py-3 pr-4 text-gray-300">{d.houseType || "-"}</td>
+                        <td className="py-3 pr-4 text-gray-700">{d.city || "-"}</td>
+                        <td className="py-3 pr-4 text-gray-700">{d.planDuration ? `${d.planDuration} months` : "-"}</td>
+                        <td className="py-3 pr-4 text-gray-700">{d.houseType || "-"}</td>
                         <td className="py-3 pr-4">
                           {d.residenceDocType ? (
-                            <span className="px-2 py-1 rounded-lg text-xs font-medium bg-blue-500/20 text-blue-400">
+                            <span className="px-2 py-1 rounded-lg text-xs font-medium bg-blue-100 text-blue-600">
                               {d.residenceDocType}
                             </span>
                           ) : (
-                            <span className="text-gray-600 text-xs">Not selected</span>
+                            <span className="text-gray-400 text-xs">Not selected</span>
                           )}
                         </td>
-                        <td className="py-3 pr-4 text-gray-400">{formatDateTimeDMY(d.updatedAt)}</td>
+                        <td className="py-3 pr-4 text-gray-500">{formatDateTimeDMY(d.updatedAt)}</td>
                         <td className="py-3 pr-4 text-right space-x-3 whitespace-nowrap">
                           <button
                             onClick={() => setSelectedDraft(d)}
                             title="View draft details"
                             aria-label="View draft details"
-                            className="inline-flex align-middle text-gray-400 hover:text-white transition-colors"
+                            className="inline-flex align-middle text-gray-500 hover:text-gray-900 transition-colors"
                           >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -2145,7 +2145,7 @@ export default function AdminDashboardPage() {
                           <button onClick={() => copyDraftLink(d)} className="text-[#f26522] hover:underline">
                             {copiedDraftId === d.id ? "Copied!" : "Copy Continue Link"}
                           </button>
-                          <button onClick={() => handleDeleteDraft(d)} className="text-red-400 hover:underline">Delete</button>
+                          <button onClick={() => handleDeleteDraft(d)} className="text-red-600 hover:underline">Delete</button>
                         </td>
                       </tr>
                     ))
@@ -2154,20 +2154,20 @@ export default function AdminDashboardPage() {
               </table>
             </div>
 
-            <div className="flex items-center justify-between mt-4 text-sm text-gray-400">
+            <div className="flex items-center justify-between mt-4 text-sm text-gray-500">
               <span>Page {draftsPage} of {draftsTotalPages}</span>
               <div className="space-x-2">
                 <button
                   onClick={() => setDraftsPage((p) => Math.max(1, p - 1))}
                   disabled={draftsPage <= 1}
-                  className="px-3 py-1.5 border border-gray-700 rounded-lg disabled:opacity-40"
+                  className="px-3 py-1.5 border border-gray-200 rounded-lg disabled:opacity-40"
                 >
                   Previous
                 </button>
                 <button
                   onClick={() => setDraftsPage((p) => Math.min(draftsTotalPages, p + 1))}
                   disabled={draftsPage >= draftsTotalPages}
-                  className="px-3 py-1.5 border border-gray-700 rounded-lg disabled:opacity-40"
+                  className="px-3 py-1.5 border border-gray-200 rounded-lg disabled:opacity-40"
                 >
                   Next
                 </button>
@@ -2177,11 +2177,11 @@ export default function AdminDashboardPage() {
         )}
 
         {activeTab === "location-changes" && (
-          <div className="bg-[#1a1f30] border border-gray-700/50 rounded-2xl p-4 sm:p-6">
+          <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-6 shadow-soft">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="text-left text-gray-400 border-b border-gray-700/50">
+                  <tr className="text-left text-gray-500 border-b border-gray-200">
                     <th className="py-2 pr-4 font-medium">Customer</th>
                     <th className="py-2 pr-4 font-medium">Mobile</th>
                     <th className="py-2 pr-4 font-medium">Residence Status</th>
@@ -2193,28 +2193,28 @@ export default function AdminDashboardPage() {
                 <tbody>
                   {locationRequestsLoading ? (
                     <tr>
-                      <td colSpan={6} className="py-8 text-center text-gray-400">Loading...</td>
+                      <td colSpan={6} className="py-8 text-center text-gray-500">Loading...</td>
                     </tr>
                   ) : locationRequests.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-8 text-center text-gray-400">No requests found</td>
+                      <td colSpan={6} className="py-8 text-center text-gray-500">No requests found</td>
                     </tr>
                   ) : (
                     locationRequests.map((r) => (
-                      <tr key={r.id} className="border-b border-gray-800 hover:bg-white/5">
+                      <tr key={r.id} className="border-b border-gray-200 hover:bg-gray-50">
                         <td className="py-3 pr-4">{r.customer?.fullName || <span className="text-gray-500">-</span>}</td>
-                        <td className="py-3 pr-4 text-gray-300">{r.customer?.mobileNumber || "-"}</td>
-                        <td className="py-3 pr-4 text-gray-300 capitalize">{r.newResidenceStatus === "rent" ? "Rent House" : "Permanent House"}</td>
+                        <td className="py-3 pr-4 text-gray-700">{r.customer?.mobileNumber || "-"}</td>
+                        <td className="py-3 pr-4 text-gray-700 capitalize">{r.newResidenceStatus === "rent" ? "Rent House" : "Permanent House"}</td>
                         <td className="py-3 pr-4">
                           <span className={`px-2.5 py-1 rounded-lg text-xs font-semibold ${
-                            r.status === "APPROVED" ? "bg-green-500/20 text-green-400" :
-                            r.status === "REJECTED" ? "bg-red-500/20 text-red-400" :
-                            "bg-yellow-500/20 text-yellow-400"
+                            r.status === "APPROVED" ? "bg-green-100 text-green-600" :
+                            r.status === "REJECTED" ? "bg-red-100 text-red-600" :
+                            "bg-amber-100 text-amber-600"
                           }`}>
                             {r.status}
                           </span>
                         </td>
-                        <td className="py-3 pr-4 text-gray-400">{formatDateTimeDMY(r.createdAt)}</td>
+                        <td className="py-3 pr-4 text-gray-500">{formatDateTimeDMY(r.createdAt)}</td>
                         <td className="py-3 pr-4 text-right">
                           <button
                             onClick={() => setSelectedLocationRequest(r)}
@@ -2234,13 +2234,13 @@ export default function AdminDashboardPage() {
       </main>
 
       {selectedLocationRequest && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center px-4 z-50">
-          <div className="bg-[#1a1f30] border border-gray-700/50 rounded-2xl w-full max-w-2xl overflow-hidden shadow-xl">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-800">
-              <h3 className="text-lg font-bold text-white">LOCATION CHANGE REQUEST</h3>
+        <div className="fixed inset-0 bg-gray-900/40 flex items-center justify-center px-4 z-50">
+          <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-2xl overflow-hidden shadow-xl">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+              <h3 className="text-lg font-bold text-gray-900">LOCATION CHANGE REQUEST</h3>
               <button
                 onClick={() => setSelectedLocationRequest(null)}
-                className="text-gray-400 hover:text-white"
+                className="text-gray-500 hover:text-gray-900"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -2251,27 +2251,27 @@ export default function AdminDashboardPage() {
             <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
               <div>
                 <span className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Customer</span>
-                <p className="text-white font-medium text-base">{selectedLocationRequest.customer?.fullName}</p>
-                <p className="text-gray-400 text-xs">{selectedLocationRequest.customer?.mobileNumber}</p>
+                <p className="text-gray-900 font-medium text-base">{selectedLocationRequest.customer?.fullName}</p>
+                <p className="text-gray-500 text-xs">{selectedLocationRequest.customer?.mobileNumber}</p>
               </div>
 
               <div>
                 <span className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Current Address</span>
-                <p className="text-gray-300 bg-[#131724] p-3 rounded-lg border border-gray-800/80 whitespace-pre-wrap">{selectedLocationRequest.oldFullAddress || "[existing address]"}</p>
+                <p className="text-gray-700 bg-gray-50 p-3 rounded-lg border border-gray-100 whitespace-pre-wrap">{selectedLocationRequest.oldFullAddress || "[existing address]"}</p>
               </div>
 
               <div>
                 <span className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">New Address</span>
-                <div className="text-gray-300 bg-[#131724] p-3 rounded-lg border border-gray-800/80 space-y-1">
+                <div className="text-gray-700 bg-gray-50 p-3 rounded-lg border border-gray-100 space-y-1">
                   <p className="font-medium">{selectedLocationRequest.newFullAddress}</p>
-                  <p className="text-xs text-gray-400">{selectedLocationRequest.newCity}, {selectedLocationRequest.newDistrict}, {selectedLocationRequest.newState} - {selectedLocationRequest.newPincode}</p>
+                  <p className="text-xs text-gray-500">{selectedLocationRequest.newCity}, {selectedLocationRequest.newDistrict}, {selectedLocationRequest.newState} - {selectedLocationRequest.newPincode}</p>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <span className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Residence Status</span>
-                  <p className="text-gray-300 font-medium capitalize">{selectedLocationRequest.newResidenceStatus === "rent" ? "Rent House" : "Permanent House"}</p>
+                  <p className="text-gray-700 font-medium capitalize">{selectedLocationRequest.newResidenceStatus === "rent" ? "Rent House" : "Permanent House"}</p>
                 </div>
                 <div>
                   <span className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Address Proof ({selectedLocationRequest.proofType})</span>
@@ -2291,15 +2291,15 @@ export default function AdminDashboardPage() {
 
               <div>
                 <span className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Reason for Location Change</span>
-                <p className="text-gray-300 bg-[#131724] p-3 rounded-lg border border-gray-800/80 italic">"{selectedLocationRequest.reason}"</p>
+                <p className="text-gray-700 bg-gray-50 p-3 rounded-lg border border-gray-100 italic">"{selectedLocationRequest.reason}"</p>
               </div>
 
               <div>
                 <span className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Status</span>
                 <span className={`inline-block px-2.5 py-1 rounded-lg text-xs font-semibold mt-1 ${
-                  selectedLocationRequest.status === "APPROVED" ? "bg-green-500/20 text-green-400" :
-                  selectedLocationRequest.status === "REJECTED" ? "bg-red-500/20 text-red-400" :
-                  "bg-yellow-500/20 text-yellow-400"
+                  selectedLocationRequest.status === "APPROVED" ? "bg-green-100 text-green-600" :
+                  selectedLocationRequest.status === "REJECTED" ? "bg-red-100 text-red-600" :
+                  "bg-amber-100 text-amber-600"
                 }`}>
                   {selectedLocationRequest.status}
                 </span>
@@ -2307,7 +2307,7 @@ export default function AdminDashboardPage() {
             </div>
 
             {selectedLocationRequest.status === "PENDING" && (
-              <div className="px-6 py-4 bg-[#131724] border-t border-gray-800 flex justify-end gap-3">
+              <div className="px-6 py-4 bg-gray-50 border-t border-gray-200 flex justify-end gap-3">
                 <button
                   onClick={() => handleReviewLocationRequest(selectedLocationRequest.id, "REJECT")}
                   className="px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white font-medium rounded-xl transition-colors text-sm"
@@ -2327,18 +2327,18 @@ export default function AdminDashboardPage() {
       )}
 
       {selected && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center px-4 z-50">
-          <div className="bg-[#1a1f30] border border-gray-700/50 rounded-2xl w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden">
-            <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-gray-800 shrink-0">
+        <div className="fixed inset-0 bg-gray-900/40 flex items-center justify-center px-4 z-50">
+          <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-5xl h-[85vh] flex flex-col overflow-hidden">
+            <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-gray-200 shrink-0">
               <div>
                 <h2 className="text-lg font-bold">{selected.fullName}</h2>
-                <p className="text-gray-400 text-sm mt-0.5">{selected.email} · {selected.mobileNumber}</p>
+                <p className="text-gray-500 text-sm mt-0.5">{selected.email} · {selected.mobileNumber}</p>
               </div>
               <div className="flex items-center gap-4 shrink-0">
                 <button
                   onClick={() => setSelected(null)}
                   aria-label="Close"
-                  className="text-gray-400 hover:text-white"
+                  className="text-gray-500 hover:text-gray-900"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -2348,7 +2348,7 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="flex flex-col sm:flex-row flex-1 min-h-0">
-              <div className="flex sm:flex-col shrink-0 w-full sm:w-52 overflow-x-auto sm:overflow-y-auto border-b sm:border-b-0 sm:border-r border-gray-800 py-2">
+              <div className="flex sm:flex-col shrink-0 w-full sm:w-52 overflow-x-auto sm:overflow-y-auto border-b sm:border-b-0 sm:border-r border-gray-200 py-2">
                 {CUSTOMER_MODAL_SECTIONS.map((s) => (
                   <button
                     key={s.key}
@@ -2356,7 +2356,7 @@ export default function AdminDashboardPage() {
                     onClick={() => setActiveSection(s.key)}
                     className={`shrink-0 text-left px-4 py-2.5 text-xs font-medium uppercase tracking-wider whitespace-nowrap transition-colors border-b-2 sm:border-b-0 sm:border-l-2 ${activeSection === s.key
                       ? "border-[#f26522] text-[#f26522] bg-[#f26522]/10"
-                      : "border-transparent text-gray-400 hover:text-white hover:bg-white/5"
+                      : "border-transparent text-gray-500 hover:text-gray-900 hover:bg-gray-50"
                       }`}
                   >
                     {s.label}
@@ -2366,7 +2366,7 @@ export default function AdminDashboardPage() {
 
               <div className="flex-1 overflow-y-auto p-6">
                 {activeSection === "details" && (
-                  <div className="text-sm text-gray-300 space-y-1">
+                  <div className="text-sm text-gray-700 space-y-1">
                     <p>{selected.addressLine1}{selected.addressLine2 ? `, ${selected.addressLine2}` : ""}</p>
                     <p>{selected.city}, {selected.state} - {selected.pincode}</p>
                     <p className="text-gray-500">Plan: {selected.planDuration} months · House: {selected.houseType}</p>
@@ -2379,28 +2379,28 @@ export default function AdminDashboardPage() {
                       <button
                         type="button"
                         onClick={() => copyLink("/rentForm", selected.mobileNumber, "rent")}
-                        className="px-3 py-1.5 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+                        className="px-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors"
                       >
                         {copiedLink === "rent" ? "Copied!" : "Copy Rent Link"}
                       </button>
                       <button
                         type="button"
                         onClick={() => copyLink("/returnForm", selected.mobileNumber, "return")}
-                        className="px-3 py-1.5 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+                        className="px-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors"
                       >
                         {copiedLink === "return" ? "Copied!" : "Copy Return Link"}
                       </button>
                       <button
                         type="button"
                         onClick={() => copyLink("/bankDetailsForm", selected.mobileNumber, "bankDetails")}
-                        className="px-3 py-1.5 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+                        className="px-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors"
                       >
                         {copiedLink === "bankDetails" ? "Copied!" : "Copy Bank Details Link"}
                       </button>
                       <button
                         type="button"
                         onClick={() => copyLink("/locationChangeForm", selected.mobileNumber, "locationChange")}
-                        className="px-3 py-1.5 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+                        className="px-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors"
                       >
                         {copiedLink === "locationChange" ? "Copied!" : "Copy Location Change Link"}
                       </button>
@@ -2408,14 +2408,14 @@ export default function AdminDashboardPage() {
                         <button
                           type="button"
                           onClick={() => copyLink("/closeForm", selected.mobileNumber, "close")}
-                          className="px-3 py-1.5 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+                          className="px-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors"
                         >
                           {copiedLink === "close" ? "Copied!" : "Copy Close Agreement Link"}
                         </button>
                       )}
                     </div>
                     {selected.paymentStatus === "PENDING_REFUND" && selected.refundAmount === null && (
-                      <p className="text-xs text-yellow-400 mt-2">
+                      <p className="text-xs text-amber-600 mt-2">
                         Set a refund amount below before sending the close agreement link.
                       </p>
                     )}
@@ -2430,7 +2430,7 @@ export default function AdminDashboardPage() {
                         onClick={() => setTransactionMode("pay")}
                         className={`flex-1 px-3 py-2 text-xs rounded-lg border transition-colors ${transactionMode === "pay"
                           ? "bg-[#f26522]/10 border-[#f26522]/40 text-[#f26522]"
-                          : "bg-[#131724] border-gray-700 text-gray-300 hover:text-white hover:border-gray-500"
+                          : "bg-gray-50 border-gray-200 text-gray-700 hover:text-gray-900 hover:border-gray-400"
                           }`}
                       >
                         Pay Customer
@@ -2440,7 +2440,7 @@ export default function AdminDashboardPage() {
                         onClick={() => setTransactionMode("collect")}
                         className={`flex-1 px-3 py-2 text-xs rounded-lg border transition-colors ${transactionMode === "collect"
                           ? "bg-[#f26522]/10 border-[#f26522]/40 text-[#f26522]"
-                          : "bg-[#131724] border-gray-700 text-gray-300 hover:text-white hover:border-gray-500"
+                          : "bg-gray-50 border-gray-200 text-gray-700 hover:text-gray-900 hover:border-gray-400"
                           }`}
                       >
                         Collect From Customer
@@ -2463,22 +2463,22 @@ export default function AdminDashboardPage() {
                             return (
                               <div className="space-y-3">
                                 <div>
-                                  <label className="block text-xs text-gray-400 mb-1">Amount (₹)</label>
+                                  <label className="block text-xs text-gray-500 mb-1">Amount (₹)</label>
                                   <input
                                     type="number"
                                     min="1"
                                     value={moneyPayoutAmount}
                                     onChange={(e) => setMoneyPayoutAmount(e.target.value)}
                                     placeholder="e.g. 100"
-                                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm text-white"
+                                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-900"
                                   />
                                 </div>
                                 <div>
-                                  <label className="block text-xs text-gray-400 mb-1">Reason</label>
+                                  <label className="block text-xs text-gray-500 mb-1">Reason</label>
                                   <select
                                     value={moneyPayoutReason}
                                     onChange={(e) => setMoneyPayoutReason(e.target.value)}
-                                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm text-white"
+                                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-900"
                                   >
                                     <option value="">-- Select Reason --</option>
                                     <option value="Deposit Refund">Deposit Refund</option>
@@ -2491,25 +2491,25 @@ export default function AdminDashboardPage() {
                                 </div>
                                 {moneyPayoutReason === "Other" && (
                                   <div>
-                                    <label className="block text-xs text-gray-400 mb-1">Custom Reason</label>
+                                    <label className="block text-xs text-gray-500 mb-1">Custom Reason</label>
                                     <input
                                       type="text"
                                       value={moneyPayoutReasonOther}
                                       onChange={(e) => setMoneyPayoutReasonOther(e.target.value)}
                                       placeholder="Enter custom reason"
-                                      className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm text-white"
+                                      className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-900"
                                     />
                                   </div>
                                 )}
                                 <div>
-                                  <label className="block text-xs text-gray-400 mb-1">Pay via</label>
+                                  <label className="block text-xs text-gray-500 mb-1">Pay via</label>
                                   <div className="flex gap-2">
                                     <button
                                       type="button"
                                       onClick={() => setPayoutMethod("bank")}
                                       className={`flex-1 px-3 py-1.5 text-xs rounded-lg border transition-colors ${payoutMethod === "bank"
                                         ? "bg-[#f26522]/10 border-[#f26522]/40 text-[#f26522]"
-                                        : "bg-[#131724] border-gray-700 text-gray-300 hover:text-white hover:border-gray-500"
+                                        : "bg-gray-50 border-gray-200 text-gray-700 hover:text-gray-900 hover:border-gray-400"
                                         }`}
                                     >
                                       Bank Account
@@ -2519,7 +2519,7 @@ export default function AdminDashboardPage() {
                                       onClick={selectUpiPayoutMethod}
                                       className={`flex-1 px-3 py-1.5 text-xs rounded-lg border transition-colors ${payoutMethod === "upi"
                                         ? "bg-[#f26522]/10 border-[#f26522]/40 text-[#f26522]"
-                                        : "bg-[#131724] border-gray-700 text-gray-300 hover:text-white hover:border-gray-500"
+                                        : "bg-gray-50 border-gray-200 text-gray-700 hover:text-gray-900 hover:border-gray-400"
                                         }`}
                                     >
                                       UPI ID
@@ -2528,7 +2528,7 @@ export default function AdminDashboardPage() {
                                 </div>
                                 {payoutMethod === "upi" ? (
                                   <div>
-                                    <label className="block text-xs text-gray-400 mb-1">Customer&apos;s UPI ID</label>
+                                    <label className="block text-xs text-gray-500 mb-1">Customer&apos;s UPI ID</label>
                                     <input
                                       type="text"
                                       value={payoutUpiId}
@@ -2538,7 +2538,7 @@ export default function AdminDashboardPage() {
                                       }}
                                       placeholder={upiLookupLoading ? "Checking their deposit payment..." : "e.g. name@okhdfcbank"}
                                       disabled={upiLookupLoading}
-                                      className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm text-white disabled:opacity-50"
+                                      className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-900 disabled:opacity-50"
                                     />
                                     <p className="text-[10px] text-gray-500 mt-1">
                                       {upiLookupLoading
@@ -2549,14 +2549,14 @@ export default function AdminDashboardPage() {
                                     </p>
                                   </div>
                                 ) : (
-                                  <div className="p-3 bg-[#131724]/40 border border-gray-800 rounded-lg space-y-1">
+                                  <div className="p-3 bg-gray-50 border border-gray-200 rounded-lg space-y-1">
                                     <div className="text-[10px] text-gray-500 uppercase tracking-wider">Recipient Details</div>
                                     {hasBankDetails ? (
-                                      <div className="text-xs text-gray-300">
-                                        <span className="font-semibold text-white">{bankAccountHolderName}</span> &middot; {bankName} ({maskedAccount})
+                                      <div className="text-xs text-gray-700">
+                                        <span className="font-semibold text-gray-900">{bankAccountHolderName}</span> &middot; {bankName} ({maskedAccount})
                                       </div>
                                     ) : (
-                                      <div className="text-xs text-red-400 font-medium">
+                                      <div className="text-xs text-red-600 font-medium">
                                         ⚠️ Missing bank details. Send customer the bankDetailsForm link, or switch to &quot;UPI ID&quot; above to pay without them.
                                       </div>
                                     )}
@@ -2582,16 +2582,16 @@ export default function AdminDashboardPage() {
                           // 2. CONFIRMATION VIEW
                           if (payoutInitiatedStep && !payoutOtpSent) {
                             return (
-                              <div className="border border-yellow-600/30 bg-[#131724] p-4 rounded-lg space-y-4">
-                                <div className="text-xs font-semibold text-white uppercase tracking-wider">Confirm Customer Payment</div>
-                                <p className="text-xs text-gray-300">
-                                  You are about to pay <span className="text-white font-semibold">₹{moneyPayoutAmount}</span> to{" "}
-                                  <span className="text-white font-semibold">{selected.fullName}</span>.
+                              <div className="border border-amber-200 bg-gray-50 p-4 rounded-lg space-y-4">
+                                <div className="text-xs font-semibold text-gray-900 uppercase tracking-wider">Confirm Customer Payment</div>
+                                <p className="text-xs text-gray-700">
+                                  You are about to pay <span className="text-gray-900 font-semibold">₹{moneyPayoutAmount}</span> to{" "}
+                                  <span className="text-gray-900 font-semibold">{selected.fullName}</span>.
                                 </p>
-                                <div className="text-xs space-y-1 bg-[#0b0d16] p-3 rounded-lg border border-gray-800">
-                                  <div><span className="text-gray-500">Reason:</span> <span className="text-gray-200">{moneyPayoutReason === "Other" ? moneyPayoutReasonOther : moneyPayoutReason}</span></div>
-                                  <div><span className="text-gray-500">Method:</span> <span className="text-gray-200 font-medium text-yellow-500">Razorpay Payout {payoutMethod === "upi" ? "(UPI)" : "(Bank)"}</span></div>
-                                  <div><span className="text-gray-500">Recipient:</span> <span className="text-gray-200">{payoutMethod === "upi" ? payoutUpiId.trim() : `${bankAccountHolderName} · ${maskedAccount}`}</span></div>
+                                <div className="text-xs space-y-1 bg-white p-3 rounded-lg border border-gray-200">
+                                  <div><span className="text-gray-500">Reason:</span> <span className="text-gray-800">{moneyPayoutReason === "Other" ? moneyPayoutReasonOther : moneyPayoutReason}</span></div>
+                                  <div><span className="text-gray-500">Method:</span> <span className="text-gray-800 font-medium text-amber-600">Razorpay Payout {payoutMethod === "upi" ? "(UPI)" : "(Bank)"}</span></div>
+                                  <div><span className="text-gray-500">Recipient:</span> <span className="text-gray-800">{payoutMethod === "upi" ? payoutUpiId.trim() : `${bankAccountHolderName} · ${maskedAccount}`}</span></div>
                                 </div>
                                 <p className="text-[10px] text-gray-500">
                                   This will transfer real money immediately from the company's RazorpayX business payout account.
@@ -2609,7 +2609,7 @@ export default function AdminDashboardPage() {
                                     type="button"
                                     onClick={() => setPayoutInitiatedStep(false)}
                                     disabled={requestingPayoutOtp}
-                                    className="px-3 py-2 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+                                    className="px-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors"
                                   >
                                     Cancel
                                   </button>
@@ -2621,20 +2621,20 @@ export default function AdminDashboardPage() {
                           // 3. OTP VERIFICATION VIEW
                           if (payoutOtpSent && activePayoutTx?.status === "OTP_PENDING") {
                             return (
-                              <div className="border border-yellow-600/30 bg-[#131724] p-4 rounded-lg space-y-4">
-                                <div className="text-xs font-semibold text-white uppercase tracking-wider">Verify Payout</div>
-                                <p className="text-xs text-gray-300">
-                                  A verification code was sent to your registered admin mobile ending in <span className="text-white font-medium">{payoutMaskedMobile}</span>.
+                              <div className="border border-amber-200 bg-gray-50 p-4 rounded-lg space-y-4">
+                                <div className="text-xs font-semibold text-gray-900 uppercase tracking-wider">Verify Payout</div>
+                                <p className="text-xs text-gray-700">
+                                  A verification code was sent to your registered admin mobile ending in <span className="text-gray-900 font-medium">{payoutMaskedMobile}</span>.
                                 </p>
                                 <div>
-                                  <label className="block text-[10px] text-gray-400 uppercase tracking-wider mb-1">Enter OTP</label>
+                                  <label className="block text-[10px] text-gray-500 uppercase tracking-wider mb-1">Enter OTP</label>
                                   <input
                                     type="text"
                                     maxLength={6}
                                     value={payoutOtpCode}
                                     onChange={(e) => setPayoutOtpCode(e.target.value.replace(/\D/g, ""))}
                                     placeholder="e.g. 123456"
-                                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm tracking-widest text-center text-white"
+                                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm tracking-widest text-center text-gray-900"
                                   />
                                 </div>
                                 <div className="flex gap-2">
@@ -2650,7 +2650,7 @@ export default function AdminDashboardPage() {
                                     type="button"
                                     onClick={cancelPayout}
                                     disabled={verifyingPayoutOtp}
-                                    className="px-3 py-2 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+                                    className="px-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors"
                                   >
                                     Cancel
                                   </button>
@@ -2672,9 +2672,9 @@ export default function AdminDashboardPage() {
                           // 4. PROCESSING VIEW
                           if (activePayoutTx?.status === "PROCESSING" || activePayoutTx?.status === "QUEUED" || activePayoutTx?.status === "PENDING") {
                             return (
-                              <div className="border border-yellow-600/30 bg-[#131724] p-4 rounded-lg space-y-3 text-center">
-                                <div className="text-xs text-yellow-400 font-semibold animate-pulse">✓ OTP Verified</div>
-                                <p className="text-xs text-gray-300">
+                              <div className="border border-amber-200 bg-gray-50 p-4 rounded-lg space-y-3 text-center">
+                                <div className="text-xs text-amber-600 font-semibold animate-pulse">✓ OTP Verified</div>
+                                <p className="text-xs text-gray-700">
                                   ₹{activePayoutTx.amount || Math.round(activePayoutTx.amountPaise / 100)} payout to {selected.fullName} is being processed.
                                 </p>
                                 <p className="text-xs text-gray-500 font-medium">
@@ -2690,7 +2690,7 @@ export default function AdminDashboardPage() {
                                     setPayoutMethod("bank");
                                     setPayoutUpiId("");
                                   }}
-                                  className="w-full mt-2 px-3 py-1.5 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+                                  className="w-full mt-2 px-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors"
                                 >
                                   Close Details
                                 </button>
@@ -2701,16 +2701,16 @@ export default function AdminDashboardPage() {
                           // 5. SUCCESS VIEW
                           if (activePayoutTx?.status === "SUCCESS") {
                             return (
-                              <div className="border border-green-600/30 bg-green-500/5 p-4 rounded-lg space-y-3">
-                                <div className="text-xs font-semibold text-green-400">✓ Payment Successful</div>
-                                <p className="text-xs text-gray-300">
-                                  ₹{activePayoutTx.amount || Math.round(activePayoutTx.amountPaise / 100)} paid to <span className="text-white font-medium">{selected.fullName}</span>.
+                              <div className="border border-green-200 bg-green-50 p-4 rounded-lg space-y-3">
+                                <div className="text-xs font-semibold text-green-600">✓ Payment Successful</div>
+                                <p className="text-xs text-gray-700">
+                                  ₹{activePayoutTx.amount || Math.round(activePayoutTx.amountPaise / 100)} paid to <span className="text-gray-900 font-medium">{selected.fullName}</span>.
                                 </p>
-                                <div className="text-xs space-y-1 bg-[#0b0d16] p-3 rounded-lg border border-gray-800">
-                                  <div><span className="text-gray-500">Reason:</span> <span className="text-gray-200">{activePayoutTx.reason}</span></div>
-                                  <div><span className="text-gray-500">Method:</span> <span className="text-gray-200 font-medium">RazorpayX Payout</span></div>
-                                  {activePayoutTx.razorpayPayoutId && <div><span className="text-gray-500">Payout ID:</span> <span className="text-gray-200">{activePayoutTx.razorpayPayoutId}</span></div>}
-                                  {activePayoutTx.razorpayUtr && <div><span className="text-gray-500">UTR:</span> <span className="text-gray-200 font-medium text-green-400">{activePayoutTx.razorpayUtr}</span></div>}
+                                <div className="text-xs space-y-1 bg-white p-3 rounded-lg border border-gray-200">
+                                  <div><span className="text-gray-500">Reason:</span> <span className="text-gray-800">{activePayoutTx.reason}</span></div>
+                                  <div><span className="text-gray-500">Method:</span> <span className="text-gray-800 font-medium">RazorpayX Payout</span></div>
+                                  {activePayoutTx.razorpayPayoutId && <div><span className="text-gray-500">Payout ID:</span> <span className="text-gray-800">{activePayoutTx.razorpayPayoutId}</span></div>}
+                                  {activePayoutTx.razorpayUtr && <div><span className="text-gray-500">UTR:</span> <span className="text-gray-800 font-medium text-green-600">{activePayoutTx.razorpayUtr}</span></div>}
                                 </div>
                                 <button
                                   type="button"
@@ -2722,7 +2722,7 @@ export default function AdminDashboardPage() {
                                     setPayoutMethod("bank");
                                     setPayoutUpiId("");
                                   }}
-                                  className="w-full px-3 py-2 text-xs bg-green-600/20 border border-green-600/40 rounded-lg text-green-400 hover:bg-green-600/30 transition-colors"
+                                  className="w-full px-3 py-2 text-xs bg-green-100 border border-green-200 rounded-lg text-green-600 hover:bg-green-100 transition-colors"
                                 >
                                   Done
                                 </button>
@@ -2733,13 +2733,13 @@ export default function AdminDashboardPage() {
                           // 6. FAILURE/REJECTED VIEW
                           if (activePayoutTx?.status === "FAILED" || activePayoutTx?.status === "REJECTED" || activePayoutTx?.status === "CANCELLED") {
                             return (
-                              <div className="border border-red-600/30 bg-red-500/5 p-4 rounded-lg space-y-3">
-                                <div className="text-xs font-semibold text-red-400">❌ Payout Failed / Halted</div>
-                                <p className="text-xs text-gray-300">
+                              <div className="border border-red-200 bg-red-50 p-4 rounded-lg space-y-3">
+                                <div className="text-xs font-semibold text-red-600">❌ Payout Failed / Halted</div>
+                                <p className="text-xs text-gray-700">
                                   The payout of ₹{activePayoutTx.amount || Math.round(activePayoutTx.amountPaise / 100)} could not be processed.
                                 </p>
-                                <div className="text-xs bg-[#0b0d16] p-3 rounded-lg border border-gray-800">
-                                  <span className="text-gray-500">Reason:</span> <span className="text-red-300">{activePayoutTx.razorpayStatusReason || "Authorization failed or cancelled"}</span>
+                                <div className="text-xs bg-white p-3 rounded-lg border border-gray-200">
+                                  <span className="text-gray-500">Reason:</span> <span className="text-red-600">{activePayoutTx.razorpayStatusReason || "Authorization failed or cancelled"}</span>
                                 </div>
                                 <button
                                   type="button"
@@ -2751,7 +2751,7 @@ export default function AdminDashboardPage() {
                                     setPayoutMethod("bank");
                                     setPayoutUpiId("");
                                   }}
-                                  className="w-full px-3 py-2 text-xs bg-red-600/20 border border-red-600/40 rounded-lg text-red-400 hover:bg-red-600/30 transition-colors"
+                                  className="w-full px-3 py-2 text-xs bg-red-100 border border-red-200 rounded-lg text-red-600 hover:bg-red-100 transition-colors"
                                 >
                                   Close
                                 </button>
@@ -2766,7 +2766,7 @@ export default function AdminDashboardPage() {
                       <>
                         <div className="space-y-3">
                           <div>
-                            <label className="block text-xs text-gray-400 mb-1">Amount (₹)</label>
+                            <label className="block text-xs text-gray-500 mb-1">Amount (₹)</label>
                             <input
                               type="number"
                               min="1"
@@ -2774,15 +2774,15 @@ export default function AdminDashboardPage() {
                               value={paymentLinkAmount}
                               onChange={(e) => setPaymentLinkAmount(e.target.value)}
                               placeholder="e.g. 499"
-                              className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                              className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                             />
                           </div>
                           <div>
-                            <label className="block text-xs text-gray-400 mb-1">Reason</label>
+                            <label className="block text-xs text-gray-500 mb-1">Reason</label>
                             <select
                               value={paymentLinkReason}
                               onChange={(e) => setPaymentLinkReason(e.target.value)}
-                              className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm text-white"
+                              className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-900"
                             >
                               <option value="">-- Select Reason --</option>
                               <option value="Monthly Rent">Monthly Rent</option>
@@ -2795,13 +2795,13 @@ export default function AdminDashboardPage() {
                           </div>
                           {paymentLinkReason === "Other" && (
                             <div>
-                              <label className="block text-xs text-gray-400 mb-1">Custom Reason</label>
+                              <label className="block text-xs text-gray-500 mb-1">Custom Reason</label>
                               <input
                                 type="text"
                                 value={paymentLinkReasonOther}
                                 onChange={(e) => setPaymentLinkReasonOther(e.target.value)}
                                 placeholder="Enter custom reason"
-                                className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm text-white"
+                                className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-900"
                               />
                             </div>
                           )}
@@ -2820,8 +2820,8 @@ export default function AdminDashboardPage() {
                           </button>
                         </div>
                         {paymentLinkUrl && (
-                          <div className="flex items-center justify-between gap-2 mt-2 px-3 py-2 rounded-lg border border-gray-700 bg-[#131724] text-xs">
-                            <span className="text-gray-300 truncate">{paymentLinkUrl}</span>
+                          <div className="flex items-center justify-between gap-2 mt-2 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 text-xs">
+                            <span className="text-gray-700 truncate">{paymentLinkUrl}</span>
                             <button
                               type="button"
                               onClick={copyPaymentLink}
@@ -2841,7 +2841,7 @@ export default function AdminDashboardPage() {
                         <p className="text-xs text-gray-500">Loading...</p>
                       ) : moneyTransactionsError ? (
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-xs text-red-400">{moneyTransactionsError}</p>
+                          <p className="text-xs text-red-600">{moneyTransactionsError}</p>
                           <button
                             type="button"
                             onClick={() => {
@@ -2861,22 +2861,22 @@ export default function AdminDashboardPage() {
                             const directionLabel = isPayout ? "Admin → Customer" : "Customer → Admin";
                             const amount = (tx.amountPaise / 100).toFixed(2);
                             
-                            let statusColor = "text-yellow-400";
-                            if (tx.status === "SUCCESS") statusColor = "text-green-400";
-                            else if (tx.status === "FAILED" || tx.status === "REJECTED" || tx.status === "CANCELLED") statusColor = "text-red-400";
-                            else if (tx.status === "REVERSED") statusColor = "text-orange-400";
+                            let statusColor = "text-amber-600";
+                            if (tx.status === "SUCCESS") statusColor = "text-green-600";
+                            else if (tx.status === "FAILED" || tx.status === "REJECTED" || tx.status === "CANCELLED") statusColor = "text-red-600";
+                            else if (tx.status === "REVERSED") statusColor = "text-orange-600";
 
                             return (
                               <div
                                 key={tx.id}
-                                className="p-3 rounded-lg border border-gray-700 bg-[#131724] text-xs space-y-2"
+                                className="p-3 rounded-lg border border-gray-200 bg-gray-50 text-xs space-y-2"
                               >
                                 <div className="flex items-start justify-between gap-2">
                                   <div>
-                                    <div className="text-gray-200 font-semibold">
+                                    <div className="text-gray-800 font-semibold">
                                       {directionLabel} &middot; ₹{amount}
                                     </div>
-                                    <div className="text-gray-400 text-[11px] font-medium mt-0.5">
+                                    <div className="text-gray-500 text-[11px] font-medium mt-0.5">
                                       {tx.reason}
                                     </div>
                                   </div>
@@ -2884,12 +2884,12 @@ export default function AdminDashboardPage() {
                                     {tx.status}
                                   </span>
                                 </div>
-                                <div className="text-[11px] text-gray-500 space-y-0.5 border-t border-gray-800/60 pt-2">
+                                <div className="text-[11px] text-gray-500 space-y-0.5 border-t border-gray-100 pt-2">
                                   <div>Method: {tx.method === "RAZORPAY_PAYOUT" ? "RazorpayX Payout" : tx.method}</div>
                                   {tx.razorpayPayoutId && <div>Payout ID: {tx.razorpayPayoutId}</div>}
-                                  {tx.razorpayUtr && <div>UTR: <span className="font-mono text-gray-400">{tx.razorpayUtr}</span></div>}
+                                  {tx.razorpayUtr && <div>UTR: <span className="font-mono text-gray-500">{tx.razorpayUtr}</span></div>}
                                   {tx.recipientIdentifierSnapshot && <div>To: {tx.recipientIdentifierSnapshot}</div>}
-                                  <div className="text-[10px] text-gray-600 mt-1">{formatDateTimeDMY(new Date(tx.createdAt))}</div>
+                                  <div className="text-[10px] text-gray-400 mt-1">{formatDateTimeDMY(new Date(tx.createdAt))}</div>
                                 </div>
                               </div>
                             );
@@ -2933,7 +2933,7 @@ export default function AdminDashboardPage() {
                           <button
                             type="button"
                             onClick={exportCustomerReceipts}
-                            className="px-3 py-1.5 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+                            className="px-3 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors"
                           >
                             Download Excel
                           </button>
@@ -2941,20 +2941,20 @@ export default function AdminDashboardPage() {
                         {invoices.map((inv) => (
                           <div
                             key={inv.id}
-                            className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-gray-700 bg-[#131724] text-xs"
+                            className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 text-xs"
                           >
                             <div>
-                              <div className="text-gray-200 font-medium">{inv.billNumber}</div>
+                              <div className="text-gray-800 font-medium">{inv.billNumber}</div>
                               <div className="text-gray-500">
                                 {inv.productType} · ₹{inv.amount} · {formatDateTimeDMY(inv.documentDate)}
                               </div>
-                              <div className="text-gray-600 mt-0.5">
+                              <div className="text-gray-400 mt-0.5">
                                 {inv.paymentMethod}
                                 {inv.transactionId && ` · ${inv.transactionId}`}
                               </div>
                             </div>
                             <div className="flex items-center gap-3 shrink-0">
-                              <button onClick={() => copyInvoicePdfLink(inv)} className="text-gray-400 hover:text-white">
+                              <button onClick={() => copyInvoicePdfLink(inv)} className="text-gray-500 hover:text-gray-900">
                                 {copiedInvoiceLinkId === inv.id ? "Copied!" : "Copy Link"}
                               </button>
                               <button onClick={() => downloadInvoicePdf(inv)} className="text-[#f26522] hover:underline">
@@ -2971,23 +2971,23 @@ export default function AdminDashboardPage() {
                 {activeSection === "product" && (
                   <div className="space-y-3">
                     <div>
-                      <label className="block text-xs text-gray-400 mb-1">Model Name</label>
+                      <label className="block text-xs text-gray-500 mb-1">Model Name</label>
                       <input
                         type="text"
                         value={editForm.modelName}
                         onChange={(e) => setEditForm({ ...editForm, modelName: e.target.value })}
                         placeholder="e.g. AKV-200"
-                        className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                        className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs text-gray-400 mb-1">Machine Serial Number</label>
+                      <label className="block text-xs text-gray-500 mb-1">Machine Serial Number</label>
                       <input
                         type="text"
                         value={editForm.machineSerialNumber}
                         onChange={(e) => setEditForm({ ...editForm, machineSerialNumber: e.target.value })}
                         placeholder="e.g. SN-000123"
-                        className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                        className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                       />
                     </div>
                   </div>
@@ -2996,29 +2996,29 @@ export default function AdminDashboardPage() {
                 {activeSection === "subscription" && (
                   <div className="space-y-4">
                     <div className="flex items-center gap-2">
-                      <span className="text-xs text-gray-400">Autopay:</span>
+                      <span className="text-xs text-gray-500">Autopay:</span>
                       <StatusBadge status={selected.autopayStatus || "NOT_SET"} />
                       {selected.autopayStatus === "FAILED" && (
-                        <span className="text-xs text-red-400">Charge failed — generate a payment link below to collect manually.</span>
+                        <span className="text-xs text-red-600">Charge failed — generate a payment link below to collect manually.</span>
                       )}
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs text-gray-400 mb-1">Payment Status (Don't touch until refund initiated from company)</label>
+                        <label className="block text-xs text-gray-500 mb-1">Payment Status (Don't touch until refund initiated from company)</label>
                         <select
                           value={editForm.paymentStatus}
                           onChange={(e) => setEditForm({ ...editForm, paymentStatus: e.target.value })}
-                          className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                          className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                         >
                           {SECURITY_DEPOSIT_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs text-gray-400 mb-1">Subscription Status (Select only if the pending due is cleared)</label>
+                        <label className="block text-xs text-gray-500 mb-1">Subscription Status (Select only if the pending due is cleared)</label>
                         <select
                           value={editForm.subscriptionStatus}
                           onChange={(e) => setEditForm({ ...editForm, subscriptionStatus: e.target.value })}
-                          className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                          className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                         >
                           {SUBSCRIPTION_STATUS_FILTERS.map((s) => (
                             <option key={s.value} value={s.value}>{s.label}</option>
@@ -3026,15 +3026,15 @@ export default function AdminDashboardPage() {
                         </select>
                       </div>
                       <div className="col-span-2">
-                        <label className="block text-xs text-gray-400 mb-1">Rental Plan</label>
-                        <div className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm text-gray-300">
+                        <label className="block text-xs text-gray-500 mb-1">Rental Plan</label>
+                        <div className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700">
                           {editForm.rentalPlanDuration
                             ? `${editForm.rentalPlanDuration} months · ₹${RENTAL_AMOUNTS[Number(editForm.rentalPlanDuration)]}/month`
                             : "Not set"}
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs text-gray-400 mb-1">Rent Start Date (current cycle)</label>
+                        <label className="block text-xs text-gray-500 mb-1">Rent Start Date (current cycle)</label>
                         <div className="relative">
                           <input
                             type="date"
@@ -3049,24 +3049,24 @@ export default function AdminDashboardPage() {
                                 nextRentDueDate: start ? addMonths(start, 1) : editForm.nextRentDueDate
                               });
                             }}
-                            className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm text-transparent"
+                            className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-transparent"
                           />
-                          <span className="absolute inset-0 flex items-center px-3 text-sm text-white pointer-events-none">
-                            {editForm.currentRentStartDate ? formatDateDMY(editForm.currentRentStartDate) : <span className="text-gray-600">dd/mm/yyyy</span>}
+                          <span className="absolute inset-0 flex items-center px-3 text-sm text-gray-900 pointer-events-none">
+                            {editForm.currentRentStartDate ? formatDateDMY(editForm.currentRentStartDate) : <span className="text-gray-400">dd/mm/yyyy</span>}
                           </span>
                         </div>
                       </div>
                       <div>
-                        <label className="block text-xs text-gray-400 mb-1">Rent Due Date (current cycle)</label>
+                        <label className="block text-xs text-gray-500 mb-1">Rent Due Date (current cycle)</label>
                         <div className="relative">
                           <input
                             type="date"
                             value={editForm.nextRentDueDate}
                             onChange={(e) => setEditForm({ ...editForm, nextRentDueDate: e.target.value })}
-                            className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm text-transparent"
+                            className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-transparent"
                           />
-                          <span className="absolute inset-0 flex items-center px-3 text-sm text-white pointer-events-none">
-                            {editForm.nextRentDueDate ? formatDateDMY(editForm.nextRentDueDate) : <span className="text-gray-600">dd/mm/yyyy</span>}
+                          <span className="absolute inset-0 flex items-center px-3 text-sm text-gray-900 pointer-events-none">
+                            {editForm.nextRentDueDate ? formatDateDMY(editForm.nextRentDueDate) : <span className="text-gray-400">dd/mm/yyyy</span>}
                           </span>
                         </div>
                       </div>
@@ -3074,10 +3074,10 @@ export default function AdminDashboardPage() {
                         const years = Number(editForm.rentalPlanDuration) / 12;
                         return (
                           <div className="col-span-2">
-                            <label className="block text-xs text-gray-400 mb-1">
+                            <label className="block text-xs text-gray-500 mb-1">
                               Plan Term ({years} year{years === 1 ? "" : "s"})
                             </label>
-                            <div className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm text-gray-300">
+                            <div className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700">
                               {formatDateDMY(editForm.planStartDate)} → {formatDateDMY(editForm.planEndDate)}
                             </div>
                           </div>
@@ -3101,13 +3101,13 @@ export default function AdminDashboardPage() {
                           daysLabel = `${daysLeft} day${daysLeft === 1 ? "" : "s"} left`;
                         }
                         const toneClass = isOverdue
-                          ? "border-red-500/40 bg-red-500/10 text-red-400"
+                          ? "border-red-200 bg-red-50 text-red-600"
                           : isDueSoon
-                            ? "border-yellow-500/40 bg-yellow-500/10 text-yellow-400"
-                            : "border-gray-700 bg-[#131724] text-gray-300";
+                            ? "border-amber-200 bg-amber-50 text-amber-600"
+                            : "border-gray-200 bg-gray-50 text-gray-700";
                         return (
                           <div className="col-span-2">
-                            <label className="block text-xs text-gray-400 mb-1">Overdue</label>
+                            <label className="block text-xs text-gray-500 mb-1">Overdue</label>
                             <div className={`px-3 py-2 rounded-lg border text-sm ${toneClass}`}>
                               {daysLabel} <span className="text-gray-500">({formatDateDMY(dueDay)})</span>
                             </div>
@@ -3116,10 +3116,10 @@ export default function AdminDashboardPage() {
                       })()}
                     </div>
 
-                    <div className="border-t border-gray-800 pt-4">
-                      <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2">Change Plan</h4>
+                    <div className="border-t border-gray-200 pt-4">
+                      <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Change Plan</h4>
                       {planChangeSuccessMessage && (
-                        <div className="mb-3 px-3 py-2 rounded-lg border border-green-600/40 bg-green-500/10 text-xs text-green-400 font-medium">
+                        <div className="mb-3 px-3 py-2 rounded-lg border border-green-200 bg-green-50 text-xs text-green-600 font-medium">
                           ✓ {planChangeSuccessMessage}
                         </div>
                       )}
@@ -3136,7 +3136,7 @@ export default function AdminDashboardPage() {
                           setCopiedTopUpLink(false);
                           setPlanChangeRefundInitiated(false);
                         }}
-                        className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                        className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                       >
                         {[12, 24].filter((d) => d !== selected.planDuration).map((d) => (
                           <option key={d} value={d}>
@@ -3148,17 +3148,17 @@ export default function AdminDashboardPage() {
                       {newPlanDuration && (
                         <>
                           {planChangeDifference() > 0 ? (
-                            <p className="text-xs text-yellow-400 mt-2">
+                            <p className="text-xs text-amber-600 mt-2">
                               Customer must pay an additional ₹{planChangeDifference()} deposit top-up.
                             </p>
                           ) : (
-                            <p className="text-xs text-yellow-400 mt-2">
+                            <p className="text-xs text-amber-600 mt-2">
                               ₹{Math.abs(planChangeDifference())} deposit refund is due to the customer.
                             </p>
                           )}
 
                           <div className="mt-2">
-                            <label className="block text-xs text-gray-400 mb-1">
+                            <label className="block text-xs text-gray-500 mb-1">
                               Amount {planChangeDifference() > 0 ? "Paid" : "Refunded"} (₹) &mdash; edit if it differs from the amount above
                             </label>
                             <input
@@ -3167,7 +3167,7 @@ export default function AdminDashboardPage() {
                               value={planChangeAmount}
                               onChange={(e) => setPlanChangeAmount(e.target.value)}
                               placeholder="e.g. 1000"
-                              className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                              className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                             />
                           </div>
 
@@ -3181,11 +3181,11 @@ export default function AdminDashboardPage() {
                               <div className="mt-2 space-y-2">
                                 {currentLinkUrl ? (
                                   <>
-                                    <div className="px-3 py-2 rounded-lg border border-green-600/40 bg-green-500/10 text-xs text-green-400">
+                                    <div className="px-3 py-2 rounded-lg border border-green-200 bg-green-50 text-xs text-green-600">
                                       ✓ Payment Link Generated (₹{planChangeDifference()} top-up)
                                     </div>
-                                    <div className="flex items-center justify-between gap-2 mt-2 px-3 py-2 rounded-lg border border-gray-700 bg-[#131724] text-xs">
-                                      <span className="text-gray-300 truncate">{currentLinkUrl}</span>
+                                    <div className="flex items-center justify-between gap-2 mt-2 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 text-xs">
+                                      <span className="text-gray-700 truncate">{currentLinkUrl}</span>
                                       <div className="flex gap-2">
                                         <a href={currentLinkUrl} target="_blank" rel="noreferrer" className="text-[#f26522] hover:underline shrink-0">
                                           Open Link
@@ -3207,7 +3207,7 @@ export default function AdminDashboardPage() {
                                         </button>
                                       </div>
                                     </div>
-                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-2 pt-1 border-t border-gray-800">
+                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mt-2 pt-1 border-t border-gray-200">
                                       <p className="text-xs text-[#f26522] font-semibold animate-pulse">
                                         Waiting for customer payment... The {newPlanDuration}-month plan will be applied automatically after payment succeeds.
                                       </p>
@@ -3232,7 +3232,7 @@ export default function AdminDashboardPage() {
                                       type="button"
                                       onClick={generateTopUpLink}
                                       disabled={generatingTopUpLink}
-                                      className="w-full px-3 py-2 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors disabled:opacity-50"
+                                      className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors disabled:opacity-50"
                                     >
                                       {generatingTopUpLink ? "Generating..." : `Generate Top-up Link (₹${planChangeDifference()})`}
                                     </button>
@@ -3246,13 +3246,13 @@ export default function AdminDashboardPage() {
                             <div className="mt-2 space-y-2">
                               {/* SUCCESS STATE */}
                               {(selected.planChangeRefundStatus === "REFUND_SUCCESS" || selected.planChangeRazorpayRefundId) ? (
-                                <div className="px-3 py-2 rounded-lg border border-green-600/40 bg-green-500/10 text-xs text-green-400">
+                                <div className="px-3 py-2 rounded-lg border border-green-200 bg-green-50 text-xs text-green-600">
                                   ✓ ₹{selected.planChangeRefundAmount || Math.abs(planChangeDifference())} refunded via Razorpay (ID: {selected.planChangeRazorpayRefundId})
                                 </div>
                               ) : /* MANUAL PROOF SUCCESS STATE */
                               selected.planChangeRefundProofUrl ? (
-                                <div className="border border-green-600/40 bg-green-500/10 rounded-lg p-3 space-y-2">
-                                  <div className="text-xs text-green-400 font-medium">✓ Refund proof uploaded</div>
+                                <div className="border border-green-200 bg-green-50 rounded-lg p-3 space-y-2">
+                                  <div className="text-xs text-green-600 font-medium">✓ Refund proof uploaded</div>
                                   <DocumentChip
                                     label="Refund Proof"
                                     url={selected.planChangeRefundProofUrl}
@@ -3264,29 +3264,29 @@ export default function AdminDashboardPage() {
                                 </div>
                               ) : /* REFUND PROCESSING STATE */
                               (selected.planChangeRefundStatus === "REFUND_PROCESSING" || refundingPlanChangeNow) ? (
-                                <div className="border border-yellow-600/40 bg-yellow-500/5 rounded-lg p-3 space-y-2 text-center">
-                                  <div className="text-xs text-yellow-400 font-semibold animate-pulse">✓ OTP Verified</div>
-                                  <p className="text-xs text-gray-400 mt-1">
+                                <div className="border border-amber-200 bg-amber-50 rounded-lg p-3 space-y-2 text-center">
+                                  <div className="text-xs text-amber-600 font-semibold animate-pulse">✓ OTP Verified</div>
+                                  <p className="text-xs text-gray-500 mt-1">
                                     ₹{selected.planChangeRefundAmount || Math.abs(planChangeDifference())} refund is being processed via Razorpay.
                                   </p>
                                   <p className="text-xs text-gray-500 mt-1">Please do not close this window or retry.</p>
                                 </div>
                               ) : /* OTP PENDING STATE */
                               selected.planChangeRefundStatus === "OTP_PENDING" ? (
-                                <div className="border border-yellow-600/40 bg-[#131724] rounded-lg p-3 space-y-3">
-                                  <div className="text-xs font-semibold text-white">Verify Refund Authorization</div>
-                                  <p className="text-xs text-gray-400">
-                                    A verification code has been sent to your registered mobile number ending in <span className="text-white font-medium">{maskedMobile || "••••"}</span>.
+                                <div className="border border-amber-200 bg-gray-50 rounded-lg p-3 space-y-3">
+                                  <div className="text-xs font-semibold text-gray-900">Verify Refund Authorization</div>
+                                  <p className="text-xs text-gray-500">
+                                    A verification code has been sent to your registered mobile number ending in <span className="text-gray-900 font-medium">{maskedMobile || "••••"}</span>.
                                   </p>
                                   <div>
-                                    <label className="block text-[10px] text-gray-400 uppercase tracking-wider mb-1">Enter OTP</label>
+                                    <label className="block text-[10px] text-gray-500 uppercase tracking-wider mb-1">Enter OTP</label>
                                     <input
                                       type="text"
                                       maxLength={6}
                                       value={otpCode}
                                       onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ""))}
                                       placeholder="e.g. 123456"
-                                      className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm tracking-widest text-center text-white"
+                                      className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm tracking-widest text-center text-gray-900"
                                     />
                                   </div>
                                   <div className="flex gap-2">
@@ -3302,7 +3302,7 @@ export default function AdminDashboardPage() {
                                       type="button"
                                       onClick={cancelRefundOtp}
                                       disabled={verifyingOtp}
-                                      className="px-3 py-2 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors disabled:opacity-50"
+                                      className="px-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors disabled:opacity-50"
                                     >
                                       Cancel
                                     </button>
@@ -3320,10 +3320,10 @@ export default function AdminDashboardPage() {
                                 </div>
                               ) : /* CONFIRMATION PANEL STATE */
                               planChangeRefundInitiated ? (
-                                <div className="border border-yellow-600/40 bg-yellow-500/5 rounded-lg p-3 space-y-2">
-                                  <p className="text-xs text-gray-300">
-                                    About to refund <span className="text-white font-semibold">₹{Math.abs(planChangeDifference())}</span> to{" "}
-                                    <span className="text-white font-semibold">{selected.fullName}</span> via Razorpay, against their
+                                <div className="border border-amber-200 bg-amber-50 rounded-lg p-3 space-y-2">
+                                  <p className="text-xs text-gray-700">
+                                    About to refund <span className="text-gray-900 font-semibold">₹{Math.abs(planChangeDifference())}</span> to{" "}
+                                    <span className="text-gray-900 font-semibold">{selected.fullName}</span> via Razorpay, against their
                                     original deposit payment. This sends the money immediately &mdash; review the amount before confirming.
                                   </p>
                                   <div className="flex gap-2">
@@ -3339,7 +3339,7 @@ export default function AdminDashboardPage() {
                                       type="button"
                                       onClick={() => setPlanChangeRefundInitiated(false)}
                                       disabled={requestingOtp}
-                                      className="px-3 py-2 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors disabled:opacity-50"
+                                      className="px-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors disabled:opacity-50"
                                     >
                                       Cancel
                                     </button>
@@ -3351,12 +3351,12 @@ export default function AdminDashboardPage() {
                                   <button
                                     type="button"
                                     onClick={() => setPlanChangeRefundInitiated(true)}
-                                    className="w-full px-3 py-2 text-xs bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors"
+                                    className="w-full px-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors"
                                   >
                                     Initiate Refund via Razorpay (₹{Math.abs(planChangeDifference())})
                                   </button>
                                   <p className="text-xs text-gray-500 text-center">or</p>
-                                  <label className="block text-xs text-gray-400 mb-1">
+                                  <label className="block text-xs text-gray-500 mb-1">
                                     Proof of Refund Sent &mdash; upload if you refunded manually instead
                                   </label>
                                   <DocumentChip
@@ -3416,22 +3416,22 @@ export default function AdminDashboardPage() {
                                 return (
                                   <div
                                     key={inv.id}
-                                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-gray-700 bg-[#131724] text-xs"
+                                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 text-xs"
                                   >
                                     <div>
-                                      <div className="text-gray-200 font-medium">
-                                        ₹{inv.amount} · <span className={isRefund ? "text-yellow-400" : "text-green-400"}>
+                                      <div className="text-gray-800 font-medium">
+                                        ₹{inv.amount} · <span className={isRefund ? "text-amber-600" : "text-green-600"}>
                                           {isRefund ? "REFUND SUCCESS" : "PAYMENT SUCCESS"}
                                         </span>
                                       </div>
-                                      <div className="text-gray-400 mt-0.5">Plan change: {planDirection}</div>
+                                      <div className="text-gray-500 mt-0.5">Plan change: {planDirection}</div>
                                       <div className="text-gray-500 mt-0.5">
                                         {sourceMethod} {inv.reason && `· ${inv.reason}`}
                                       </div>
-                                      <div className="text-gray-600 text-[10px] mt-0.5">{formatDateTimeDMY(inv.documentDate)}</div>
+                                      <div className="text-gray-400 text-[10px] mt-0.5">{formatDateTimeDMY(inv.documentDate)}</div>
                                     </div>
                                     <div className="flex items-center gap-3 shrink-0">
-                                      <button onClick={() => copyInvoicePdfLink(inv)} className="text-gray-400 hover:text-white">
+                                      <button onClick={() => copyInvoicePdfLink(inv)} className="text-gray-500 hover:text-gray-900">
                                         {copiedInvoiceLinkId === inv.id ? "Copied!" : "Copy Link"}
                                       </button>
                                       <button onClick={() => downloadInvoicePdf(inv)} className="text-[#f26522] hover:underline">
@@ -3452,7 +3452,7 @@ export default function AdminDashboardPage() {
                 {activeSection === "bankDetails" && (
                   <div>
                     <div className="flex items-center justify-between mb-1">
-                      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Bank Account Details</h3>
+                      <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Bank Account Details</h3>
                       {!editingBankDetails && (
                         <button
                           type="button"
@@ -3466,42 +3466,42 @@ export default function AdminDashboardPage() {
 
                     {!editingBankDetails ? (
                       selected.bankAccountNumber ? (
-                        <div className="bg-[#131724] border border-gray-700 rounded-xl p-4 grid grid-cols-2 gap-3 text-sm">
+                        <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 grid grid-cols-2 gap-3 text-sm">
                           <div>
                             <span className="block text-gray-500 text-xs mb-1">Account Holder Name</span>
-                            <span className="text-white font-medium">{selected.bankAccountHolderName || "-"}</span>
+                            <span className="text-gray-900 font-medium">{selected.bankAccountHolderName || "-"}</span>
                           </div>
                           <div>
                             <span className="block text-gray-500 text-xs mb-1">Bank Name</span>
-                            <span className="text-white font-medium">{selected.bankName || "-"}</span>
+                            <span className="text-gray-900 font-medium">{selected.bankName || "-"}</span>
                           </div>
                           <div>
                             <span className="block text-gray-500 text-xs mb-1">IFSC Code</span>
-                            <span className="text-white font-medium">{selected.bankIfscCode || "-"}</span>
+                            <span className="text-gray-900 font-medium">{selected.bankIfscCode || "-"}</span>
                           </div>
                           <div>
                             <span className="block text-gray-500 text-xs mb-1">Account Number</span>
-                            <span className="text-white font-medium">{selected.bankAccountNumber}</span>
+                            <span className="text-gray-900 font-medium">{selected.bankAccountNumber}</span>
                           </div>
                         </div>
                       ) : selected.refundBankAccountNumber ? (
                         <div className="space-y-3">
-                          <div className="bg-[#131724] border border-gray-700 rounded-xl p-4 grid grid-cols-2 gap-3 text-sm">
+                          <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 grid grid-cols-2 gap-3 text-sm">
                             <div>
                               <span className="block text-gray-500 text-xs mb-1">Account Holder Name</span>
-                              <span className="text-white font-medium">{selected.refundBankAccountHolderName || "-"}</span>
+                              <span className="text-gray-900 font-medium">{selected.refundBankAccountHolderName || "-"}</span>
                             </div>
                             <div>
                               <span className="block text-gray-500 text-xs mb-1">Bank Name</span>
-                              <span className="text-white font-medium">{selected.refundBankName || "-"}</span>
+                              <span className="text-gray-900 font-medium">{selected.refundBankName || "-"}</span>
                             </div>
                             <div>
                               <span className="block text-gray-500 text-xs mb-1">IFSC Code</span>
-                              <span className="text-white font-medium">{selected.refundBankIfscCode || "-"}</span>
+                              <span className="text-gray-900 font-medium">{selected.refundBankIfscCode || "-"}</span>
                             </div>
                             <div>
                               <span className="block text-gray-500 text-xs mb-1">Account Number</span>
-                              <span className="text-white font-medium">{selected.refundBankAccountNumber}</span>
+                              <span className="text-gray-900 font-medium">{selected.refundBankAccountNumber}</span>
                             </div>
                           </div>
                           <p className="text-xs text-gray-500">
@@ -3536,44 +3536,44 @@ export default function AdminDashboardPage() {
                         </p>
                         <div className="grid grid-cols-2 gap-3">
                           <div>
-                            <label className="block text-xs text-gray-400 mb-1">Account Holder Name</label>
+                            <label className="block text-xs text-gray-500 mb-1">Account Holder Name</label>
                             <input
                               type="text"
                               value={editForm.bankAccountHolderName}
                               onChange={(e) => setEditForm({ ...editForm, bankAccountHolderName: e.target.value })}
                               placeholder="As per bank records"
-                              className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                              className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                             />
                           </div>
                           <div>
-                            <label className="block text-xs text-gray-400 mb-1">Bank Name</label>
+                            <label className="block text-xs text-gray-500 mb-1">Bank Name</label>
                             <input
                               type="text"
                               value={editForm.bankName}
                               onChange={(e) => setEditForm({ ...editForm, bankName: e.target.value })}
                               placeholder="e.g. State Bank of India"
-                              className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                              className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                             />
                           </div>
                           <div>
-                            <label className="block text-xs text-gray-400 mb-1">IFSC Code</label>
+                            <label className="block text-xs text-gray-500 mb-1">IFSC Code</label>
                             <input
                               type="text"
                               value={editForm.bankIfscCode}
                               onChange={(e) => setEditForm({ ...editForm, bankIfscCode: e.target.value.toUpperCase() })}
                               placeholder="e.g. SBIN0001234"
-                              className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm uppercase"
+                              className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm uppercase"
                             />
                           </div>
                           <div>
-                            <label className="block text-xs text-gray-400 mb-1">Account Number</label>
+                            <label className="block text-xs text-gray-500 mb-1">Account Number</label>
                             <input
                               type="text"
                               inputMode="numeric"
                               value={editForm.bankAccountNumber}
                               onChange={(e) => setEditForm({ ...editForm, bankAccountNumber: e.target.value.replace(/\D/g, "") })}
                               placeholder="Enter account number"
-                              className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                              className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                             />
                           </div>
                         </div>
@@ -3586,18 +3586,18 @@ export default function AdminDashboardPage() {
                   <>
                     <div className="space-y-3">
                       <div>
-                        <label className="block text-xs text-gray-400 mb-1">Product Returned</label>
+                        <label className="block text-xs text-gray-500 mb-1">Product Returned</label>
                         <select
                           value={editForm.returnRequested}
                           onChange={(e) => setEditForm({ ...editForm, returnRequested: e.target.value })}
-                          className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                          className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                         >
                           <option value="false">No</option>
                           <option value="true">Yes</option>
                         </select>
                       </div>
                       <div>
-                        <label className="block text-xs text-gray-400 mb-1">
+                        <label className="block text-xs text-gray-500 mb-1">
                           Refund Amount (₹) &mdash; set after inspecting the returned product for damage
                         </label>
                         <input
@@ -3605,17 +3605,17 @@ export default function AdminDashboardPage() {
                           value={editForm.refundAmount}
                           onChange={(e) => setEditForm({ ...editForm, refundAmount: e.target.value })}
                           placeholder="e.g. 2999, or less if damaged"
-                          className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                          className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                         />
                       </div>
                     </div>
 
                     {selected.paymentStatus === "PENDING_REFUND" && (
-                      <div className="border-t border-gray-800 mt-6 pt-6">
+                      <div className="border-t border-gray-200 mt-6 pt-6">
                         {selected.refundAmount !== null ? (
-                          <div className="bg-[#131724] border border-gray-700 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                          <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
                             <div>
-                              <p className="text-sm text-gray-200 font-medium">Refund ₹{selected.refundAmount} now via Razorpay</p>
+                              <p className="text-sm text-gray-800 font-medium">Refund ₹{selected.refundAmount} now via Razorpay</p>
                               <p className="text-xs text-gray-500 mt-0.5">
                                 Sends the money immediately to the customer&apos;s original payment method &mdash; they don&apos;t need to confirm on their own link first.
                               </p>
@@ -3634,44 +3634,44 @@ export default function AdminDashboardPage() {
                         )}
 
                         <div className="flex items-center gap-3 my-4">
-                          <div className="h-px flex-1 bg-gray-800" />
-                          <span className="text-[10px] text-gray-600 uppercase tracking-wider">Or</span>
-                          <div className="h-px flex-1 bg-gray-800" />
+                          <div className="h-px flex-1 bg-gray-100" />
+                          <span className="text-[10px] text-gray-400 uppercase tracking-wider">Or</span>
+                          <div className="h-px flex-1 bg-gray-100" />
                         </div>
 
-                        <div className="bg-[#131724] border border-gray-700 rounded-xl p-4 space-y-3">
+                        <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 space-y-3">
                           <div>
-                            <p className="text-sm text-gray-200 font-medium">Record a manual payment</p>
+                            <p className="text-sm text-gray-800 font-medium">Record a manual payment</p>
                             <p className="text-xs text-gray-500 mt-0.5">
                               Use this if you sent the refund yourself outside Razorpay (bank transfer, UPI, cash) — attach a photo of the payment as proof.
                             </p>
                           </div>
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <label className="block text-xs text-gray-400 mb-1">Amount (₹)</label>
+                              <label className="block text-xs text-gray-500 mb-1">Amount (₹)</label>
                               <input
                                 type="number"
                                 value={payoutAmount}
                                 onChange={(e) => setPayoutAmount(e.target.value)}
                                 placeholder={selected.refundAmount !== null ? String(selected.refundAmount) : "e.g. 2999"}
-                                className="w-full px-3 py-2 bg-[#1a1f30] border border-gray-700 rounded-lg text-sm"
+                                className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm"
                               />
                             </div>
                             <div>
-                              <label className="block text-xs text-gray-400 mb-1">Reason</label>
+                              <label className="block text-xs text-gray-500 mb-1">Reason</label>
                               <input
                                 type="text"
                                 value={payoutReason}
                                 onChange={(e) => setPayoutReason(e.target.value)}
                                 placeholder="e.g. Security Deposit Refund"
-                                className="w-full px-3 py-2 bg-[#1a1f30] border border-gray-700 rounded-lg text-sm"
+                                className="w-full px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm"
                               />
                             </div>
                           </div>
                           <div>
-                            <label className="block text-xs text-gray-400 mb-1">Payment Proof (photo/screenshot)</label>
-                            <label className="flex items-center justify-between gap-2 px-3 py-2 bg-[#1a1f30] border border-gray-700 rounded-lg text-sm cursor-pointer">
-                              <span className={payoutProofFile ? "text-gray-300 truncate" : "text-gray-600"}>
+                            <label className="block text-xs text-gray-500 mb-1">Payment Proof (photo/screenshot)</label>
+                            <label className="flex items-center justify-between gap-2 px-3 py-2 bg-white border border-gray-200 rounded-lg text-sm cursor-pointer">
+                              <span className={payoutProofFile ? "text-gray-700 truncate" : "text-gray-400"}>
                                 {payoutProofFile ? payoutProofFile.name : "Choose a photo..."}
                               </span>
                               <span className="text-[#f26522] text-xs font-medium shrink-0">Browse</span>
@@ -3687,7 +3687,7 @@ export default function AdminDashboardPage() {
                             type="button"
                             onClick={recordManualRefundPayout}
                             disabled={recordingPayout}
-                            className="w-full px-4 py-2 text-sm bg-[#131724] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-500 transition-colors disabled:opacity-50"
+                            className="w-full px-4 py-2 text-sm bg-gray-50 border border-gray-200 rounded-lg text-gray-700 hover:text-gray-900 hover:border-gray-400 transition-colors disabled:opacity-50"
                           >
                             {recordingPayout ? "Recording..." : "Record Manual Payment"}
                           </button>
@@ -3697,11 +3697,11 @@ export default function AdminDashboardPage() {
                           <div className="mt-4 space-y-2">
                             <p className="text-[10px] text-gray-500 uppercase tracking-wider">Manual Payment History</p>
                             {payoutHistory.map((p) => (
-                              <div key={p.id} className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg border border-gray-800 bg-[#131724]/40 text-xs">
+                              <div key={p.id} className="flex items-center justify-between gap-3 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 text-xs">
                                 <div className="min-w-0">
-                                  <span className="text-white font-medium">₹{p.amount}</span>{" "}
+                                  <span className="text-gray-900 font-medium">₹{p.amount}</span>{" "}
                                   <span className="text-gray-500">· {p.reason}</span>
-                                  <div className="text-gray-600">{formatDateDMY(p.createdAt)}</div>
+                                  <div className="text-gray-400">{formatDateDMY(p.createdAt)}</div>
                                 </div>
                                 {p.proofUrl && (
                                   <a href={p.proofUrl} target="_blank" rel="noreferrer" className="text-[#f26522] hover:underline shrink-0">
@@ -3716,25 +3716,25 @@ export default function AdminDashboardPage() {
                     )}
 
                     {selected.returnRequested && (
-                      <div className="border-t border-gray-800 mt-6 pt-6">
-                        <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Refund Bank Details</h3>
+                      <div className="border-t border-gray-200 mt-6 pt-6">
+                        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Refund Bank Details</h3>
                         {selected.refundBankAccountNumber ? (
-                          <div className="bg-[#131724] border border-gray-700 rounded-xl p-4 grid grid-cols-2 gap-3 text-sm">
+                          <div className="bg-gray-50 border border-gray-200 rounded-xl p-4 grid grid-cols-2 gap-3 text-sm">
                             <div>
                               <span className="block text-gray-500 text-xs mb-1">Account Holder Name</span>
-                              <span className="text-white font-medium">{selected.refundBankAccountHolderName || "-"}</span>
+                              <span className="text-gray-900 font-medium">{selected.refundBankAccountHolderName || "-"}</span>
                             </div>
                             <div>
                               <span className="block text-gray-500 text-xs mb-1">Bank Name</span>
-                              <span className="text-white font-medium">{selected.refundBankName || "-"}</span>
+                              <span className="text-gray-900 font-medium">{selected.refundBankName || "-"}</span>
                             </div>
                             <div>
                               <span className="block text-gray-500 text-xs mb-1">IFSC Code</span>
-                              <span className="text-white font-medium">{selected.refundBankIfscCode || "-"}</span>
+                              <span className="text-gray-900 font-medium">{selected.refundBankIfscCode || "-"}</span>
                             </div>
                             <div>
                               <span className="block text-gray-500 text-xs mb-1">Account Number</span>
-                              <span className="text-white font-medium">{selected.refundBankAccountNumber}</span>
+                              <span className="text-gray-900 font-medium">{selected.refundBankAccountNumber}</span>
                             </div>
                           </div>
                         ) : (
@@ -3747,32 +3747,32 @@ export default function AdminDashboardPage() {
                       const refundInvoice = invoices.find((inv) => inv.type === "REFUND");
                       if (!refundInvoice) return null;
                       return (
-                        <div className="border-t border-gray-800 mt-6 pt-6">
-                          <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Refund Transaction</h3>
-                          <div className="bg-[#131724] border border-gray-700 rounded-xl p-4">
+                        <div className="border-t border-gray-200 mt-6 pt-6">
+                          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Refund Transaction</h3>
+                          <div className="bg-gray-50 border border-gray-200 rounded-xl p-4">
                             <div className="flex items-center justify-between gap-3 mb-3">
-                              <span className="text-2xl font-bold text-white">₹{refundInvoice.amount}</span>
+                              <span className="text-2xl font-bold text-gray-900">₹{refundInvoice.amount}</span>
                               <StatusBadge status={refundInvoice.status} />
                             </div>
                             <div className="grid grid-cols-2 gap-3 text-sm">
                               <div>
                                 <span className="block text-gray-500 text-xs mb-1">Payment Method</span>
-                                <span className="text-white font-medium">{refundInvoice.paymentMethod}</span>
+                                <span className="text-gray-900 font-medium">{refundInvoice.paymentMethod}</span>
                               </div>
                               <div>
                                 <span className="block text-gray-500 text-xs mb-1">Transaction ID</span>
-                                <span className="text-white font-medium break-all">{refundInvoice.transactionId || "-"}</span>
+                                <span className="text-gray-900 font-medium break-all">{refundInvoice.transactionId || "-"}</span>
                               </div>
                               <div>
                                 <span className="block text-gray-500 text-xs mb-1">Date</span>
-                                <span className="text-white font-medium">{formatDateTimeDMY(refundInvoice.documentDate)}</span>
+                                <span className="text-gray-900 font-medium">{formatDateTimeDMY(refundInvoice.documentDate)}</span>
                               </div>
                               <div>
                                 <span className="block text-gray-500 text-xs mb-1">Receipt</span>
                                 <div className="flex items-center gap-3">
                                   <button
                                     onClick={() => copyInvoicePdfLink(refundInvoice)}
-                                    className="text-gray-400 hover:text-white font-medium"
+                                    className="text-gray-500 hover:text-gray-900 font-medium"
                                   >
                                     {copiedInvoiceLinkId === refundInvoice.id ? "Copied!" : "Copy Link"}
                                   </button>
@@ -3797,9 +3797,9 @@ export default function AdminDashboardPage() {
                     })()}
 
                     {selected.returnRequested && (
-                      <div className="border-t border-gray-800 mt-6 pt-6">
+                      <div className="border-t border-gray-200 mt-6 pt-6">
                         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                          <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+                          <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
                             Return Process
                             {selected.returnRequestedAt && (
                               <span className="normal-case text-gray-500 ml-2 font-normal">
@@ -3827,15 +3827,15 @@ export default function AdminDashboardPage() {
                                 remarks: "",
                               };
                               return (
-                                <div key={step.key} className="bg-[#131724] border border-gray-700 rounded-xl p-3">
+                                <div key={step.key} className="bg-gray-50 border border-gray-200 rounded-xl p-3">
                                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                                    <span className="text-sm text-gray-200 font-medium">{step.label}</span>
+                                    <span className="text-sm text-gray-800 font-medium">{step.label}</span>
                                     {latest ? (
                                       <span className={`px-2 py-0.5 rounded-lg text-xs font-medium ${returnEventStatusColor(latest.status)}`}>
                                         {latest.status} · {formatEventDateTime(latest.eventDate)}
                                       </span>
                                     ) : (
-                                      <span className="px-2 py-0.5 rounded-lg text-xs font-medium bg-gray-500/20 text-gray-400">Not started</span>
+                                      <span className="px-2 py-0.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-500">Not started</span>
                                     )}
                                   </div>
                                   {latest && latest.defectImageUrls.length > 0 && (
@@ -3846,7 +3846,7 @@ export default function AdminDashboardPage() {
                                           href={url}
                                           target="_blank"
                                           rel="noreferrer"
-                                          className="px-2 py-1 rounded-lg text-xs bg-[#1a1f30] border border-gray-700 text-[#f26522] hover:underline"
+                                          className="px-2 py-1 rounded-lg text-xs bg-white border border-gray-200 text-[#f26522] hover:underline"
                                         >
                                           View Picture {i + 1}
                                         </a>
@@ -3861,7 +3861,7 @@ export default function AdminDashboardPage() {
                                         onChange={(e) =>
                                           setReturnEventForm((prev) => ({ ...prev, [step.key]: { ...form, status: e.target.value } }))
                                         }
-                                        className="px-2 py-1.5 bg-[#1a1f30] border border-gray-700 rounded-lg text-xs"
+                                        className="px-2 py-1.5 bg-white border border-gray-200 rounded-lg text-xs"
                                       >
                                         {(step.kind === "boolean" ? ["NO", "YES"] : ["PENDING", "COMPLETED"]).map((v) => (
                                           <option key={v} value={v}>{v}</option>
@@ -3877,10 +3877,10 @@ export default function AdminDashboardPage() {
                                           onChange={(e) =>
                                             setReturnEventForm((prev) => ({ ...prev, [step.key]: { ...form, eventDate: e.target.value } }))
                                           }
-                                          className="px-2 py-1.5 bg-[#1a1f30] border border-gray-700 rounded-lg text-xs text-transparent"
+                                          className="px-2 py-1.5 bg-white border border-gray-200 rounded-lg text-xs text-transparent"
                                         />
-                                        <span className="absolute inset-0 flex items-center px-2 text-xs text-white pointer-events-none">
-                                          {form.eventDate ? formatDateDMY(form.eventDate) : <span className="text-gray-600">dd/mm/yyyy</span>}
+                                        <span className="absolute inset-0 flex items-center px-2 text-xs text-gray-900 pointer-events-none">
+                                          {form.eventDate ? formatDateDMY(form.eventDate) : <span className="text-gray-400">dd/mm/yyyy</span>}
                                         </span>
                                       </div>
                                     </div>
@@ -3892,7 +3892,7 @@ export default function AdminDashboardPage() {
                                         onChange={(e) =>
                                           setReturnEventForm((prev) => ({ ...prev, [step.key]: { ...form, eventTime: e.target.value } }))
                                         }
-                                        className="px-2 py-1.5 bg-[#1a1f30] border border-gray-700 rounded-lg text-xs"
+                                        className="px-2 py-1.5 bg-white border border-gray-200 rounded-lg text-xs"
                                       />
                                     </div>
                                     {step.kind === "boolean" && form.status === "YES" && (
@@ -3905,7 +3905,7 @@ export default function AdminDashboardPage() {
                                             setReturnEventForm((prev) => ({ ...prev, [step.key]: { ...form, remarks: e.target.value } }))
                                           }
                                           placeholder="Defect details..."
-                                          className="w-full px-2 py-1.5 bg-[#1a1f30] border border-gray-700 rounded-lg text-xs"
+                                          className="w-full px-2 py-1.5 bg-white border border-gray-200 rounded-lg text-xs"
                                         />
                                       </div>
                                     )}
@@ -3934,7 +3934,7 @@ export default function AdminDashboardPage() {
                                                 return next;
                                               });
                                             }}
-                                            className="w-full text-xs text-gray-400 file:mr-2 file:px-2 file:py-1 file:rounded-md file:border-0 file:bg-[#1a1f30] file:text-gray-300 file:text-xs file:cursor-pointer"
+                                            className="w-full text-xs text-gray-500 file:mr-2 file:px-2 file:py-1 file:rounded-md file:border-0 file:bg-gray-100 file:text-gray-700 file:text-xs file:cursor-pointer"
                                           />
                                         </div>
                                       ))}
@@ -3956,10 +3956,10 @@ export default function AdminDashboardPage() {
                                 return (
                                   <div
                                     key={ev.id}
-                                    className="flex items-start justify-between gap-3 px-3 py-2 rounded-lg border border-gray-700 bg-[#131724] text-xs"
+                                    className="flex items-start justify-between gap-3 px-3 py-2 rounded-lg border border-gray-200 bg-gray-50 text-xs"
                                   >
                                     <div>
-                                      <div className="text-gray-200 font-medium">{stepLabel}</div>
+                                      <div className="text-gray-800 font-medium">{stepLabel}</div>
                                       <div className="text-gray-500">
                                         {ev.status} · {formatEventDateTime(ev.eventDate)}
                                         {ev.remarks && <> · {ev.remarks}</>}
@@ -3980,7 +3980,7 @@ export default function AdminDashboardPage() {
                                         </div>
                                       )}
                                     </div>
-                                    <span className="text-gray-600 shrink-0 whitespace-nowrap">
+                                    <span className="text-gray-400 shrink-0 whitespace-nowrap">
                                       logged {formatDateTimeDMY(ev.createdAt)}
                                     </span>
                                   </div>
@@ -3996,17 +3996,17 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="flex justify-between items-center gap-3 px-6 py-4 border-t border-gray-800 shrink-0">
+            <div className="flex justify-between items-center gap-3 px-6 py-4 border-t border-gray-200 shrink-0">
               <button
                 onClick={() => handleDelete(selected)}
-                className="text-sm text-red-400 hover:underline"
+                className="text-sm text-red-600 hover:underline"
               >
                 Delete Customer
               </button>
               <div className="flex gap-3">
                 <button
                   onClick={() => setSelected(null)}
-                  className="px-4 py-2 text-sm text-gray-300 hover:text-white"
+                  className="px-4 py-2 text-sm text-gray-700 hover:text-gray-900"
                 >
                   Cancel
                 </button>
@@ -4024,17 +4024,17 @@ export default function AdminDashboardPage() {
       )}
 
       {showAddCustomer && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center px-4 z-50">
-          <div className="bg-[#1a1f30] border border-gray-700/50 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
-            <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-gray-800 shrink-0">
+        <div className="fixed inset-0 bg-gray-900/40 flex items-center justify-center px-4 z-50">
+          <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
+            <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-gray-200 shrink-0">
               <div>
                 <h2 className="text-lg font-bold">Add Customer</h2>
-                <p className="text-gray-400 text-sm mt-0.5">Manually add a customer — no OTP or online payment gateway required.</p>
+                <p className="text-gray-500 text-sm mt-0.5">Manually add a customer — no OTP or online payment gateway required.</p>
               </div>
               <button
                 onClick={() => setShowAddCustomer(false)}
                 aria-label="Close"
-                className="text-gray-400 hover:text-white shrink-0"
+                className="text-gray-500 hover:text-gray-900 shrink-0"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -4043,99 +4043,99 @@ export default function AdminDashboardPage() {
             </div>
 
             <div className="flex-1 min-h-0 overflow-y-auto px-6 py-5 space-y-4 text-sm">
-              {addError && <p className="text-sm text-red-400">{addError}</p>}
+              {addError && <p className="text-sm text-red-600">{addError}</p>}
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="col-span-2">
-                  <label className="block text-xs text-gray-400 mb-1">Full Name *</label>
+                  <label className="block text-xs text-gray-500 mb-1">Full Name *</label>
                   <input
                     type="text"
                     value={addForm.fullName}
                     onChange={(e) => setAddForm({ ...addForm, fullName: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-gray-400 mb-1">Mobile Number *</label>
+                  <label className="block text-xs text-gray-500 mb-1">Mobile Number *</label>
                   <input
                     type="text"
                     value={addForm.mobileNumber}
                     onChange={(e) => setAddForm({ ...addForm, mobileNumber: e.target.value })}
                     placeholder="10-digit number"
-                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-gray-400 mb-1">Email *</label>
+                  <label className="block text-xs text-gray-500 mb-1">Email *</label>
                   <input
                     type="email"
                     value={addForm.email}
                     onChange={(e) => setAddForm({ ...addForm, email: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                   />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs text-gray-400 mb-1">Address Line 1 *</label>
+                  <label className="block text-xs text-gray-500 mb-1">Address Line 1 *</label>
                   <input
                     type="text"
                     value={addForm.addressLine1}
                     onChange={(e) => setAddForm({ ...addForm, addressLine1: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                   />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs text-gray-400 mb-1">Address Line 2</label>
+                  <label className="block text-xs text-gray-500 mb-1">Address Line 2</label>
                   <input
                     type="text"
                     value={addForm.addressLine2}
                     onChange={(e) => setAddForm({ ...addForm, addressLine2: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-gray-400 mb-1">City *</label>
+                  <label className="block text-xs text-gray-500 mb-1">City *</label>
                   <input
                     type="text"
                     value={addForm.city}
                     onChange={(e) => setAddForm({ ...addForm, city: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-gray-400 mb-1">State *</label>
+                  <label className="block text-xs text-gray-500 mb-1">State *</label>
                   <input
                     type="text"
                     value={addForm.state}
                     onChange={(e) => setAddForm({ ...addForm, state: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-gray-400 mb-1">Pincode *</label>
+                  <label className="block text-xs text-gray-500 mb-1">Pincode *</label>
                   <input
                     type="text"
                     value={addForm.pincode}
                     onChange={(e) => setAddForm({ ...addForm, pincode: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-gray-400 mb-1">Plan Duration</label>
+                  <label className="block text-xs text-gray-500 mb-1">Plan Duration</label>
                   <select
                     value={addForm.planDuration}
                     onChange={(e) => setAddForm({ ...addForm, planDuration: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                   >
                     <option value="12">12 months</option>
                     <option value="24">24 months</option>
                   </select>
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs text-gray-400 mb-1">House Type</label>
+                  <label className="block text-xs text-gray-500 mb-1">House Type</label>
                   <select
                     value={addForm.houseType}
                     onChange={(e) => setAddForm({ ...addForm, houseType: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                    className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                   >
                     <option value="rent">Rent</option>
                     <option value="permanent">Permanent</option>
@@ -4143,18 +4143,18 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
 
-              <div className="border-t border-gray-800 pt-4">
-                <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Security Deposit</h4>
+              <div className="border-t border-gray-200 pt-4">
+                <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Security Deposit</h4>
                 <p className="text-xs text-gray-500 mb-3">
                   This customer is marked as having paid the deposit — a receipt will be generated for it. Record how it was collected.
                 </p>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs text-gray-400 mb-1">Payment Method</label>
+                    <label className="block text-xs text-gray-500 mb-1">Payment Method</label>
                     <select
                       value={addForm.depositPaymentMethod}
                       onChange={(e) => setAddForm({ ...addForm, depositPaymentMethod: e.target.value })}
-                      className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                      className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                     >
                       <option value="Cash">Cash</option>
                       <option value="Bank Transfer">Bank Transfer</option>
@@ -4164,20 +4164,20 @@ export default function AdminDashboardPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs text-gray-400 mb-1">Transaction / Reference ID</label>
+                    <label className="block text-xs text-gray-500 mb-1">Transaction / Reference ID</label>
                     <input
                       type="text"
                       value={addForm.depositTransactionId}
                       onChange={(e) => setAddForm({ ...addForm, depositTransactionId: e.target.value })}
                       placeholder="Optional"
-                      className="w-full px-3 py-2 bg-[#131724] border border-gray-700 rounded-lg text-sm"
+                      className="w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="border-t border-gray-800 pt-4">
-                <h4 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Documents (optional)</h4>
+              <div className="border-t border-gray-200 pt-4">
+                <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Documents (optional)</h4>
                 <div className="grid grid-cols-2 gap-3">
                   {([
                     ["aadharFrontFile", "Aadhaar (Front)"],
@@ -4188,12 +4188,12 @@ export default function AdminDashboardPage() {
                     ["installationProofFile", "Installation Proof"],
                   ] as const).map(([key, label]) => (
                     <div key={key}>
-                      <label className="block text-xs text-gray-400 mb-1">{label}</label>
+                      <label className="block text-xs text-gray-500 mb-1">{label}</label>
                       <input
                         type="file"
                         accept=".png,.jpg,.jpeg,.pdf"
                         onChange={(e) => setAddFiles({ ...addFiles, [key]: e.target.files?.[0] || null })}
-                        className="w-full text-xs text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-gray-700 file:bg-[#131724] file:text-gray-300 file:text-xs"
+                        className="w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-gray-200 file:bg-gray-100 file:text-gray-700 file:text-xs"
                       />
                     </div>
                   ))}
@@ -4201,10 +4201,10 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 px-6 py-4 border-t border-gray-800 shrink-0">
+            <div className="flex justify-end gap-3 px-6 py-4 border-t border-gray-200 shrink-0">
               <button
                 onClick={() => setShowAddCustomer(false)}
-                className="px-4 py-2 text-sm text-gray-300 hover:text-white"
+                className="px-4 py-2 text-sm text-gray-700 hover:text-gray-900"
               >
                 Cancel
               </button>
@@ -4221,19 +4221,19 @@ export default function AdminDashboardPage() {
       )}
 
       {selectedDraft && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center px-4 z-50">
-          <div className="bg-[#1a1f30] border border-gray-700/50 rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
-            <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-gray-800 shrink-0">
+        <div className="fixed inset-0 bg-gray-900/40 flex items-center justify-center px-4 z-50">
+          <div className="bg-white border border-gray-200 rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col overflow-hidden">
+            <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-gray-200 shrink-0">
               <div>
                 <h2 className="text-lg font-bold">{selectedDraft.fullName || "Unnamed Draft"}</h2>
-                <p className="text-gray-400 text-sm mt-0.5">
+                <p className="text-gray-500 text-sm mt-0.5">
                   {selectedDraft.email || "-"} · {selectedDraft.mobileNumber || "-"}
                 </p>
               </div>
               <button
                 onClick={() => setSelectedDraft(null)}
                 aria-label="Close"
-                className="text-gray-400 hover:text-white shrink-0"
+                className="text-gray-500 hover:text-gray-900 shrink-0"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -4244,11 +4244,11 @@ export default function AdminDashboardPage() {
             <div className="flex-1 min-h-0 overflow-y-auto px-6 py-5 space-y-4 text-sm">
               <div>
                 <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">Address</p>
-                <p className="text-gray-200">
+                <p className="text-gray-800">
                   {selectedDraft.addressLine1 || "-"}
                   {selectedDraft.addressLine2 ? `, ${selectedDraft.addressLine2}` : ""}
                 </p>
-                <p className="text-gray-200">
+                <p className="text-gray-800">
                   {[selectedDraft.city, selectedDraft.state, selectedDraft.pincode].filter(Boolean).join(", ") || "-"}
                 </p>
               </div>
@@ -4256,41 +4256,41 @@ export default function AdminDashboardPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">Plan</p>
-                  <p className="text-gray-200">{selectedDraft.planDuration ? `${selectedDraft.planDuration} months` : "-"}</p>
+                  <p className="text-gray-800">{selectedDraft.planDuration ? `${selectedDraft.planDuration} months` : "-"}</p>
                 </div>
                 <div>
                   <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">House Type</p>
-                  <p className="text-gray-200">{selectedDraft.houseType || "-"}</p>
+                  <p className="text-gray-800">{selectedDraft.houseType || "-"}</p>
                 </div>
               </div>
 
               <div>
                 <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">Residence Document</p>
                 {selectedDraft.residenceDocType ? (
-                  <span className="px-2 py-1 rounded-lg text-xs font-medium bg-blue-500/20 text-blue-400">
+                  <span className="px-2 py-1 rounded-lg text-xs font-medium bg-blue-100 text-blue-600">
                     {selectedDraft.residenceDocType}
                   </span>
                 ) : (
-                  <span className="text-gray-600 text-xs">Not selected</span>
+                  <span className="text-gray-400 text-xs">Not selected</span>
                 )}
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">Started</p>
-                  <p className="text-gray-200">{formatDateTimeDMY(selectedDraft.createdAt)}</p>
+                  <p className="text-gray-800">{formatDateTimeDMY(selectedDraft.createdAt)}</p>
                 </div>
                 <div>
                   <p className="text-gray-500 text-xs uppercase tracking-wider mb-1">Last Updated</p>
-                  <p className="text-gray-200">{formatDateTimeDMY(selectedDraft.updatedAt)}</p>
+                  <p className="text-gray-800">{formatDateTimeDMY(selectedDraft.updatedAt)}</p>
                 </div>
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 px-6 py-4 border-t border-gray-800 shrink-0">
+            <div className="flex justify-end gap-3 px-6 py-4 border-t border-gray-200 shrink-0">
               <button
                 onClick={() => setSelectedDraft(null)}
-                className="px-4 py-2 text-sm text-gray-300 hover:text-white"
+                className="px-4 py-2 text-sm text-gray-700 hover:text-gray-900"
               >
                 Close
               </button>

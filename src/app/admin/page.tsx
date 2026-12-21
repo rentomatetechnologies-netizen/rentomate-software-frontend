@@ -11,8 +11,8 @@ export default function AdminIndexPage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen bg-[#131724] flex items-center justify-center">
-      <p className="text-gray-400 text-sm">Loading...</p>
+    <div className="min-h-screen bg-[#f7f8fa] flex items-center justify-center">
+      <p className="text-gray-500 text-sm">Loading...</p>
     </div>
   );
 }

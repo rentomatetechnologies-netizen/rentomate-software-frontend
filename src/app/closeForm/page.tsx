@@ -139,11 +139,11 @@ export default function CloseFormPage() {
   const refundPending = customer?.paymentStatus === "PENDING_REFUND" && customer?.refundAmount === null;
 
   return (
-    <div className="min-h-screen bg-[#131724] text-white flex flex-col font-sans">
-      <header className="bg-[#1a1f30] flex items-center justify-between px-4 py-3 shadow-md sticky top-0 z-10 border-b border-gray-800">
+    <div className="min-h-screen bg-[#f7f8fa] text-gray-900 flex flex-col font-sans">
+      <header className="bg-white/90 backdrop-blur flex items-center justify-between px-4 py-3 shadow-[0_1px_0_rgba(16,24,40,0.02)] sticky top-0 z-10 border-b border-gray-200">
         <div className="w-8"></div>
         <div className="flex justify-center items-center">
-          <img src="/logo-footer.svg" alt="AKVINZ Logo" className="h-8 object-contain" />
+          <img src="/rentomate-logo.png" alt="Rentomate - Own Less, Live Smart" className="h-9 sm:h-10 w-auto object-contain" />
         </div>
         <div className="w-8"></div>
       </header>
@@ -154,10 +154,10 @@ export default function CloseFormPage() {
       <main className="flex-grow max-w-3xl mx-auto w-full px-4 py-10 relative">
         {step < 3 && (
           <div className="text-center mb-10">
-            <h1 className="text-3xl sm:text-4xl font-bold text-white mb-4">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
               {step === 1 ? "Customer Verification" : "Close Account & Refund"}
             </h1>
-            <p className="text-gray-400 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+            <p className="text-gray-500 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
               {step === 1
                 ? "Enter your registered mobile number to proceed with closing your account."
                 : "Review and confirm the final refund amount fixed by our team."}
@@ -166,10 +166,10 @@ export default function CloseFormPage() {
         )}
 
         {step === 1 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto">
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm max-w-xl mx-auto">
             <div className="space-y-6">
               <div>
-                <label className="block text-sm text-gray-300 mb-2">Registered Mobile Number</label>
+                <label className="block text-sm text-gray-700 mb-2">Registered Mobile Number</label>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <div className="relative flex-grow">
                     <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -180,7 +180,7 @@ export default function CloseFormPage() {
                       value={mobileNumber}
                       onChange={(e) => setMobileNumber(e.target.value)}
                       disabled={otpVerified}
-                      className="block w-full pl-14 pr-4 py-3 bg-[#131724] border border-gray-700 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-white transition-colors"
+                      className="block w-full pl-14 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-1 focus:ring-[#f26522] focus:border-[#f26522] text-gray-900 transition-colors"
                       placeholder="Enter 10 digit number"
                     />
                   </div>
@@ -203,7 +203,7 @@ export default function CloseFormPage() {
                       value={otpCode}
                       onChange={(e) => setOtpCode(e.target.value)}
                       placeholder="Enter 6-digit OTP"
-                      className="block w-full sm:w-1/2 px-4 py-3 bg-[#131724] border border-gray-700 rounded-xl text-center tracking-[0.5em] focus:ring-1 focus:ring-[#f26522] text-white"
+                      className="block w-full sm:w-1/2 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl text-center tracking-[0.5em] focus:ring-1 focus:ring-[#f26522] text-gray-900"
                       maxLength={6}
                     />
                     <button
@@ -217,9 +217,9 @@ export default function CloseFormPage() {
                   </div>
                 )}
 
-                {otpError && <p className="mt-2 text-sm text-red-400">{otpError}</p>}
+                {otpError && <p className="mt-2 text-sm text-red-600">{otpError}</p>}
                 {otpVerified && (
-                  <p className="mt-2 text-sm text-green-400 flex items-center gap-2">
+                  <p className="mt-2 text-sm text-green-600 flex items-center gap-2">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
                     </svg>
@@ -239,12 +239,12 @@ export default function CloseFormPage() {
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                   </button>
                 ) : refundPending ? (
-                  <p className="text-sm text-yellow-400 bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-4">
+                  <p className="text-sm text-amber-600 bg-amber-50 border border-amber-200 rounded-xl p-4">
                     Your return is being processed. We&apos;ll send you a link here once our team has inspected the
                     product and fixed your final refund amount.
                   </p>
                 ) : (
-                  <p className="text-sm text-yellow-400 bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-4">
+                  <p className="text-sm text-amber-600 bg-amber-50 border border-amber-200 rounded-xl p-4">
                     We don&apos;t have a return in progress for this account. If you&apos;d like to discontinue your
                     subscription and return your product, please submit a{" "}
                     <a href={`/returnForm?mobile=${mobileNumber}`} className="text-[#f26522] underline">return request</a>{" "}
@@ -257,48 +257,48 @@ export default function CloseFormPage() {
         )}
 
         {step === 2 && customer && refundReady && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-8 max-w-xl mx-auto">
-            <div className="bg-[#131724] p-5 rounded-xl border border-gray-700">
-              <h3 className="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Customer Details</h3>
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-8 max-w-xl mx-auto">
+            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+              <h3 className="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Customer Details</h3>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
                   <span className="block text-gray-500 mb-1">Name</span>
-                  <span className="font-medium text-white">{customer.fullName}</span>
+                  <span className="font-medium text-gray-900">{customer.fullName}</span>
                 </div>
                 <div>
                   <span className="block text-gray-500 mb-1">Mobile</span>
-                  <span className="font-medium text-white">{customer.mobileNumber}</span>
+                  <span className="font-medium text-gray-900">{customer.mobileNumber}</span>
                 </div>
                 <div className="col-span-2">
                   <span className="block text-gray-500 mb-1">Installation Address</span>
-                  <span className="font-medium text-white block">{customer.addressLine1}</span>
-                  {customer.addressLine2 && <span className="font-medium text-white block">{customer.addressLine2}</span>}
-                  <span className="font-medium text-white block">{customer.city}, {customer.state} - {customer.pincode}</span>
+                  <span className="font-medium text-gray-900 block">{customer.addressLine1}</span>
+                  {customer.addressLine2 && <span className="font-medium text-gray-900 block">{customer.addressLine2}</span>}
+                  <span className="font-medium text-gray-900 block">{customer.city}, {customer.state} - {customer.pincode}</span>
                 </div>
               </div>
             </div>
 
             <div className="bg-[#f26522]/5 border border-[#f26522]/30 rounded-xl p-5 text-center">
-              <p className="text-sm text-gray-400 mb-1">Final Refund Amount</p>
+              <p className="text-sm text-gray-500 mb-1">Final Refund Amount</p>
               <p className="text-4xl font-bold text-[#f26522]">₹{customer.refundAmount}</p>
               <p className="text-xs text-gray-500 mt-2">Fixed by our team after inspecting your returned product</p>
             </div>
 
-            <div className="bg-red-500/5 border border-red-500/20 rounded-xl p-5">
+            <div className="bg-red-50 border border-red-200 rounded-xl p-5">
               <label className="flex items-start gap-3 cursor-pointer group">
                 <input
                   type="checkbox"
                   checked={agreed}
                   onChange={(e) => setAgreed(e.target.checked)}
-                  className="mt-0.5 w-5 h-5 rounded border-gray-600 bg-[#131724] text-[#f26522] focus:ring-1 focus:ring-[#f26522] accent-[#f26522] shrink-0"
+                  className="mt-0.5 w-5 h-5 rounded border-gray-300 bg-gray-50 text-[#f26522] focus:ring-1 focus:ring-[#f26522] accent-[#f26522] shrink-0"
                 />
-                <span className="text-sm text-gray-200 group-hover:text-white transition-colors">
+                <span className="text-sm text-gray-800 group-hover:text-gray-900 transition-colors">
                   I accept the refund amount of ₹{customer.refundAmount} and confirm my account closure.
                 </span>
               </label>
             </div>
 
-            {submitError && <p className="text-sm text-red-400">{submitError}</p>}
+            {submitError && <p className="text-sm text-red-600">{submitError}</p>}
 
             <div className="pt-2">
               <button
@@ -313,7 +313,7 @@ export default function CloseFormPage() {
                 type="button"
                 onClick={() => setStep(1)}
                 disabled={isSubmitting}
-                className="w-full mt-4 text-gray-400 hover:text-white text-sm font-medium transition-colors disabled:opacity-50"
+                className="w-full mt-4 text-gray-500 hover:text-gray-900 text-sm font-medium transition-colors disabled:opacity-50"
               >
                 ← Back
               </button>
@@ -322,18 +322,18 @@ export default function CloseFormPage() {
         )}
 
         {step === 3 && (
-          <div className="bg-[#1a1f30]/80 border border-gray-700/50 rounded-2xl p-8 sm:p-12 backdrop-blur-sm text-center max-w-xl mx-auto">
-            <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
-              <svg className="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-white shadow-soft border border-gray-200 rounded-2xl p-8 sm:p-12 backdrop-blur-sm text-center max-w-xl mx-auto">
+            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg className="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
               </svg>
             </div>
-            <h2 className="text-3xl font-bold text-white mb-4">Account Closed</h2>
-            <p className="text-gray-400 mb-8 leading-relaxed">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Account Closed</h2>
+            <p className="text-gray-500 mb-8 leading-relaxed">
               Your account has been closed and your refund has been confirmed. Our team will process the payment to
               your original payment method shortly.
             </p>
-            {receiptError && <p className="text-red-400 text-sm mb-4">{receiptError}</p>}
+            {receiptError && <p className="text-red-600 text-sm mb-4">{receiptError}</p>}
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               {invoiceId && (
                 <button
@@ -348,7 +348,7 @@ export default function CloseFormPage() {
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="px-8 py-3 bg-gray-800 hover:bg-gray-700 text-white font-medium rounded-xl border border-gray-700 transition-colors"
+                className="px-8 py-3 bg-gray-100 hover:bg-gray-200 text-gray-900 font-medium rounded-xl border border-gray-200 transition-colors"
               >
                 Back to Home
               </button>
