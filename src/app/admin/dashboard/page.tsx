@@ -344,15 +344,6 @@ function DocumentChip({
   );
 }
 
-function StatCard({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="bg-white border border-gray-200 rounded-xl p-4 flex flex-col shadow-soft">
-      <p className="text-gray-500 text-xs leading-tight">{label}</p>
-      <p className="text-xl font-bold text-gray-900 mt-1">{value}</p>
-    </div>
-  );
-}
-
 const CUSTOMER_MODAL_SECTIONS: { key: string; label: string }[] = [
   { key: "details", label: "Customer Details" },
   { key: "quickLinks", label: "Quick Links" },
@@ -383,6 +374,64 @@ function StatusBadge({ status }: { status: string }) {
     <span className={`px-2 py-1 rounded-lg text-xs font-medium ${colors[status] || "bg-gray-100 text-gray-500"}`}>
       {status}
     </span>
+  );
+}
+
+type AdminView = "dashboard" | "customers" | "drafts" | "location-changes" | "settings";
+
+const NAV_ICONS: Record<string, string> = {
+  dashboard: "M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z",
+  customers: "M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z",
+  drafts: "M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z",
+  "location-changes": "M15 10.5a3 3 0 11-6 0 3 3 0 016 0z M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z",
+  settings: "M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z M15 12a3 3 0 11-6 0 3 3 0 016 0z",
+  logout: "M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9",
+  menu: "M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5",
+  close: "M6 18L18 6M6 6l12 12",
+  revenue: "M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z",
+  shield: "M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z",
+  check: "M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
+  return: "M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3",
+  arrow: "M8.25 4.5l7.5 7.5-7.5 7.5",
+  external: "M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25",
+};
+
+function NavIcon({ name, className = "w-5 h-5" }: { name: string; className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth={1.6} viewBox="0 0 24 24" aria-hidden>
+      <path strokeLinecap="round" strokeLinejoin="round" d={NAV_ICONS[name]} />
+    </svg>
+  );
+}
+
+const NAV_ITEMS: { key: AdminView; label: string; description: string }[] = [
+  { key: "dashboard", label: "Dashboard", description: "Overview of customers, rentals and returns" },
+  { key: "customers", label: "Customers", description: "Search, filter and manage customer details" },
+  { key: "drafts", label: "Drafts", description: "Registrations that were started but not completed" },
+  { key: "location-changes", label: "Location Changes", description: "Review service address change requests" },
+  { key: "settings", label: "Settings", description: "Account, plans and system information" },
+];
+
+function KpiCard({ label, value, icon, tone }: { label: string; value: string | number; icon: string; tone: string }) {
+  return (
+    <div className="bg-white border border-gray-200 rounded-2xl p-5 shadow-soft flex items-start justify-between gap-3">
+      <div className="min-w-0">
+        <p className="text-sm text-gray-500">{label}</p>
+        <p className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 truncate">{value}</p>
+      </div>
+      <div className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center ${tone}`}>
+        <NavIcon name={icon} />
+      </div>
+    </div>
+  );
+}
+
+function MiniStat({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="rounded-xl bg-gray-50 border border-gray-100 px-4 py-3">
+      <p className="text-xs text-gray-500">{label}</p>
+      <p className="mt-1 text-xl font-semibold text-gray-900">{value}</p>
+    </div>
   );
 }
 
@@ -491,7 +540,8 @@ export default function AdminDashboardPage() {
   const [editingBankDetails, setEditingBankDetails] = useState(false);
   const [defectImages, setDefectImages] = useState<(File | null)[]>([null, null, null]);
 
-  const [activeTab, setActiveTab] = useState<"customers" | "drafts" | "location-changes">("customers");
+  const [activeTab, setActiveTab] = useState<AdminView>("dashboard");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [draftsTotalPages, setDraftsTotalPages] = useState(1);
   const [draftsPage, setDraftsPage] = useState(1);
@@ -1813,23 +1863,87 @@ export default function AdminDashboardPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa] text-gray-900 font-sans">
-      <header className="bg-white/90 backdrop-blur flex items-center justify-between px-4 sm:px-6 py-3 shadow-[0_1px_0_rgba(16,24,40,0.02)] border-b border-gray-200">
-        <img src="/rentomate-logo.png" alt="Rentomate - Own Less, Live Smart" className="h-9 sm:h-10 w-auto object-contain" />
-        <button
-          onClick={handleLogout}
-          className="text-sm text-gray-700 hover:text-gray-900 border border-gray-200 rounded-lg px-3 py-1.5 transition-colors"
-        >
-          Logout
-        </button>
-      </header>
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
-        <div>
-          <h1 className="text-2xl font-bold">Admin Dashboard</h1>
-          <p className="text-gray-500 text-sm mt-1">Manage customers and subscriptions</p>
+    <div className="min-h-screen bg-[#f7f8fa] text-gray-900 font-sans lg:pl-64">
+      {sidebarOpen && (
+        <div className="fixed inset-0 z-30 bg-gray-900/30 lg:hidden" onClick={() => setSidebarOpen(false)} />
+      )}
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-gray-200 flex flex-col transition-transform duration-200 lg:translate-x-0 ${sidebarOpen ? "translate-x-0 shadow-xl" : "-translate-x-full"}`}
+      >
+        <div className="h-16 flex items-center justify-between px-5 border-b border-gray-100">
+          <img src="/rentomate-logo.png" alt="Rentomate" className="h-8 w-auto object-contain" />
+          <button onClick={() => setSidebarOpen(false)} className="lg:hidden p-1.5 rounded-lg text-gray-400 hover:text-gray-900 hover:bg-gray-100" aria-label="Close menu">
+            <NavIcon name="close" />
+          </button>
         </div>
 
+        <nav className="flex-1 overflow-y-auto px-3 py-5 space-y-1">
+          <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400">Menu</p>
+          {NAV_ITEMS.filter((n) => n.key !== "settings").map((item) => {
+            const active = activeTab === item.key;
+            return (
+              <button
+                key={item.key}
+                onClick={() => { setActiveTab(item.key); setSidebarOpen(false); }}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${active ? "bg-[#f26522]/10 text-[#f26522]" : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"}`}
+              >
+                <NavIcon name={item.key} />
+                <span className="flex-1 text-left">{item.label}</span>
+                {item.key === "customers" && stats && (
+                  <span className={`text-xs rounded-md px-1.5 py-0.5 ${active ? "bg-[#f26522]/15" : "bg-gray-100 text-gray-500"}`}>{stats.totalCustomers}</span>
+                )}
+              </button>
+            );
+          })}
+
+          <p className="px-3 pt-6 pb-2 text-[11px] font-semibold uppercase tracking-wider text-gray-400">General</p>
+          <button
+            onClick={() => { setActiveTab("settings"); setSidebarOpen(false); }}
+            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === "settings" ? "bg-[#f26522]/10 text-[#f26522]" : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"}`}
+          >
+            <NavIcon name="settings" />
+            <span className="flex-1 text-left">Settings</span>
+          </button>
+        </nav>
+
+        <div className="p-3 border-t border-gray-100">
+          <div className="flex items-center gap-3 rounded-xl px-3 py-2.5">
+            <div className="w-9 h-9 rounded-full bg-[#f26522] text-white flex items-center justify-center text-sm font-semibold">A</div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-medium text-gray-900 truncate">Administrator</p>
+              <p className="text-xs text-gray-500 truncate">Rentomate Admin</p>
+            </div>
+            <button onClick={handleLogout} className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors" aria-label="Logout" title="Logout">
+              <NavIcon name="logout" />
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <div className="min-w-0 flex flex-col min-h-screen">
+      <header className="sticky top-0 z-20 h-16 bg-white/90 backdrop-blur border-b border-gray-200 flex items-center gap-3 px-4 sm:px-6 lg:px-8">
+        <button onClick={() => setSidebarOpen(true)} className="lg:hidden p-2 -ml-2 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100" aria-label="Open menu">
+          <NavIcon name="menu" />
+        </button>
+        <div className="flex items-center gap-2 text-sm min-w-0">
+          <span className="text-gray-400 hidden sm:inline">Admin</span>
+          <span className="text-gray-300 hidden sm:inline">/</span>
+          <span className="font-medium text-gray-900 truncate">{NAV_ITEMS.find((n) => n.key === activeTab)?.label}</span>
+        </div>
+        <div className="ml-auto flex items-center gap-2">
+          <span className="hidden md:inline text-xs text-gray-500">{new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</span>
+          <button onClick={handleLogout} className="lg:hidden text-sm text-gray-700 border border-gray-200 rounded-lg px-3 py-1.5 hover:text-gray-900">Logout</button>
+        </div>
+      </header>
+
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">{NAV_ITEMS.find((n) => n.key === activeTab)?.label}</h1>
+            <p className="text-gray-500 text-sm mt-1">{NAV_ITEMS.find((n) => n.key === activeTab)?.description}</p>
+          </div>
+
+          {activeTab === "dashboard" && (
         <div className="flex flex-wrap items-end gap-3">
           <div>
             <label className="block text-xs text-gray-500 mb-1">From</label>
@@ -1869,43 +1983,182 @@ export default function AdminDashboardPage() {
             </button>
           )}
         </div>
+          )}
+        </div>
 
-        {stats && (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
-            <StatCard label="Total Customers" value={stats.totalCustomers} />
-            <StatCard label="Total Subscribers" value={stats.totalSubscribers} />
-            <StatCard label="12-Month Customers" value={stats.twelveMonthCustomers} />
-            <StatCard label="24-Month Customers" value={stats.twentyFourMonthCustomers} />
-            <StatCard label="Rental Paid" value={stats.rentalPaid} />
-            <StatCard label="Rental Due" value={stats.rentalDue} />
-            <StatCard label="Returns Initiated" value={stats.returnsInitiated} />
-            <StatCard label="Customers Refunded" value={stats.customersRefunded} />
-            <StatCard label="Assets Received" value={stats.assetsReceived} />
-            <StatCard label="Rental Revenue" value={`₹${stats.rentalRevenue}`} />
-            <StatCard label="Security Deposits" value={`₹${stats.totalDeposits}`} />
+        {activeTab === "dashboard" && (
+          <div className="space-y-6">
+            {!stats ? (
+              <div className="bg-white border border-gray-200 rounded-2xl p-10 text-center text-gray-500 shadow-soft">Loading overview...</div>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                  <KpiCard label="Total Customers" value={stats.totalCustomers} icon="customers" tone="bg-[#f26522]/10 text-[#f26522]" />
+                  <KpiCard label="Total Subscribers" value={stats.totalSubscribers} icon="check" tone="bg-green-50 text-green-600" />
+                  <KpiCard label="Rental Revenue" value={`₹${stats.rentalRevenue}`} icon="revenue" tone="bg-blue-50 text-blue-600" />
+                  <KpiCard label="Security Deposits" value={`₹${stats.totalDeposits}`} icon="shield" tone="bg-purple-50 text-purple-600" />
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                  <div className="lg:col-span-2 bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-soft">
+                    <div className="flex items-center justify-between mb-5">
+                      <h2 className="font-semibold text-gray-900">Subscriptions &amp; Rentals</h2>
+                      <button onClick={() => setActiveTab("customers")} className="text-sm text-[#f26522] hover:underline">View customers</button>
+                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                      <MiniStat label="12-Month Plans" value={stats.twelveMonthCustomers} />
+                      <MiniStat label="24-Month Plans" value={stats.twentyFourMonthCustomers} />
+                      <MiniStat label="Rental Paid" value={stats.rentalPaid} />
+                      <MiniStat label="Rental Due" value={stats.rentalDue} />
+                    </div>
+                    {(() => {
+                      const paid = Number(stats.rentalPaid) || 0;
+                      const due = Number(stats.rentalDue) || 0;
+                      const total = paid + due;
+                      const pct = total ? Math.round((paid / total) * 100) : 0;
+                      return (
+                        <div className="mt-6">
+                          <div className="flex justify-between text-xs text-gray-500 mb-2">
+                            <span>Rent collection</span>
+                            <span className="font-medium text-gray-900">{total ? `${pct}% paid` : "No rentals yet"}</span>
+                          </div>
+                          <div className="h-2.5 rounded-full bg-gray-100 overflow-hidden">
+                            <div className="h-full rounded-full bg-[#f26522] transition-all" style={{ width: `${pct}%` }} />
+                          </div>
+                        </div>
+                      );
+                    })()}
+                  </div>
+
+                  <div className="bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 shadow-soft">
+                    <h2 className="font-semibold text-gray-900 mb-5">Returns &amp; Refunds</h2>
+                    <ul className="space-y-4">
+                      {[
+                        { label: "Returns Initiated", value: stats.returnsInitiated, tone: "bg-amber-50 text-amber-600", icon: "return" },
+                        { label: "Assets Received", value: stats.assetsReceived, tone: "bg-blue-50 text-blue-600", icon: "check" },
+                        { label: "Customers Refunded", value: stats.customersRefunded, tone: "bg-green-50 text-green-600", icon: "revenue" },
+                      ].map((r) => (
+                        <li key={r.label} className="flex items-center gap-3">
+                          <span className={`w-9 h-9 rounded-lg flex items-center justify-center ${r.tone}`}><NavIcon name={r.icon} className="w-4.5 h-4.5" /></span>
+                          <span className="flex-1 text-sm text-gray-600">{r.label}</span>
+                          <span className="text-lg font-semibold text-gray-900">{r.value}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {NAV_ITEMS.filter((n) => n.key !== "dashboard").slice(0, 3).map((item) => (
+                    <button
+                      key={item.key}
+                      onClick={() => setActiveTab(item.key)}
+                      className="group text-left bg-white border border-gray-200 rounded-2xl p-5 shadow-soft hover:border-[#f26522]/40 transition-colors flex items-center gap-4"
+                    >
+                      <span className="w-10 h-10 rounded-xl bg-gray-50 border border-gray-100 flex items-center justify-center text-gray-500 group-hover:text-[#f26522]">
+                        <NavIcon name={item.key} />
+                      </span>
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-sm font-semibold text-gray-900">{item.label}</span>
+                        <span className="block text-xs text-gray-500 truncate">{item.description}</span>
+                      </span>
+                      <NavIcon name="arrow" className="w-4 h-4 text-gray-300 group-hover:text-[#f26522]" />
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         )}
 
-        <div className="flex gap-2">
-          <button
-            onClick={() => setActiveTab("customers")}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${activeTab === "customers" ? "bg-[#f26522] text-white shadow-sm shadow-[#f26522]/20" : "bg-white border border-gray-200 text-gray-500 hover:text-gray-900"}`}
-          >
-            Customers
-          </button>
-          <button
-            onClick={() => setActiveTab("drafts")}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${activeTab === "drafts" ? "bg-[#f26522] text-white shadow-sm shadow-[#f26522]/20" : "bg-white border border-gray-200 text-gray-500 hover:text-gray-900"}`}
-          >
-            Drafts
-          </button>
-          <button
-            onClick={() => setActiveTab("location-changes")}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${activeTab === "location-changes" ? "bg-[#f26522] text-white shadow-sm shadow-[#f26522]/20" : "bg-white border border-gray-200 text-gray-500 hover:text-gray-900"}`}
-          >
-            Location Changes
-          </button>
-        </div>
+        {activeTab === "settings" && (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2 space-y-6">
+              <section className="bg-white border border-gray-200 rounded-2xl shadow-soft">
+                <div className="px-6 py-4 border-b border-gray-100">
+                  <h2 className="font-semibold text-gray-900">Plans &amp; Pricing</h2>
+                  <p className="text-xs text-gray-500 mt-0.5">Current subscription plans offered to customers.</p>
+                </div>
+                <div className="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {[24, 12].map((months) => (
+                    <div key={months} className="rounded-xl border border-gray-200 p-5">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-semibold text-gray-900">{months} Months</span>
+                        <span className="text-xs font-medium text-[#f26522] bg-[#f26522]/10 rounded-md px-2 py-0.5">{months === 24 ? "Smart Saver" : "Easy Flexi"}</span>
+                      </div>
+                      <p className="mt-3 text-3xl font-bold text-gray-900">₹{RENTAL_AMOUNTS[months]}<span className="text-sm font-normal text-gray-500"> / month</span></p>
+                      <p className="mt-1 text-sm text-gray-500">Refundable deposit ₹{SECURITY_DEPOSIT_AMOUNTS[months]}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section className="bg-white border border-gray-200 rounded-2xl shadow-soft">
+                <div className="px-6 py-4 border-b border-gray-100">
+                  <h2 className="font-semibold text-gray-900">Customer Forms</h2>
+                  <p className="text-xs text-gray-500 mt-0.5">Public pages customers use. Open or share these links.</p>
+                </div>
+                <ul className="divide-y divide-gray-100">
+                  {[
+                    { href: "/customerForm", label: "New Registration" },
+                    { href: "/rentForm", label: "Pay Monthly Rent" },
+                    { href: "/returnForm", label: "Return Product" },
+                    { href: "/closeForm", label: "Close Account & Refund" },
+                    { href: "/bankDetailsForm", label: "Bank Account Details" },
+                    { href: "/locationChangeForm", label: "Location Change" },
+                  ].map((l) => (
+                    <li key={l.href}>
+                      <a href={l.href} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between px-6 py-3.5 text-sm hover:bg-gray-50 group">
+                        <span className="text-gray-800">{l.label}</span>
+                        <span className="flex items-center gap-2 text-gray-400 group-hover:text-[#f26522]">
+                          <span className="text-xs font-mono">{l.href}</span>
+                          <NavIcon name="external" className="w-4 h-4" />
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+
+            <div className="space-y-6">
+              <section className="bg-white border border-gray-200 rounded-2xl shadow-soft p-6">
+                <h2 className="font-semibold text-gray-900 mb-4">Account</h2>
+                <div className="flex items-center gap-3">
+                  <div className="w-12 h-12 rounded-full bg-[#f26522] text-white flex items-center justify-center text-lg font-semibold">A</div>
+                  <div>
+                    <p className="text-sm font-medium text-gray-900">Administrator</p>
+                    <p className="text-xs text-gray-500">Signed in on this browser</p>
+                  </div>
+                </div>
+                <button onClick={handleLogout} className="mt-5 w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-sm text-red-600 hover:bg-red-50 hover:border-red-200 transition-colors">
+                  <NavIcon name="logout" className="w-4 h-4" />
+                  Sign out
+                </button>
+              </section>
+
+              <section className="bg-white border border-gray-200 rounded-2xl shadow-soft p-6">
+                <h2 className="font-semibold text-gray-900 mb-4">System</h2>
+                <dl className="space-y-3 text-sm">
+                  <div>
+                    <dt className="text-xs text-gray-500">API server</dt>
+                    <dd className="mt-0.5 font-mono text-xs text-gray-800 break-all">{API_BASE}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-gray-500">Connection</dt>
+                    <dd className="mt-1">
+                      {stats ? (
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-700 bg-green-50 border border-green-200 rounded-full px-2.5 py-1"><span className="w-1.5 h-1.5 rounded-full bg-green-500" />Connected</span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-2.5 py-1"><span className="w-1.5 h-1.5 rounded-full bg-amber-500" />Waiting for server</span>
+                      )}
+                    </dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+          </div>
+        )}
 
         {activeTab === "customers" && (
           <div className="bg-white border border-gray-200 rounded-2xl p-4 sm:p-6 shadow-soft">
@@ -2232,6 +2485,7 @@ export default function AdminDashboardPage() {
           </div>
         )}
       </main>
+      </div>
 
       {selectedLocationRequest && (
         <div className="fixed inset-0 bg-gray-900/40 flex items-center justify-center px-4 z-50">
